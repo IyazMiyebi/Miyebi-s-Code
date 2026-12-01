@@ -421,7 +421,7 @@ body.is-idle { cursor: none; }
 .field__input:focus { outline: none; box-shadow: inset 0 0 0 2px var(--team); }
 .field__input::placeholder { color: var(--muted); opacity: 0.6; }
 .field__input--big { font-weight: 800; font-size: calc(var(--t-m) * 1.2); padding: 0.4em 0.6em; }
-.swatches { display: flex; gap: 10px; }
+.swatches { display: flex; flex-wrap: wrap; gap: 10px; }
 .swatch { position: relative; cursor: pointer; }
 .swatch input { position: absolute; opacity: 0; }
 .swatch::before {
@@ -1064,6 +1064,12 @@ body.is-idle .play__hint { opacity: 0; }
 .hang--score .hang__card { width: clamp(170px, 19vw, 300px); padding-bottom: 0.9em; }
 .hang__place { font-family: var(--f-mono); font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.7; }
 .hang__score { font-weight: 900; font-stretch: 70%; font-size: clamp(3rem, 6vw, 6.5rem); line-height: 0.95; font-variant-numeric: tabular-nums; }
+/* Five or more teams: smaller cards so they all fit. */
+.many-teams .teams__hangers { flex-wrap: wrap; gap: clamp(10px, 2vw, 32px); }
+.many-teams .teams__hangers .hang__card { width: clamp(120px, 11vw, 190px); }
+.many-teams .stand__cards { gap: clamp(10px, 1.6vw, 28px); }
+.many-teams .hang--score .hang__card { width: clamp(130px, 12vw, 210px); }
+.many-teams .hang--score .hang__score { font-size: clamp(2.2rem, 4vw, 4.4rem); }
 .hang--score.is-lead .hang__card { box-shadow: 0 0 0 3px var(--paper), 0 30px 90px -10px var(--team); }
 .board {
   position: fixed;
@@ -1087,6 +1093,8 @@ body.is-idle .play__hint { opacity: 0; }
   bottom: calc(env(safe-area-inset-bottom, 0px) + 46px);
   transform: translateX(-50%);
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 8px;
   max-width: calc(100% - 32px);
   z-index: 26;
@@ -1515,7 +1523,19 @@ body.is-remote .bar #btn-host, body.is-remote .bar #btn-full, body.is-remote .ba
   .cards { grid-template-columns: minmax(0, 1fr); }
   .ccard { min-height: 0; }
   .play__keys { display: none; }
-  .strip { flex-wrap: wrap; justify-content: center; bottom: calc(env(safe-area-inset-bottom, 0px) + 40px); }
+  /* Phones: the scores sit in one row you can swipe along, however many teams there are. */
+  .strip { left: 0; right: 0; transform: none; max-width: none; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding: 4px 12px; scrollbar-width: none; bottom: calc(env(safe-area-inset-bottom, 0px) + 40px); }
+  .strip::-webkit-scrollbar { display: none; }
+  .strip__team { flex-shrink: 0; }
+  .strip > :first-child { margin-left: auto; }
+  .strip > :last-child { margin-right: auto; }
+  .count { flex-wrap: wrap; gap: 6px; }
+  .count__label { flex-basis: 100%; }
+  .count__opt span { width: 44px; height: 44px; }
+  .many-teams .hang__card { width: 27vw; padding: 1.3em 0.6em 0.7em; }
+  .many-teams .hang__meta { font-size: 0.6rem; }
+  .many-teams .hang--score .hang__card { width: 27vw; }
+  .many-teams .hang__score { font-size: 2.2rem; }
 }
 /* Tall screens (phones): the big round number gets its own space above the text. */
 @media (max-width: 560px), (max-aspect-ratio: 3/4) {

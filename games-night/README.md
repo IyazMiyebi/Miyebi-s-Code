@@ -57,7 +57,7 @@ screen instead: it never shows an answer until you reveal it.
 | R | Reveal the answer now |
 | X | Word scramble: shuffle the letters into a new order |
 | A | Music: play the clip again |
-| 1–4 | Give team 1–4 this round's points (Shift + number takes them away) |
+| 1–8 | Give team 1–8 this round's points (Shift + number takes them away) |
 | U | Undo the last score change |
 | G | Show / hide the scoreboard |
 | Esc | Leave the round, back to the running order |

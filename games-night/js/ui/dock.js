@@ -15,7 +15,13 @@
     return m === "on" || (m === "auto" && !!(coarse && coarse.matches));
   };
   // Every screen knows whether it's on a touch screen (no hover hints, no idle hiding).
-  const mark = () => document.body.classList.toggle("is-touch", GN.touchUI());
+  // …and how many teams are playing: with five or more, cards and scores get smaller.
+  const mark = () => {
+    document.body.classList.toggle("is-touch", GN.touchUI());
+    const n = S().teams.length;
+    document.documentElement.dataset.teams = n;
+    document.documentElement.classList.toggle("many-teams", n > 4);
+  };
   GN.store.subscribe(mark);
   if (coarse && coarse.addEventListener) coarse.addEventListener("change", mark);
   mark();

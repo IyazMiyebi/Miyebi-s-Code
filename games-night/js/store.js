@@ -11,9 +11,17 @@
     { id: "ember", name: "Ember Red", hex: "#ff4a1c" },
     { id: "iris", name: "Iris Violet", hex: "#8b5cff" },
     { id: "acid", name: "Acid Lime", hex: "#c6ff3d" },
-    { id: "ice", name: "Ice Blue", hex: "#5ce1ff" }
+    { id: "ice", name: "Ice Blue", hex: "#5ce1ff" },
+    { id: "rose", name: "Rose Pink", hex: "#ff3fd0" },
+    { id: "gold", name: "Gold Yellow", hex: "#ffc23d" },
+    { id: "mint", name: "Mint Green", hex: "#2ee6a6" },
+    { id: "steel", name: "Steel Grey", hex: "#a9b8c9" }
   ];
-  const DEFAULT_NAMES = ["Team Ember", "Team Iris", "Team Acid", "Team Ice"];
+  GN.MAX_TEAMS = GN.TEAM_COLOURS.length;
+  // "1st", "2nd", "3rd", "4th"…
+  GN.ordinal = (n) => n + (n % 10 === 1 && n % 100 !== 11 ? "st" : n % 10 === 2 && n % 100 !== 12 ? "nd" : n % 10 === 3 && n % 100 !== 13 ? "rd" : "th");
+  // The team a number key (1–8) stands for, whatever Shift does to the key on this keyboard.
+  GN.digitKey = (e) => { const m = /^(?:Digit|Numpad)([1-9])$/.exec(e.code || ""); return m ? Number(m[1]) : /^[1-9]$/.test(e.key) ? Number(e.key) : 0; };
 
   // Escape text before putting it into HTML (team names and pack content are typed by people).
   GN.esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -23,7 +31,7 @@
   function makeTeam(i) {
     return {
       id: "t" + (i + 1),
-      name: DEFAULT_NAMES[i],
+      name: "Team " + GN.TEAM_COLOURS[i].name.split(" ")[0],
       colour: GN.TEAM_COLOURS[i].id,
       captain: "",
       players: "",
@@ -126,6 +134,7 @@
     },
 
     setTeamCount(n) {
+      n = Math.max(2, Math.min(GN.MAX_TEAMS, n));
       GN.store.set((s) => {
         const teams = s.teams.slice(0, n);
         while (teams.length < n) {
