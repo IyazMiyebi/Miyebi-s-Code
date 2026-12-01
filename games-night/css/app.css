@@ -208,6 +208,20 @@ body.is-idle { cursor: none; }
   line-height: 1;
 }
 .title__hint { margin: 0; font-size: var(--t-s); color: var(--muted); }
+.title__foot.has-nights { gap: 0.8rem; }
+.title__foot.has-nights .title__ask, .title__foot.has-nights .title__hint { display: none; }
+@media (max-height: 520px) {
+  .title__foot { bottom: calc(env(safe-area-inset-bottom, 0px) + 14px); flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .title__foot .title__ask { display: none; }
+  .title__foot .btn--big { font-size: var(--t-m); padding: 0.6em 1.2em; }
+  .title__nights-k { display: none; }
+  .title__nights { display: contents; }
+}
+.title__nights { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; max-width: 900px; }
+.title__nights-k { flex-basis: 100%; font-family: var(--f-mono); font-size: var(--t-s); letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+.chip { min-height: 44px; padding: 0.4em 1.1em; border: 0; border-radius: 999px; background: rgba(23, 16, 18, 0.75); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px var(--line); font-weight: 700; font-size: var(--t-s); cursor: pointer; }
+.chip:hover { box-shadow: inset 0 0 0 1px var(--paper); }
+.chip.is-armed { background: var(--ember); color: var(--ink); box-shadow: none; }
 .screen--title .btn { animation: pulse 2.6s var(--ease-out) infinite; }
 @keyframes pulse {
   0%, 100% { box-shadow: 0 0 0 0 rgba(255, 74, 28, 0.55); }
@@ -307,6 +321,22 @@ body.is-idle { cursor: none; }
   .slot { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "no move" "game game" "blurb blurb" "qs qs"; }
   .slot__qs { justify-content: space-between; }
   .slot__count { flex: 1; }
+}
+
+/* Saved game nights */
+.nights { margin-top: clamp(32px, 6vh, 64px); padding-top: 1.2rem; border-top: 1px solid var(--line); }
+.nights__note { margin: 0.3rem 0 1rem; color: var(--muted); font-size: var(--t-s); }
+.nights__save { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1rem; }
+.nights__save .field__input { --team: var(--paper); flex: 1 1 220px; min-height: 44px; }
+.nights__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.nights__empty { color: var(--muted); font-size: var(--t-s); }
+.night { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name btns" "meta btns"; align-items: center; gap: 2px 12px; padding: 0.7rem 1rem; border-radius: 14px; background: var(--coal); box-shadow: inset 0 0 0 1px var(--line); }
+.night__name { grid-area: name; font-weight: 800; overflow-wrap: anywhere; }
+.night__meta { grid-area: meta; font-size: var(--t-s); color: var(--muted); }
+.night__btns { grid-area: btns; display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+@media (max-width: 560px) {
+  .night { grid-template-columns: minmax(0, 1fr); grid-template-areas: "name" "meta" "btns"; }
+  .night__btns { justify-content: flex-start; margin-top: 6px; }
 }
 
 /* ---------- Teams ---------- */
@@ -1083,11 +1113,12 @@ body.is-idle .play__hint { opacity: 0; }
 .hang--score .hang__card { width: clamp(170px, 19vw, 300px); padding-bottom: 0.9em; }
 .hang__place { font-family: var(--f-mono); font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.7; }
 .hang__score { font-weight: 900; font-stretch: 70%; font-size: clamp(3rem, 6vw, 6.5rem); line-height: 0.95; font-variant-numeric: tabular-nums; }
-/* Five or more teams: smaller cards so they all fit. */
+/* Five or more teams: smaller cards so they all fit, and room for two rows of scores. */
+.many-teams .view, .many-teams .board { padding-bottom: clamp(170px, 24vh, 250px); }
 .many-teams .teams__hangers { flex-wrap: wrap; gap: clamp(10px, 2vw, 32px); }
 .many-teams .teams__hangers .hang__card { width: clamp(120px, 11vw, 190px); }
-.many-teams .stand__cards { gap: clamp(10px, 1.6vw, 28px); }
-.many-teams .hang--score .hang__card { width: clamp(130px, 12vw, 210px); }
+.many-teams .stand__cards, .many-teams .fin__cards { gap: clamp(10px, 1.2vw, 24px); }
+.many-teams .hang--score .hang__card { width: clamp(120px, 10vw, 200px); }
 .many-teams .hang--score .hang__score { font-size: clamp(2.2rem, 4vw, 4.4rem); }
 .hang--score.is-lead .hang__card { box-shadow: 0 0 0 3px var(--paper), 0 30px 90px -10px var(--team); }
 .board {

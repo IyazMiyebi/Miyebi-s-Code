@@ -25,6 +25,17 @@ controls) has the keys, the setup and a "before the night" checklist on one A4 p
 **Install it as an app** (optional): in Chrome or Edge, use the install icon at the right of
 the address bar. It then opens full screen from the desktop or Start menu, and works offline.
 
+### Teams and saved game nights
+
+Play with 2 to 8 teams, each with its own colour (Ember, Iris, Acid, Ice, Rose, Gold, Mint,
+Steel). Number keys 1–8 score for that team.
+
+At the bottom of **Pick the games**, **Save this night** keeps the teams (names, colours,
+captains, players), the games and the points and timers under a name, in this browser.
+Saved nights appear on the title screen too: one tap sets everything up, with every score
+at 0, and goes straight to the house rules. If a game is under way, loading asks for a
+second tap first.
+
 ## Running it
 
 - **Online:** open the published link (GitHub Pages, see below) on the laptop that's
