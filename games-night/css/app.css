@@ -783,6 +783,14 @@ body.is-idle .play__hint { opacity: 0; }
 /* Emoji puzzles: the emojis are the question, so they're huge. */
 .q__text.is-emoji { display: flex; flex-wrap: wrap; gap: 0.12em 0.3em; max-width: none; font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; font-size: clamp(3.4rem, 11vw, 11rem); line-height: 1.1; }
 .q.is-reveal .q__text.is-emoji { font-size: clamp(2.4rem, 6vw, 6rem); opacity: 1; }
+/* Flags round: the flag is the question. Width capped by height too, so square flags fit. */
+.q__flag { margin: 0 0 clamp(0.6rem, 1.5vh, 1.2rem); }
+svg.flag { stroke: none; stroke-width: 0; stroke-linecap: butt; }
+.q__flag .flag { display: block; width: min(100%, 34rem, 42vh); height: auto; border-radius: 6px; box-shadow: 0 0 0 1px rgba(243, 235, 225, 0.22), 0 18px 40px rgba(0, 0, 0, 0.45); }
+.q.is-reveal .q__flag .flag { width: min(100%, 20rem, 28vh); }
+.q__text.is-flagq { font-size: var(--t-l); max-width: none; }
+@media (max-width: 600px) { .q__flag .flag { width: min(100%, 30vh); } .q.is-reveal .q__flag .flag { width: min(70%, 20vh); } }
+@media (max-height: 500px) { .q__flag .flag { width: min(100%, 40vh); } .q.is-reveal .q__flag .flag { width: min(100%, 28vh); } }
 .q__hint { margin: 0 0 0.6rem; font-family: var(--f-mono); font-size: var(--t-s); letter-spacing: 0.24em; text-transform: uppercase; color: var(--neon); }
 /* Whose turn it is (games played a team at a time). */
 .turn { display: inline-flex; align-items: baseline; gap: 0.6em; margin: 0 0 1rem; padding: 0.35em 0.9em; border-radius: 999px; background: var(--team); color: var(--ink); font-weight: 900; font-stretch: 70%; font-size: var(--t-l); text-transform: uppercase; line-height: 1.1; }

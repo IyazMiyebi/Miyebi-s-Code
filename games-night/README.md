@@ -19,6 +19,11 @@ tap away (The classic, Family night, Quick game, Quiz night, Party games), and t
 can be switched off. Changing the games in the middle of a game starts the scores again, so the
 screen asks first.
 
+**Flags of the World** is a picture round: a flag fills the screen and teams pick the country
+from three. The flags are drawn by the app (26 of them, in `js/flags.js`), so there are no image
+files and it works offline. It's in Quiz night, or pick it for any round; in the editor, each
+question has a list to choose its flag from.
+
 **Themed nights:** Christmas special, Afrobeats party, Throwback night (90s and 2000s), Football
 night, Movie night and Kids' party. Their games (for example Christmas Hits, Afro Quiz, Football
 Higher or Lower, Name the Film, Movie Emoji, Kids' Film Songs, Cartoon Emoji) can also be picked
@@ -209,6 +214,7 @@ Plain HTML, CSS and JavaScript. No build step, nothing to install.
 
 - `index.html`: the page, which loads everything else
 - `data/default-pack.js`: the built-in questions, songs, categories and points (the "game pack")
+- `data/pictures.js`, `js/flags.js`: the Flags of the World round and its flag drawings
 - `data/themes.js`: the themed games (Christmas, Afrobeats, 90s & 2000s, Football, Movies, Kids),
   added to the same pack
 - `js/packs.js`, `js/editor.js`: checking, saving and switching packs, and the editor page

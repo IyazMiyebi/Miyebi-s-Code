@@ -3,7 +3,7 @@
  * after that it opens with no internet at all. When online it always loads the
  * latest files. Bump VERSION when the file list changes.
  */
-const VERSION = "gn-app6-1";
+const VERSION = "gn-app7-1";
 const FILES = [
   "./",
   "index.html",
@@ -21,6 +21,8 @@ const FILES = [
   "fonts/jetbrains-mono-latin-500-normal.woff2",
   "data/default-pack.js",
   "data/themes.js",
+  "data/pictures.js",
+  "js/flags.js",
   "js/store.js",
   "js/lineup.js",
   "js/nights.js",
