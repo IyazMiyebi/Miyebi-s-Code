@@ -34,7 +34,7 @@
                 <span class="hang__string" aria-hidden="true"></span>
                 <div class="hang__card">
                   <span class="hang__hole" aria-hidden="true"></span>
-                  <span class="hang__place">${["1st", "2nd", "3rd", "4th"][t.place - 1]}</span>
+                  <span class="hang__place">${GN.ordinal(t.place)}</span>
                   <span class="hang__name">${esc(t.name)}</span>
                   <span class="hang__score">${t.score}</span>
                 </div>

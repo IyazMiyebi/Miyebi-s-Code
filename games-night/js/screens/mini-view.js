@@ -123,7 +123,7 @@
         }
         if (mode === "stopwatch" && m.times[t.id] != null) {
           const place = order.indexOf(t.id) + 1;
-          text = `${fmt(m.times[t.id])} · ${["1st", "2nd", "3rd", "4th"][place - 1]}`;
+          text = `${fmt(m.times[t.id])} · ${GN.ordinal(place)}`;
           cls = place === 1 ? "is-win" : "is-done";
         }
         if (mode === "last-standing") {

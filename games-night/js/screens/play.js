@@ -133,7 +133,7 @@
               <span class="hang__string" aria-hidden="true"></span>
               <div class="hang__card">
                 <span class="hang__hole" aria-hidden="true"></span>
-                <span class="hang__place">${["1st", "2nd", "3rd", "4th"][t.place - 1]}</span>
+                <span class="hang__place">${GN.ordinal(t.place)}</span>
                 <span class="hang__name">${esc(t.name)}</span>
                 <span class="hang__score" data-score-for="${t.id}">${t.score}</span>
               </div>
@@ -447,7 +447,7 @@
       const g = G(), k = e.key;
       // Mini games: number keys mark a team finished/out, or pick the winner.
       const round = g.round(), ph = GN.store.get().show.phase;
-      const num = /^[1-4]$/.test(k) ? Number(k) : { "!": 1, "@": 2, '"': 2, "#": 3, "£": 3, "$": 4 }[k];
+      const num = GN.digitKey(e);
       if (round && round.kind === "mini" && num && (ph === "question" || ph === "reveal")) {
         const team = GN.store.get().teams[num - 1];
         if (!team) return false;
@@ -463,18 +463,12 @@
         return true;
       }
       if (round && round.kind === "mini" && ph === "question" && k.toLowerCase() === "p" && g.item() && g.item().mode !== "memory") { GN.mini.toggleClock(); return true; }
-      if (/^[1-4]$/.test(k)) {
-        const team = GN.store.get().teams[Number(k) - 1];
+      // Number keys 1–8 score for that team; Shift takes the points away.
+      if (num) {
+        const team = GN.store.get().teams[num - 1];
         if (!team) return false;
         const pts = g.points(g.round());
         g.award(team.id, e.shiftKey ? -pts : pts);
-        return true;
-      }
-      // Shift+number arrives as "!", "@" etc. on many keyboards.
-      const shifted = { "!": 1, "@": 2, '"': 2, "#": 3, "£": 3, "$": 4 }[k];
-      if (shifted && e.shiftKey) {
-        const team = GN.store.get().teams[shifted - 1];
-        if (team) g.award(team.id, -g.points(g.round()));
         return true;
       }
       switch (k.toLowerCase()) {

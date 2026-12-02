@@ -1,5 +1,5 @@
 /*
- * Team setup: 2–4 teams, each with a name, colour, captain and (optionally) players.
+ * Team setup: 2–8 teams, each with a name, colour, captain and (optionally) players.
  * The teams hang on strings at the top; grab one and throw it.
  */
 (function () {
@@ -59,7 +59,7 @@
             </header>
             <div class="count" role="radiogroup" aria-label="Number of teams">
               <span class="count__label">Teams</span>
-              ${[2, 3, 4].map((n) => `<label class="count__opt"><input type="radio" name="team-count" value="${n}"><span>${n}</span></label>`).join("")}
+              ${Array.from({ length: GN.MAX_TEAMS - 1 }, (_, i) => i + 2).map((n) => `<label class="count__opt"><input type="radio" name="team-count" value="${n}"><span>${n}</span></label>`).join("")}
             </div>
             <div class="team-forms" data-forms></div>
             <div class="teams__actions">
@@ -106,7 +106,7 @@
         const even = counts.every((c) => c === counts[0]);
         summaryEl.textContent = total
           ? `${total} players · ${teams.length} teams` + (even ? ` of ${counts[0]}` : "")
-          : `${teams.length} teams · works best with 4–10 players`;
+          : `${teams.length} teams · 2 or more players each works best`;
       }
 
       root.addEventListener("change", (e) => {

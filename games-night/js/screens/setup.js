@@ -53,10 +53,62 @@
             <button class="btn" type="button" data-next data-autofocus>House rules
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
           </div>
+          <section class="nights" aria-labelledby="nights-h">
+            <h3 class="rules__sub" id="nights-h">Saved game nights</h3>
+            <p class="nights__note">Save these teams, games, points and timers to play them again with one tap.</p>
+            <form class="nights__save" data-night-save>
+              <label class="sr" for="night-name">Name for this game night</label>
+              <input id="night-name" class="field__input" maxlength="40" placeholder="For example: Family Christmas" autocomplete="off">
+              <button class="btn btn--small" type="submit">Save this night</button>
+            </form>
+            <ul class="nights__list" data-nights></ul>
+          </section>
         </div>`;
 
       const $ = (q) => root.querySelector(q);
       const game = (id) => games.find((g) => g.id === id);
+
+      // Saved game nights. Loading or deleting takes a second tap when it would lose something.
+      let armed = null;
+      function renderNights() {
+        const list = GN.nights.list();
+        $("[data-nights]").innerHTML = list.length ? list.map((n) => `
+          <li class="night">
+            <span class="night__name">${esc(n.name)}</span>
+            <span class="night__meta">${esc(GN.nights.summary(n))} · saved ${new Date(n.savedAt).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</span>
+            <span class="night__btns">
+              <button type="button" class="btn btn--small${armed === "load:" + n.id ? " btn--danger" : ""}" data-night-load="${n.id}">${armed === "load:" + n.id ? "Tap again: scores go back to 0" : "Load"}</button>
+              <button type="button" class="btn btn--ghost btn--small${armed === "del:" + n.id ? " btn--danger" : ""}" data-night-del="${n.id}" aria-label="${armed === "del:" + n.id ? "Tap again to delete " + esc(n.name) : "Delete " + esc(n.name)}">${armed === "del:" + n.id ? "Tap again to delete" : "Delete"}</button>
+            </span>
+          </li>`).join("") : `<li class="nights__empty">Nothing saved yet.</li>`;
+      }
+      root.addEventListener("submit", (e) => {
+        if (!e.target.matches("[data-night-save]")) return;
+        e.preventDefault();
+        const input = $("#night-name");
+        const night = GN.nights.save(input.value, JSON.parse(JSON.stringify(draft)));
+        if (!night) { GN.ui.toast("This browser wouldn't save it (storage may be full or blocked)."); return; }
+        input.value = "";
+        armed = null;
+        renderNights();
+        GN.ui.toast(`Saved “${night.name}”.`);
+      });
+      root.addEventListener("click", (e) => {
+        const load = e.target.closest("[data-night-load]"), del = e.target.closest("[data-night-del]");
+        if (!load && !del) { if (armed && !e.target.closest(".nights")) { armed = null; renderNights(); } return; }
+        const id = (load || del).dataset[load ? "nightLoad" : "nightDel"];
+        const key = (load ? "load:" : "del:") + id;
+        if (armed !== key && (del || L().inProgress())) { armed = key; renderNights(); root.querySelector(`[data-night-${load ? "load" : "del"}="${id}"]`).focus(); return; }
+        armed = null;
+        if (del) { GN.nights.remove(id); renderNights(); $("#night-name").focus(); return; }
+        const night = GN.nights.load(id);
+        dirty = false;
+        draft = JSON.parse(JSON.stringify(L().current()));
+        normalise();
+        render("[data-next]");
+        renderNights();
+        if (night) GN.ui.toast(`Loaded “${night.name}”: ${GN.nights.summary(night)}.`);
+      });
 
       // Keep every slot playable: counts within the questions left, never an empty slot.
       function normalise() {
@@ -181,6 +233,7 @@
       });
       normalise();
       render();
+      renderNights();
       return unsub;
     }
   };

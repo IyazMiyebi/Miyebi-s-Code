@@ -119,9 +119,30 @@
           <p class="title__ask">Are you ready?</p>
           <button class="btn btn--big" type="button" data-autofocus data-start>Start the show
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <div class="title__nights" data-nights hidden></div>
           <p class="title__hint"><kbd>Space</kbd> next · <kbd>F</kbd> full screen · <kbd>H</kbd> host controls · <kbd>S</kbd> settings</p>
         </div>`;
       root.querySelector("[data-start]").addEventListener("click", () => nav.go("teams"));
+
+      // Saved game nights: one tap sets up the teams and games and goes to the house rules.
+      const nightsEl = root.querySelector("[data-nights]");
+      let armed = null;
+      function renderNights() {
+        const list = GN.nights.list().slice(0, 4);
+        nightsEl.hidden = !list.length;
+        root.querySelector(".title__foot").classList.toggle("has-nights", list.length > 0);
+        nightsEl.innerHTML = list.length ? `<span class="title__nights-k">Or play a saved night</span>` + list.map((n) =>
+          `<button type="button" class="chip${armed === n.id ? " is-armed" : ""}" data-night="${n.id}">${armed === n.id ? "Tap again: scores go back to 0" : GN.esc(n.name)}</button>`).join("") : "";
+      }
+      nightsEl.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-night]");
+        if (!b) return;
+        const id = b.dataset.night;
+        if (armed !== id && GN.lineup.inProgress()) { armed = id; renderNights(); nightsEl.querySelector(`[data-night="${id}"]`).focus(); return; }
+        const night = GN.nights.load(id);
+        if (night) { GN.ui.toast(`Loaded “${night.name}”: ${GN.nights.summary(night)}.`); nav.go("rules"); }
+      });
+      renderNights();
 
       const canvas = root.querySelector("canvas");
       const fx = GN.fx.liquid(canvas, paint(pack));
