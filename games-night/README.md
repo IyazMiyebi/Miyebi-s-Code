@@ -15,9 +15,19 @@ needs no sign-up, and works offline after the first visit.
 After the teams comes **Pick the games**: choose how many rounds (up to 10), which game each
 round is, and how many questions it has. A game can be played more than once; each time it
 gets the next questions in the pack, never the same ones again. Ready-made line-ups are one
-tap away (The full night, Quick game, Quiz night, Party games), and the tie-breaker can be
-switched off. Changing the games in the middle of a game starts the scores again, so the
+tap away (The classic, Family night, Quick game, Quiz night, Party games), and the tie-breaker
+can be switched off. Changing the games in the middle of a game starts the scores again, so the
 screen asks first.
+
+**Themed nights:** Christmas special, Afrobeats party and Throwback night (90s and 2000s). Their
+games (Christmas Hits, Christmas True or False, Christmas Emoji, Afrobeats Hits, Afro Quiz,
+Throwback Hits, Throwback Quiz, Throwback Lyrics) can also be picked one by one: they're grouped
+by theme in each round's list.
+
+**Shuffle the questions** mixes up every game's questions. Most games have 20, more than one
+night uses, so **New mix** gives a fresh set each time. The classic night plays the original
+10 songs, 8 words, 10 brain teasers and 10 categories; with shuffle on, it picks from all of
+them.
 
 The printable **host cheat sheet** (`cheatsheet.html`, also under Settings and in the host
 controls) has the keys, the setup and a "before the night" checklist on one A4 page.
@@ -199,6 +209,7 @@ Plain HTML, CSS and JavaScript. No build step, nothing to install.
 
 - `index.html`: the page, which loads everything else
 - `data/default-pack.js`: the built-in questions, songs, categories and points (the "game pack")
+- `data/themes.js`: the themed games (Christmas, Afrobeats, 90s & 2000s), added to the same pack
 - `js/packs.js`, `js/editor.js`: checking, saving and switching packs, and the editor page
 - `js/store.js`: teams, scores and settings, saved in the browser and shared with the host window
 - `js/game.js`: the show's steps, the countdown and scoring

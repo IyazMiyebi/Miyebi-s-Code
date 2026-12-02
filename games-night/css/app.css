@@ -289,6 +289,9 @@ body.is-idle { cursor: none; }
 .preset__name { font-weight: 800; }
 .preset__note { font-size: var(--t-s); color: var(--muted); }
 .preset[aria-pressed="true"] .preset__note { color: #5e514e; }
+.presets--themes { margin-top: -0.6rem; }
+.preset--theme { background: linear-gradient(135deg, rgba(255, 90, 90, 0.16), rgba(192, 139, 255, 0.12)) var(--coal); }
+.preset--theme[aria-pressed="true"] { background: var(--paper); }
 .step-btn {
   display: grid;
   place-items: center;
@@ -328,7 +331,13 @@ body.is-idle { cursor: none; }
 .slot__count { min-width: 7.5em; text-align: center; font-size: var(--t-s); }
 .slot__count b { font-size: var(--t-m); }
 .slot__move { grid-area: move; display: flex; gap: 4px; }
-.set-row.setup__tb { margin-top: 1rem; padding-top: 1rem; font-size: var(--t-m); }
+.set-row.setup__tb, .set-row.setup__mix { margin-top: 1rem; padding-top: 1rem; font-size: var(--t-m); }
+.set-row.setup__tb + .setup__mix { margin-top: 0; padding-top: 0.6rem; }
+.setup__mix label { display: grid; gap: 2px; cursor: pointer; }
+.setup__hint { font-size: var(--t-s); color: var(--muted); }
+.setup__mixbtns { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.setup__tgl { display: grid; place-items: center end; min-width: 56px; min-height: 48px; margin: -2px 0; cursor: pointer; }
+.slot__theme { font-family: var(--f-mono); font-size: 0.85em; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tint); }
 .setup__full { margin: -0.4rem 0 1rem; font-size: var(--t-s); color: var(--muted); }
 .setup__confirm { margin-top: 1rem; padding: 12px 14px; border-radius: 12px; background: var(--coal); box-shadow: inset 0 0 0 1px var(--ember); display: grid; gap: 8px; }
 .setup__confirm p { margin: 0; }
@@ -661,7 +670,7 @@ a.btn, a.hbtn { text-decoration: none; display: inline-flex; align-items: center
   font-variant-numeric: tabular-nums;
 }
 .set-num small { width: 2em; color: var(--muted); }
-.toggle { appearance: none; width: 46px; height: 26px; border-radius: 999px; background: var(--coal-2); box-shadow: inset 0 0 0 1px var(--line); position: relative; cursor: pointer; transition: background-color 0.2s; }
+.toggle { appearance: none; flex-shrink: 0; width: 46px; height: 26px; border-radius: 999px; background: var(--coal-2); box-shadow: inset 0 0 0 1px var(--line); position: relative; cursor: pointer; transition: background-color 0.2s; }
 .toggle::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--muted); transition: transform 0.2s var(--ease-out), background-color 0.2s; }
 .toggle:checked { background: var(--ember); }
 .toggle:checked::after { transform: translateX(20px); background: var(--paper); }
