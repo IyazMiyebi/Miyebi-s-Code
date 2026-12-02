@@ -3,13 +3,14 @@
  * after that it opens with no internet at all. When online it always loads the
  * latest files. Bump VERSION when the file list changes.
  */
-const VERSION = "gn-app3-1";
+const VERSION = "gn-app4-1";
 const FILES = [
   "./",
   "index.html",
   "cheatsheet.html",
   "manifest.webmanifest",
-  "icons/icon.svg",
+  "icons/favicon-64.png",
+  "icons/apple-touch-icon.png",
   "icons/icon-192.png",
   "icons/icon-512.png",
   "icons/icon-512-maskable.png",
@@ -47,6 +48,7 @@ const FILES = [
   "js/screens/finale.js",
   "js/screens/play.js",
   "js/settings.js",
+  "js/install.js",
   "js/host.js",
   "js/packs.js",
   "js/editor.js",
