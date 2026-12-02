@@ -119,7 +119,10 @@
     // Themed nights.
     { id: "christmas", theme: true, name: "Christmas special", note: "Carols, crackers and quizzes", slots: [["xmas-music", 8], ["xmas-truefalse", 8], ["mini", 2], ["xmas-emoji", 8], ["category", 4]] },
     { id: "afro", theme: true, name: "Afrobeats party", note: "Naija vibes all night", slots: [["afro-music", 8], ["afro-quiz", 8], ["mini", 2], ["emoji", 6], ["category", 4]] },
-    { id: "throwback", theme: true, name: "Throwback night", note: "90s and 2000s classics", slots: [["throwback-music", 8], ["throwback-quiz", 8], ["throwback-lyrics", 8], ["higherlower", 6]] }
+    { id: "throwback", theme: true, name: "Throwback night", note: "90s and 2000s classics", slots: [["throwback-music", 8], ["throwback-quiz", 8], ["throwback-lyrics", 8], ["higherlower", 6]] },
+    { id: "football", theme: true, name: "Football night", note: "For the fans", slots: [["football-quiz", 8], ["football-truefalse", 8], ["mini", 2], ["football-higherlower", 8], ["category", 4]] },
+    { id: "movies", theme: true, name: "Movie night", note: "Songs, quotes and emojis from the films", slots: [["movie-music", 8], ["movie-quotes", 8], ["movie-emoji", 8], ["movie-higherlower", 6]] },
+    { id: "kids", theme: true, name: "Kids' party", note: "Easy and fun for younger players", slots: [["kids-music", 6], ["kids-truefalse", 8], ["kids-emoji", 8], ["mini", 2], ["kids-oddone", 6]] }
   ];
   function preset(id, pack = S().pack) {
     const p = PRESETS.find((x) => x.id === id);

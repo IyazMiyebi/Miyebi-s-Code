@@ -19,10 +19,10 @@ tap away (The classic, Family night, Quick game, Quiz night, Party games), and t
 can be switched off. Changing the games in the middle of a game starts the scores again, so the
 screen asks first.
 
-**Themed nights:** Christmas special, Afrobeats party and Throwback night (90s and 2000s). Their
-games (Christmas Hits, Christmas True or False, Christmas Emoji, Afrobeats Hits, Afro Quiz,
-Throwback Hits, Throwback Quiz, Throwback Lyrics) can also be picked one by one: they're grouped
-by theme in each round's list.
+**Themed nights:** Christmas special, Afrobeats party, Throwback night (90s and 2000s), Football
+night, Movie night and Kids' party. Their games (for example Christmas Hits, Afro Quiz, Football
+Higher or Lower, Name the Film, Movie Emoji, Kids' Film Songs, Cartoon Emoji) can also be picked
+one by one: they're grouped by theme in each round's list.
 
 **Shuffle the questions** mixes up every game's questions. Most games have 20, more than one
 night uses, so **New mix** gives a fresh set each time. The classic night plays the original
@@ -209,7 +209,8 @@ Plain HTML, CSS and JavaScript. No build step, nothing to install.
 
 - `index.html`: the page, which loads everything else
 - `data/default-pack.js`: the built-in questions, songs, categories and points (the "game pack")
-- `data/themes.js`: the themed games (Christmas, Afrobeats, 90s & 2000s), added to the same pack
+- `data/themes.js`: the themed games (Christmas, Afrobeats, 90s & 2000s, Football, Movies, Kids),
+  added to the same pack
 - `js/packs.js`, `js/editor.js`: checking, saving and switching packs, and the editor page
 - `js/store.js`: teams, scores and settings, saved in the browser and shared with the host window
 - `js/game.js`: the show's steps, the countdown and scoring

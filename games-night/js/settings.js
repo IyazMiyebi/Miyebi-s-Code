@@ -34,19 +34,21 @@
     const each = (r) => (r.turns ? "per turn" : "per " + GN.lineup.noun(r, 1));
     const label = (rs) => {
       const names = rs.map((r) => r.name);
-      const who = names.length > 1 ? names.slice(0, -1).join(", ") + " & " + names[names.length - 1] : names[0];
+      // Long lists would crowd the row: "True or False + 3 more" (all names in the tooltip).
+      const who = names.length > 2 ? `${names[0]} + ${names.length - 1} more`
+        : names.length > 1 ? names.join(" & ") : names[0];
       const per = new Set(rs.map(each)).size === 1 ? each(rs[0]) : "per question";
       return `${who}: ${per}`;
     };
-    const extra = [...groups].map(([key, rs]) => [key, label(rs)]);
+    const extra = [...groups].map(([key, rs]) => [key, label(rs), rs.map((r) => r.name).join(", ")]);
     return {
       POINTS: [...POINTS, ...extra],
-      TIMERS: [...TIMERS, ...extra.map(([key, l]) => [key + "Seconds", l])]
+      TIMERS: [...TIMERS, ...extra.map(([key, l, all]) => [key + "Seconds", l, all])]
     };
   }
 
-  function numberRow([key, label], value, unit) {
-    return `<label class="set-row"><span>${label}</span>
+  function numberRow([key, label, all], value, unit) {
+    return `<label class="set-row"${all ? ` title="${String(all).replace(/"/g, "&quot;")}"` : ""}><span>${label}</span>
       <span class="set-num"><input id="set-${key}" type="number" inputmode="numeric" min="0" max="999" step="1" value="${value}" data-rule="${key}"><small>${unit}</small></span></label>`;
   }
 
