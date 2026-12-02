@@ -46,7 +46,7 @@
             <label for="mix"><span>Shuffle the questions</span><small class="setup__hint">Different questions in a different order each time you mix.</small></label>
             <span class="setup__mixbtns">
               <button type="button" class="btn btn--ghost btn--small" data-remix hidden>New mix</button>
-              <input id="mix" type="checkbox" class="toggle" data-mix>
+              <label class="setup__tgl"><span class="sr">Shuffle the questions</span><input id="mix" type="checkbox" class="toggle" data-mix></label>
             </span>
           </div>
           <div class="setup__confirm" data-confirm hidden role="alert">

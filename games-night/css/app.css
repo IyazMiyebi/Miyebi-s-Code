@@ -336,6 +336,7 @@ body.is-idle { cursor: none; }
 .setup__mix label { display: grid; gap: 2px; cursor: pointer; }
 .setup__hint { font-size: var(--t-s); color: var(--muted); }
 .setup__mixbtns { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.setup__tgl { display: grid; place-items: center end; min-width: 56px; min-height: 48px; margin: -2px 0; cursor: pointer; }
 .slot__theme { font-family: var(--f-mono); font-size: 0.85em; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tint); }
 .setup__full { margin: -0.4rem 0 1rem; font-size: var(--t-s); color: var(--muted); }
 .setup__confirm { margin-top: 1rem; padding: 12px 14px; border-radius: 12px; background: var(--coal); box-shadow: inset 0 0 0 1px var(--ember); display: grid; gap: 8px; }
@@ -669,7 +670,7 @@ a.btn, a.hbtn { text-decoration: none; display: inline-flex; align-items: center
   font-variant-numeric: tabular-nums;
 }
 .set-num small { width: 2em; color: var(--muted); }
-.toggle { appearance: none; width: 46px; height: 26px; border-radius: 999px; background: var(--coal-2); box-shadow: inset 0 0 0 1px var(--line); position: relative; cursor: pointer; transition: background-color 0.2s; }
+.toggle { appearance: none; flex-shrink: 0; width: 46px; height: 26px; border-radius: 999px; background: var(--coal-2); box-shadow: inset 0 0 0 1px var(--line); position: relative; cursor: pointer; transition: background-color 0.2s; }
 .toggle::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--muted); transition: transform 0.2s var(--ease-out), background-color 0.2s; }
 .toggle:checked { background: var(--ember); }
 .toggle:checked::after { transform: translateX(20px); background: var(--paper); }
