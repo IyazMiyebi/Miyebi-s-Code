@@ -110,7 +110,7 @@
   /* Keyboard */
   document.addEventListener("keydown", (e) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
-    if (GN.settings.isOpen()) return;
+    if (GN.settings.isOpen() || document.querySelector("dialog[open]")) return;
     const t = e.target;
     if (t.matches("input, textarea, select, [contenteditable]")) return;
     // Space and Enter on a focused button press that button instead.
@@ -177,4 +177,5 @@
 
   const start = GN.store.get().screen;
   go(GN.screens[start] ? start : "title");
+  GN.install.welcomeOnce();
 })();

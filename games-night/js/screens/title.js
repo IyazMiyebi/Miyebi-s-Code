@@ -120,6 +120,7 @@
           <button class="btn btn--big" type="button" data-autofocus data-start>Start the show
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
           <div class="title__nights" data-nights hidden></div>
+          <button type="button" class="chip chip--quiet" data-install hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 11l4 4 4-4M5 20h14"/></svg> Add to home screen</button>
           <p class="title__hint"><kbd>Space</kbd> next · <kbd>F</kbd> full screen · <kbd>H</kbd> host controls · <kbd>S</kbd> settings</p>
         </div>`;
       root.querySelector("[data-start]").addEventListener("click", () => nav.go("teams"));
@@ -144,6 +145,13 @@
       });
       renderNights();
 
+      // On a phone or tablet (or where the browser offers it), a way to install the app.
+      const installBtn = root.querySelector("[data-install]");
+      const syncInstall = () => { const k = GN.install.kind(); installBtn.hidden = k === "installed" || (k === "steps" && !GN.touchUI()); };
+      installBtn.addEventListener("click", () => GN.install.install());
+      document.addEventListener("gn:install-change", syncInstall);
+      syncInstall();
+
       const canvas = root.querySelector("canvas");
       const fx = GN.fx.liquid(canvas, paint(pack));
       let alive = true;
@@ -154,7 +162,7 @@
       const unsub = GN.store.subscribe(() => fx.play());
       // A welcome splash in the middle of the title.
       const hello = setTimeout(() => fx.drop(0.5, 0.48), 500);
-      return () => { alive = false; clearTimeout(hello); unsub(); fx.destroy(); };
+      return () => { alive = false; clearTimeout(hello); unsub(); fx.destroy(); document.removeEventListener("gn:install-change", syncInstall); };
     }
   };
 })();

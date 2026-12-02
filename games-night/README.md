@@ -22,8 +22,15 @@ screen asks first.
 The printable **host cheat sheet** (`cheatsheet.html`, also under Settings and in the host
 controls) has the keys, the setup and a "before the night" checklist on one A4 page.
 
-**Install it as an app** (optional): in Chrome or Edge, use the install icon at the right of
-the address bar. It then opens full screen from the desktop or Start menu, and works offline.
+**Install it as an app** (optional): it then opens full screen from the home screen, desktop
+or Start menu, and works offline.
+
+- **Android, Chrome, Edge:** tap **Add to home screen** on the title screen, or Settings → App →
+  **Install on this device**.
+- **iPhone and iPad:** Share → **Add to Home Screen** (the same button shows these steps).
+
+The first visit shows a short **welcome guide**; it's under Settings → App → **How Games Night
+works** any time.
 
 ### Teams and saved game nights
 
