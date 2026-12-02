@@ -56,6 +56,7 @@ GN.defaultPack = {
     {
       id: "music",
       kind: "music",
+      play: 10, // how many the classic night plays; the rest are spares
       number: 1,
       name: "Music Challenge",
       blurb: "Name that tune from the first few seconds.",
@@ -75,12 +76,23 @@ GN.defaultPack = {
         { title: "Last Last", artist: "Burna Boy" },
         { title: "Umbrella", artist: "Rihanna ft. Jay-Z" },
         { title: "Ojuelegba", artist: "Wizkid" },
-        { title: "Uptown Funk", artist: "Mark Ronson ft. Bruno Mars" }
+        { title: "Uptown Funk", artist: "Mark Ronson ft. Bruno Mars" },
+        { title: "Rolling in the Deep", artist: "Adele" },
+        { title: "Blinding Lights", artist: "The Weeknd" },
+        { title: "Single Ladies (Put a Ring on It)", artist: "Beyoncé" },
+        { title: "Billie Jean", artist: "Michael Jackson" },
+        { title: "Bad Guy", artist: "Billie Eilish" },
+        { title: "Happy", artist: "Pharrell Williams" },
+        { title: "Flowers", artist: "Miley Cyrus" },
+        { title: "Hips Don't Lie", artist: "Shakira ft. Wyclef Jean" },
+        { title: "Old Town Road", artist: "Lil Nas X" },
+        { title: "Levitating", artist: "Dua Lipa" }
       ]
     },
     {
       id: "scramble",
       kind: "scramble",
+      play: 8, // how many the classic night plays; the rest are spares
       number: 2,
       name: "Nauseous",
       subtitle: "Word Scramble",
@@ -99,12 +111,21 @@ GN.defaultPack = {
         { answer: "CAMERA", scrambled: "RACEMA" },
         { answer: "CAPTAIN", scrambled: "NAITCAP" },
         { answer: "TELEVISION", scrambled: "ESILVOTNIE" },
-        { answer: "UMBRELLA", scrambled: "ERBMULLA" }
+        { answer: "UMBRELLA", scrambled: "ERBMULLA" },
+        { answer: "ELEPHANT" },
+        { answer: "BIRTHDAY" },
+        { answer: "KANGAROO" },
+        { answer: "PINEAPPLE" },
+        { answer: "VOLCANO" },
+        { answer: "GUITAR" },
+        { answer: "DINOSAUR" },
+        { answer: "PASSPORT" }
       ]
     },
     {
       id: "brain",
       kind: "quiz",
+      play: 10, // how many the classic night plays; the rest are spares
       number: 3,
       name: "Brain Games",
       blurb: "Logic, riddles and a little maths.",
@@ -123,7 +144,17 @@ GN.defaultPack = {
         { q: "Which is heavier: 1 kg of feathers or 1 kg of bricks?", a: "Neither. Both weigh 1 kg" },
         { q: "A farmer has 17 sheep. All but 9 run away. How many remain?", a: "9" },
         { q: "What has many teeth but cannot bite?", a: "A comb" },
-        { q: "If yesterday was Monday, what day is tomorrow?", a: "Wednesday" }
+        { q: "If yesterday was Monday, what day is tomorrow?", a: "Wednesday" },
+        { q: "How many months have 28 days?", a: "All 12 of them" },
+        { q: "What can you catch but not throw?", a: "A cold" },
+        { q: "What comes next? 1, 1, 2, 3, 5, 8, __", a: "13 (add the two before)" },
+        { q: "Tom's mother has three children: April, May and who?", a: "Tom" },
+        { q: "What gets wetter the more it dries?", a: "A towel" },
+        { q: "What is half of 2, plus 2?", a: "3" },
+        { q: "How many times can you take 5 away from 25?", a: "Once. After that it's 20" },
+        { q: "I'm tall when I'm young and short when I'm old. What am I?", a: "A candle" },
+        { q: "A train leaves at 10:45 and the journey takes 2 hours 30 minutes. When does it arrive?", a: "1:15" },
+        { q: "A clock shows 3:15. What's the angle between the hands?", a: "7.5°. The hour hand has moved a quarter of the way to 4" }
       ]
     },
     {
@@ -148,6 +179,7 @@ GN.defaultPack = {
     {
       id: "category",
       kind: "category",
+      play: 10, // how many the classic night plays; the rest are spares
       number: 5,
       name: "Category Bank",
       blurb: "Teams take turns naming things in a category.",
@@ -166,7 +198,17 @@ GN.defaultPack = {
         "Fruits",
         "Things smaller than your phone",
         "Things with wheels",
-        "Celebrities with one-word stage names"
+        "Celebrities with one-word stage names",
+        "Things at the beach",
+        "Pizza toppings",
+        "Animals that live in water",
+        "Breakfast foods",
+        "TV shows",
+        "Words that rhyme with “cat”",
+        "Card and board games",
+        "Things you pack for a holiday",
+        "Jobs",
+        "Colours"
       ]
     },
 
@@ -179,7 +221,8 @@ GN.defaultPack = {
                  `correct` is the right option, counting from 1
        style     "emoji": the question is shown huge
        turns     one team per question, taking turns
-       tint      the game's colour on the setup screen */
+       tint      the game's colour on the setup screen
+       (Any game can have `play`: how many questions the classic night uses.) */
     {
       id: "truefalse",
       kind: "quiz",
@@ -208,7 +251,15 @@ GN.defaultPack = {
         { q: "A day on Venus is longer than a year on Venus.", correct: 1, a: "One spin takes 243 Earth days; one orbit takes 225." },
         { q: "Sharks are mammals.", correct: 2, a: "They're fish. Whales and dolphins are the mammals." },
         { q: "Honey can stay edible for thousands of years.", correct: 1, a: "Sealed honey keeps almost for ever." },
-        { q: "Napoleon was unusually short.", correct: 2, a: "He was about 1.69 m, average for his time." }
+        { q: "Napoleon was unusually short.", correct: 2, a: "He was about 1.69 m, average for his time." },
+        { q: "The Pacific is the largest ocean on Earth.", correct: 1, a: "Bigger than all the land on Earth put together." },
+        { q: "A tomato is a fruit.", correct: 1, a: "To a botanist, yes: it grows from the flower and holds seeds." },
+        { q: "Mount Kilimanjaro is in Kenya.", correct: 2, a: "It's in Tanzania." },
+        { q: "Penguins live at the North Pole.", correct: 2, a: "Wild penguins live almost only in the southern half of the world." },
+        { q: "Water boils at a lower temperature at the top of a mountain.", correct: 1, a: "Less air pressure, so it boils sooner." },
+        { q: "The Sahara is the largest desert in the world.", correct: 2, a: "Antarctica is. The Sahara is the largest hot desert." },
+        { q: "Spiders are insects.", correct: 2, a: "They're arachnids: eight legs, not six." },
+        { q: "Nigeria has the largest population in Africa.", correct: 1, a: "More than 200 million people." }
       ]
     },
     {
@@ -239,7 +290,15 @@ GN.defaultPack = {
         { q: "The first iPhone came out in 2010.", correct: 2, a: "2007." },
         { q: "Usain Bolt's 100 m world record is 9.9 seconds.", correct: 2, a: "9.58 seconds." },
         { q: "The Moon is 100,000 km from Earth.", correct: 1, a: "About 384,000 km." },
-        { q: "A blue whale's heart weighs 50 kg.", correct: 1, a: "About 180 kg." }
+        { q: "A blue whale's heart weighs 50 kg.", correct: 1, a: "About 180 kg." },
+        { q: "A cheetah's top speed is 60 km/h.", correct: 1, a: "About 100 to 120 km/h." },
+        { q: "The Great Pyramid of Giza is 1,000 years old.", correct: 1, a: "About 4,500 years old." },
+        { q: "An octopus has 6 arms.", correct: 1, a: "8 arms." },
+        { q: "The first football World Cup was in 1950.", correct: 2, a: "1930, in Uruguay." },
+        { q: "A marathon is 50 km long.", correct: 2, a: "42.195 km." },
+        { q: "The human body is 30% water.", correct: 1, a: "About 60%." },
+        { q: "The Burj Khalifa is 500 metres tall.", correct: 1, a: "828 metres." },
+        { q: "Africa has 30 countries.", correct: 1, a: "54 countries." }
       ]
     },
     {
@@ -267,7 +326,16 @@ GN.defaultPack = {
         { hint: "Neil Diamond · Sweet Caroline", q: "“Sweet Caroline, ba ba ba…”", a: "Good times never seemed so good" },
         { hint: "Miley Cyrus · Wrecking Ball", q: "“I came in like a…”", a: "…wrecking ball" },
         { hint: "Queen · We Will Rock You", q: "“We will, we will…”", a: "…rock you" },
-        { hint: "Justin Bieber · Baby", q: "“Baby, baby, baby, oh, like baby, baby, baby…”", a: "…no" }
+        { hint: "Justin Bieber · Baby", q: "“Baby, baby, baby, oh, like baby, baby, baby…”", a: "…no" },
+        { hint: "Bruno Mars · Just the Way You Are", q: "“'Cause you're amazing, just the way…”", a: "…you are" },
+        { hint: "Pharrell Williams · Happy", q: "“Clap along if you feel like a room without a…”", a: "…roof" },
+        { hint: "ABBA · Dancing Queen", q: "“You can dance, you can jive, having the time of…”", a: "…your life" },
+        { hint: "Gloria Gaynor · I Will Survive", q: "“At first I was afraid, I was…”", a: "…petrified" },
+        { hint: "Whitney Houston · I Wanna Dance with Somebody", q: "“I wanna dance with somebody, I wanna feel the heat with…”", a: "…somebody" },
+        { hint: "Ed Sheeran · Perfect", q: "“I found a love for…”", a: "…me" },
+        { hint: "Lady Gaga · Bad Romance", q: "“I want your love and I want your revenge, you and me could write a…”", a: "…bad romance" },
+        { hint: "Michael Jackson · Billie Jean", q: "“Billie Jean is not my…”", a: "…lover" },
+        { hint: "Katy Perry · Roar", q: "“'Cause I am a champion, and you're gonna hear me…”", a: "…roar" }
       ]
     },
     {
@@ -295,7 +363,17 @@ GN.defaultPack = {
         { q: "Which is the odd one out?", options: ["Square", "Triangle", "Circle", "Rectangle"], correct: 3, a: "Circle: no straight sides." },
         { q: "Which is the odd one out?", options: ["Ruby", "Emerald", "Pearl", "Sapphire"], correct: 3, a: "Pearl: grown by an oyster, not mined." },
         { q: "Which is the odd one out?", options: ["Lagos", "Accra", "Nairobi", "Kinshasa"], correct: 1, a: "Lagos isn't a capital. Abuja is." },
-        { q: "Which is the odd one out?", options: ["Penguin", "Ostrich", "Eagle", "Emu"], correct: 3, a: "Eagle: the others can't fly." }
+        { q: "Which is the odd one out?", options: ["Penguin", "Ostrich", "Eagle", "Emu"], correct: 3, a: "Eagle: the others can't fly." },
+        { q: "Which is the odd one out?", options: ["Apple", "Banana", "Potato", "Mango"], correct: 3, a: "Potato: the others are fruits." },
+        { q: "Which is the odd one out?", options: ["Lion", "Tiger", "Wolf", "Leopard"], correct: 3, a: "Wolf: the others are big cats." },
+        { q: "Which is the odd one out?", options: ["Monday", "Friday", "June", "Sunday"], correct: 3, a: "June is a month." },
+        { q: "Which is the odd one out?", options: ["Nile", "Amazon", "Sahara", "Thames"], correct: 3, a: "Sahara: a desert, not a river." },
+        { q: "Which is the odd one out?", options: ["Football", "Tennis", "Golf", "Chess"], correct: 4, a: "Chess: no ball." },
+        { q: "Which is the odd one out?", options: ["Jupiter", "Saturn", "The Moon", "Neptune"], correct: 3, a: "The Moon isn't a planet." },
+        { q: "Which is the odd one out?", options: ["Kettle", "Toaster", "Pillow", "Microwave"], correct: 3, a: "Pillow: it doesn't plug in." },
+        { q: "Which is the odd one out?", options: ["Hexagon", "Pentagon", "Octagon", "Cube"], correct: 4, a: "Cube: a solid, not a flat shape." },
+        { q: "Which is the odd one out?", options: ["Bee", "Butterfly", "Spider", "Ant"], correct: 3, a: "Spider: not an insect." },
+        { q: "Which is the odd one out?", options: ["Red", "Blue", "Yellow", "Green"], correct: 4, a: "Green: not a primary colour for painting." }
       ]
     },
     {
@@ -325,7 +403,15 @@ GN.defaultPack = {
         { hint: "Film", q: "🏴‍☠️ 🌊 ⚓", a: "Pirates of the Caribbean" },
         { hint: "Film", q: "🐠 🔍", a: "Finding Nemo" },
         { hint: "Song", q: "☔ 🌂", a: "Umbrella (Rihanna)" },
-        { hint: "Celebration", q: "🎃 👻 🍬", a: "Halloween" }
+        { hint: "Celebration", q: "🎃 👻 🍬", a: "Halloween" },
+        { hint: "Film", q: "🦖 🏝️", a: "Jurassic Park" },
+        { hint: "Film", q: "👽 📞 🏠", a: "E.T." },
+        { hint: "Film", q: "🐀 👨‍🍳", a: "Ratatouille" },
+        { hint: "Film", q: "🐼 🥋", a: "Kung Fu Panda" },
+        { hint: "Film", q: "🖤 🐆 👑", a: "Black Panther" },
+        { hint: "Film", q: "🧊 🦣 🦥", a: "Ice Age" },
+        { hint: "Film", q: "⚡ 👓 🧙", a: "Harry Potter" },
+        { hint: "Song", q: "💃 👑", a: "Dancing Queen (ABBA)" }
       ]
     },
     {
@@ -353,7 +439,17 @@ GN.defaultPack = {
         { q: "“Life is like a box of chocolates.”", options: ["Willy Wonka", "Forrest Gump", "Mr Bean"], correct: 2, a: "Forrest Gump, 1994." },
         { q: "“Why so serious?”", options: ["Darth Vader", "Batman", "The Joker"], correct: 3, a: "The Dark Knight, 2008." },
         { q: "“I'm the king of the world!”", options: ["Jack in Titanic", "Simba", "Elvis Presley"], correct: 1, a: "Titanic, 1997." },
-        { q: "“Elementary, my dear Watson.”", options: ["Hercule Poirot", "Sherlock Holmes", "James Bond"], correct: 2, a: "Though never in those exact words in the books." }
+        { q: "“Elementary, my dear Watson.”", options: ["Hercule Poirot", "Sherlock Holmes", "James Bond"], correct: 2, a: "Though never in those exact words in the books." },
+        { q: "“May the Force be with you.”", options: ["Han Solo", "Captain Kirk", "Gandalf"], correct: 1, a: "Star Wars, 1977." },
+        { q: "“You shall not pass!”", options: ["Dumbledore", "Gandalf", "Merlin"], correct: 2, a: "The Lord of the Rings." },
+        { q: "“Just keep swimming.”", options: ["Nemo", "Dory", "Marlin"], correct: 2, a: "Finding Nemo." },
+        { q: "“I'm gonna make him an offer he can't refuse.”", options: ["Tony Montana", "Vito Corleone", "Al Capone"], correct: 2, a: "The Godfather, 1972." },
+        { q: "“There's no place like home.”", options: ["Dorothy", "Alice", "Cinderella"], correct: 1, a: "The Wizard of Oz." },
+        { q: "“With great power comes great responsibility.”", options: ["Uncle Ben", "Professor X", "Alfred"], correct: 1, a: "Spider-Man." },
+        { q: "“No, I am your father.”", options: ["Darth Vader", "Mufasa", "Thanos"], correct: 1, a: "The Empire Strikes Back, 1980." },
+        { q: "“Let it go, let it go!”", options: ["Elsa", "Anna", "Moana"], correct: 1, a: "Frozen." },
+        { q: "“Wakanda forever!”", options: ["T'Challa", "Black Widow", "Captain America"], correct: 1, a: "Black Panther." },
+        { q: "“You're a wizard, Harry.”", options: ["Dumbledore", "Hagrid", "Snape"], correct: 2, a: "Harry Potter." }
       ]
     },
     {
@@ -382,7 +478,17 @@ GN.defaultPack = {
         { q: "Name 5 things that are yellow", a: "Banana, sun, lemon, sweetcorn, a school bus…" },
         { q: "Name 5 superheroes", a: "Superman, Batman, Black Panther, Spider-Man, Wonder Woman…" },
         { q: "Name 5 board games", a: "Monopoly, Scrabble, Ludo, Chess, Cluedo…" },
-        { q: "Name 5 football clubs", a: "Arsenal, Barcelona, Real Madrid, Chelsea, Liverpool…" }
+        { q: "Name 5 football clubs", a: "Arsenal, Barcelona, Real Madrid, Chelsea, Liverpool…" },
+        { q: "Name 5 African animals", a: "Lion, elephant, giraffe, zebra, hippo…" },
+        { q: "Name 5 kinds of bread", a: "Baguette, pitta, naan, agege bread, bagel…" },
+        { q: "Name 5 things in a classroom", a: "Desk, chair, whiteboard, pen, books…" },
+        { q: "Name 5 West African dishes", a: "Jollof rice, suya, egusi soup, fufu, puff-puff…" },
+        { q: "Name 5 planets", a: "Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune" },
+        { q: "Name 5 cartoon characters", a: "Mickey Mouse, SpongeBob, Bart Simpson, Peppa Pig, Bugs Bunny…" },
+        { q: "Name 5 sports played with a ball", a: "Football, tennis, basketball, cricket, rugby…" },
+        { q: "Name 5 things you wear in winter", a: "Coat, scarf, gloves, hat, boots…" },
+        { q: "Name 5 words that start with Z", a: "Zebra, zoo, zip, zero, zigzag…" },
+        { q: "Name 5 colours of the rainbow", a: "Red, orange, yellow, green, blue, indigo, violet" }
       ]
     },
 

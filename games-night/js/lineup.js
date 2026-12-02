@@ -5,7 +5,10 @@
  * No line-up (null) means the pack's own running order: its numbered rounds. Games with
  * no number are in the library only, ready to be picked.
  *
- *   lineup = { rounds: [{ game: "brain", count: 5 }, …], tiebreak: true }
+ *   lineup = { rounds: [{ game: "brain", count: 5 }, …], tiebreak: true, shuffle: 81723 }
+ *
+ * `shuffle` (a number) mixes up each game's questions: the same number always gives the
+ * same order, so the TV and the host's window agree. A new number is a new mix.
  */
 (function () {
   const S = () => GN.store.get();
@@ -32,7 +35,18 @@
   const library = (pack = S().pack) => pack.rounds.filter((r) => r.kind !== "tiebreak" && r.items.length);
 
   // The pack's own running order (its numbered rounds), with every question.
-  const fromPack = (pack = S().pack) => ({ rounds: library(pack).filter((g) => g.number).map((g) => ({ game: g.id, count: g.items.length })), tiebreak: true });
+  // A game's `play` says how many questions the classic night uses (the rest are spares).
+  const fromPack = (pack = S().pack) => ({ rounds: library(pack).filter((g) => g.number).map((g) => ({ game: g.id, count: Math.min(g.items.length, g.play || g.items.length) })), tiebreak: true });
+
+  // A repeatable shuffle: the same seed and game always give the same order.
+  function mixed(items, seed, salt) {
+    let h = (seed >>> 0) ^ 0x9e3779b9;
+    for (const c of salt) h = Math.imul(h ^ c.charCodeAt(0), 0x01000193);
+    const rand = () => { h = (h + 0x6d2b79f5) | 0; let t = Math.imul(h ^ (h >>> 15), 1 | h); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+    const out = items.slice();
+    for (let i = out.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; }
+    return out;
+  }
 
   // How many of a game's questions are still free for line-up slot `index`.
   function left(pack, rounds, index) {
@@ -47,11 +61,13 @@
   function build(pack, lineup) {
     if (!lineup || !Array.isArray(lineup.rounds)) lineup = fromPack(pack);
     const games = library(pack), used = {}, parts = {}, out = [];
+    const seed = typeof lineup.shuffle === "number" ? lineup.shuffle : null;
     for (const entry of lineup.rounds) {
       const g = games.find((x) => x.id === entry.game);
       if (!g) continue;
       const from = used[g.id] || 0;
-      const items = g.items.slice(from, from + Math.max(1, Math.floor(entry.count) || 1));
+      const pool = seed == null ? g.items : mixed(g.items, seed, g.id);
+      const items = pool.slice(from, from + Math.max(1, Math.floor(entry.count) || 1));
       if (!items.length) continue;
       used[g.id] = from + items.length;
       const part = (parts[g.id] = (parts[g.id] || 0) + 1);
@@ -99,7 +115,11 @@
     { id: "family", name: "Family night", note: "Something for every age", slots: [["truefalse", 6], ["emoji", 6], ["higherlower", 6], ["mini", 2], ["music", 5]] },
     { id: "quick", name: "Quick game", note: "Three short rounds", slots: [["truefalse", 5], ["oddoneout", 5], ["music", 5]] },
     { id: "quiz", name: "Quiz night", note: "Brains, words and facts", slots: [["brain", 5], ["truefalse", 6], ["scramble", 4], ["whosaid", 5], ["higherlower", 6], ["oddoneout", 5]] },
-    { id: "party", name: "Party games", note: "Loud and on your feet", slots: [["mini", 3], ["lyrics", 6], ["namefive", 4], ["category", 4], ["emoji", 6]] }
+    { id: "party", name: "Party games", note: "Loud and on your feet", slots: [["mini", 3], ["lyrics", 6], ["namefive", 4], ["category", 4], ["emoji", 6]] },
+    // Themed nights.
+    { id: "christmas", theme: true, name: "Christmas special", note: "Carols, crackers and quizzes", slots: [["xmas-music", 8], ["xmas-truefalse", 8], ["mini", 2], ["xmas-emoji", 8], ["category", 4]] },
+    { id: "afro", theme: true, name: "Afrobeats party", note: "Naija vibes all night", slots: [["afro-music", 8], ["afro-quiz", 8], ["mini", 2], ["emoji", 6], ["category", 4]] },
+    { id: "throwback", theme: true, name: "Throwback night", note: "90s and 2000s classics", slots: [["throwback-music", 8], ["throwback-quiz", 8], ["throwback-lyrics", 8], ["higherlower", 6]] }
   ];
   function preset(id, pack = S().pack) {
     const p = PRESETS.find((x) => x.id === id);
@@ -130,6 +150,7 @@
     // The line-up being used now (the pack's own when none has been picked).
     current: () => S().lineup || fromPack(),
     // Which preset (if any) the current line-up matches.
+    mixed,
     matches(lineup = GN.lineup.current()) {
       const same = (a, b) => !!a && !!b && JSON.stringify(a.rounds) === JSON.stringify(b.rounds);
       return (PRESETS.find((p) => same(preset(p.id), lineup)) || {}).id || null;

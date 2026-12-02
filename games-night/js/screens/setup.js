@@ -31,6 +31,7 @@
             <p class="teams__summary" data-summary aria-live="polite"></p>
           </header>
           <div class="presets" role="group" aria-label="Ready-made line-ups" data-presets></div>
+          <div class="presets presets--themes" role="group" aria-label="Themed nights" data-themes></div>
           <div class="count setup__count">
             <span class="count__label" id="rounds-label">Rounds</span>
             <button type="button" class="step-btn" data-rounds="-1" aria-label="One round fewer">−</button>
@@ -41,6 +42,13 @@
           <ol class="slots" data-slots></ol>
           ${hasTiebreak ? `<label class="set-row setup__tb"><span>Tie-breaker if the top teams finish level</span>
             <input type="checkbox" class="toggle" data-tb></label>` : ""}
+          <div class="set-row setup__mix">
+            <label for="mix"><span>Shuffle the questions</span><small class="setup__hint">Different questions in a different order each time you mix.</small></label>
+            <span class="setup__mixbtns">
+              <button type="button" class="btn btn--ghost btn--small" data-remix hidden>New mix</button>
+              <input id="mix" type="checkbox" class="toggle" data-mix>
+            </span>
+          </div>
           <div class="setup__confirm" data-confirm hidden role="alert">
             <p>A game is under way. Playing these games instead starts every team's score again from 0.</p>
             <div class="set-reset__btns">
@@ -67,6 +75,7 @@
 
       const $ = (q) => root.querySelector(q);
       const game = (id) => games.find((g) => g.id === id);
+      const newSeed = (old) => { let n; do n = 1 + Math.floor(Math.random() * 2147483646); while (n === old); return n; };
 
       // Saved game nights. Loading or deleting takes a second tap when it would lose something.
       let armed = null;
@@ -138,17 +147,23 @@
       function slotHTML(e, i) {
         const g = game(e.game);
         const free = L().left(pack, draft.rounds, i);
-        const options = games.map((x) => {
+        const option = (x) => {
           const can = L().left(pack, [...draft.rounds.slice(0, i), { game: x.id, count: 1 }], i) > 0;
           return `<option value="${esc(x.id)}" ${x.id === e.game ? "selected" : ""} ${can ? "" : "disabled"}>${esc(x.name)}${can ? "" : " (all used)"}</option>`;
-        }).join("");
+        };
+        // Everyday games first, then one group per theme.
+        const themes = [...new Set(games.map((x) => x.theme).filter(Boolean))];
+        const options = themes.length
+          ? `<optgroup label="Games">${games.filter((x) => !x.theme).map(option).join("")}</optgroup>` +
+            themes.map((t) => `<optgroup label="${esc(t)}">${games.filter((x) => x.theme === t).map(option).join("")}</optgroup>`).join("")
+          : games.map(option).join("");
         const n = draft.rounds.length;
         return `
           <li class="slot" style="--tint:${tint(g)}">
             <span class="slot__no">Round ${i + 1}</span>
             <label class="slot__game"><span class="sr">Game for round ${i + 1}</span>
               <select class="field__input" data-game="${i}">${options}</select></label>
-            <p class="slot__blurb">${esc(g.blurb || "")}</p>
+            <p class="slot__blurb">${g.theme ? `<span class="slot__theme">${esc(g.theme)}</span> ` : ""}${esc(g.blurb || "")}</p>
             <div class="slot__qs">
               <button type="button" class="step-btn" data-count="${i}" data-by="-1" ${e.count <= 1 ? "disabled" : ""} aria-label="Fewer ${L().noun(g, 2)} in round ${i + 1}">−</button>
               <span class="slot__count"><b>${e.count}</b> ${L().noun(g, e.count)}</span>
@@ -174,9 +189,16 @@
         root.querySelector('[data-rounds="1"]').disabled = n >= L().MAX_ROUNDS || noneLeft;
         $("[data-full]").hidden = !(noneLeft && n < L().MAX_ROUNDS);
         const on = L().matches(draft);
-        $("[data-presets]").innerHTML = L().PRESETS.filter((p) => L().preset(p.id, pack)).map((p) => `
-          <button type="button" class="preset" data-preset="${p.id}" aria-pressed="${on === p.id}">
-            <span class="preset__name">${esc(p.name)}</span><span class="preset__note">${esc(p.note)}</span></button>`).join("");
+        const presetHTML = (p) => `
+          <button type="button" class="preset${p.theme ? " preset--theme" : ""}" data-preset="${p.id}" aria-pressed="${on === p.id}">
+            <span class="preset__name">${esc(p.name)}</span><span class="preset__note">${esc(p.note)}</span></button>`;
+        const usable = L().PRESETS.filter((p) => L().preset(p.id, pack));
+        $("[data-presets]").innerHTML = usable.filter((p) => !p.theme).map(presetHTML).join("");
+        $("[data-themes]").innerHTML = usable.filter((p) => p.theme).map(presetHTML).join("");
+        $("[data-themes]").hidden = !usable.some((p) => p.theme);
+        const mixOn = typeof draft.shuffle === "number";
+        $("[data-mix]").checked = mixOn;
+        $("[data-remix]").hidden = !mixOn;
         $("[data-slots]").innerHTML = draft.rounds.map(slotHTML).join("");
         const tb = $("[data-tb]");
         if (tb) tb.checked = draft.tiebreak !== false;
@@ -196,7 +218,8 @@
         const b = e.target.closest("button");
         if (!b || b.disabled) return;
         const d = b.dataset;
-        if (d.preset) { draft = L().preset(d.preset, pack); return changed(`[data-preset="${d.preset}"]`); }
+        if (d.preset) { const mix = draft.shuffle; draft = L().preset(d.preset, pack); if (mix != null) draft.shuffle = mix; return changed(`[data-preset="${d.preset}"]`); }
+        if ("remix" in d) { draft.shuffle = newSeed(draft.shuffle); changed("[data-remix]"); return GN.ui.toast("New mix: fresh questions in every round."); }
         if (d.rounds) {
           if (d.rounds === "1") { const s = newSlot(); if (s) draft.rounds.push(s); }
           else draft.rounds.pop();
@@ -225,6 +248,7 @@
           return changed(`[data-game="${i}"]`);
         }
         if (t.matches("[data-tb]")) { draft.tiebreak = t.checked; return changed("[data-tb]"); }
+        if (t.matches("[data-mix]")) { if (t.checked) draft.shuffle = newSeed(); else delete draft.shuffle; return changed("[data-mix]"); }
       });
 
       // Another window (the host's) changed the line-up: show it, unless we're mid-edit.

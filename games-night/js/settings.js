@@ -25,11 +25,23 @@
 
   // Games with their own points and timer (True or False…) get rows too.
   function fields(pack = GN.store.get().pack) {
-    const extra = pack.rounds.filter((r) => r.kind === "quiz" && r.rulesKey && r.rulesKey !== "brain");
+    // Games that share points and a timer (a themed version of a game) share one row.
+    const groups = new Map();
+    pack.rounds.filter((r) => r.kind === "quiz" && r.rulesKey && r.rulesKey !== "brain").forEach((r) => {
+      if (!groups.has(r.rulesKey)) groups.set(r.rulesKey, []);
+      groups.get(r.rulesKey).push(r);
+    });
     const each = (r) => (r.turns ? "per turn" : "per " + GN.lineup.noun(r, 1));
+    const label = (rs) => {
+      const names = rs.map((r) => r.name);
+      const who = names.length > 1 ? names.slice(0, -1).join(", ") + " & " + names[names.length - 1] : names[0];
+      const per = new Set(rs.map(each)).size === 1 ? each(rs[0]) : "per question";
+      return `${who}: ${per}`;
+    };
+    const extra = [...groups].map(([key, rs]) => [key, label(rs)]);
     return {
-      POINTS: [...POINTS, ...extra.map((r) => [r.rulesKey, `${r.name}: ${each(r)}`])],
-      TIMERS: [...TIMERS, ...extra.map((r) => [r.rulesKey + "Seconds", `${r.name}: ${each(r)}`])]
+      POINTS: [...POINTS, ...extra],
+      TIMERS: [...TIMERS, ...extra.map(([key, l]) => [key + "Seconds", l])]
     };
   }
 
