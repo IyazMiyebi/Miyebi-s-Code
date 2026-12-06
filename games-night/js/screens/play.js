@@ -56,14 +56,16 @@
         <p class="clip__status" data-clip-status></p></div>`;
     }
     // Questions arrive a word at a time.
-    const q = item.q || "";
+    const flag = round.style === "flag";
+    const q = item.q || (flag ? "Which country's flag is this?" : "");
     const emoji = round.style === "emoji";
     const words = q.split(/\s+/).map((w, i) => `<span class="w" style="--w:${i}">${esc(w)}</span>`).join(" ");
     const team = G().turnTeam(round, GN.store.get().show.item);
     const opts = G().options(round, item), right = Number(item.correct) || 0;
     return (team ? `<p class="turn" style="--team:${GN.colourHex(team.colour)}"><span>Your turn</span> ${esc(team.name)}</p>` : "")
       + (item.hint ? `<p class="q__hint">${esc(item.hint)}</p>` : "")
-      + `<p class="q__text${q.length > 90 ? " is-long" : ""}${emoji ? " is-emoji" : ""}${reveal ? "" : " is-arriving"}"${emoji ? ` aria-label="Emojis: ${esc(q)}"` : ""}>${words}</p>`
+      + (flag && GN.flags ? `<div class="q__flag">${GN.flags.svg(item.flag)}</div>` : "")
+      + `<p class="q__text${q.length > 90 ? " is-long" : ""}${emoji ? " is-emoji" : ""}${flag ? " is-flagq" : ""}${reveal ? "" : " is-arriving"}"${emoji ? ` aria-label="Emojis: ${esc(q)}"` : ""}>${words}</p>`
       + (opts.length ? `<ol class="opts${opts.length === 2 ? " opts--two" : ""}">${opts.map((o, j) =>
         `<li class="opt${reveal ? (j + 1 === right ? " is-right" : " is-wrong") : ""}" data-opt="${j + 1}" style="--o:${j}"><span class="opt__k" aria-hidden="true">${"ABCDEF"[j]}</span><span class="opt__v">${esc(o)}</span></li>`).join("")}</ol>` : "");
   }

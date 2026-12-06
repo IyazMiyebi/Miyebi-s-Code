@@ -59,7 +59,8 @@
               break;
             }
             case "quiz": {
-              if (blankText(it.q)) err(`${q}.q`, `${n}: the ${(r.noun || "question").toLowerCase()} is empty.`);
+              if (r.style === "flag" && !(GN.flags && GN.flags.has(it.flag))) err(`${q}.flag`, `${n}: choose a flag.`);
+              if (blankText(it.q) && r.style !== "flag") err(`${q}.q`, `${n}: the ${(r.noun || "question").toLowerCase()} is empty.`);
               const opts = (it.options && it.options.length ? it.options : r.options) || [];
               if (r.choices) {
                 if (opts.length < 2) err(`${q}.options`, `${n}: give at least two choices, one per line.`);
@@ -116,6 +117,7 @@
             if (!(o.options && o.options.length)) delete o.options;
             if (o.correct != null && o.correct !== "") o.correct = Number(o.correct); else delete o.correct;
             if (!o.hint) delete o.hint;
+            if (o.flag) o.flag = String(o.flag).toLowerCase(); else delete o.flag;
           }
           return o;
         });

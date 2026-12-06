@@ -114,7 +114,7 @@
     { id: "full", name: "The classic", note: "The original five rounds" },
     { id: "family", name: "Family night", note: "Something for every age", slots: [["truefalse", 6], ["emoji", 6], ["higherlower", 6], ["mini", 2], ["music", 5]] },
     { id: "quick", name: "Quick game", note: "Three short rounds", slots: [["truefalse", 5], ["oddoneout", 5], ["music", 5]] },
-    { id: "quiz", name: "Quiz night", note: "Brains, words and facts", slots: [["brain", 5], ["truefalse", 6], ["scramble", 4], ["whosaid", 5], ["higherlower", 6], ["oddoneout", 5]] },
+    { id: "quiz", name: "Quiz night", note: "Brains, words and facts", slots: [["brain", 5], ["truefalse", 6], ["scramble", 4], ["whosaid", 5], ["higherlower", 6], ["flags", 6], ["oddoneout", 5]] },
     { id: "party", name: "Party games", note: "Loud and on your feet", slots: [["mini", 3], ["lyrics", 6], ["namefive", 4], ["category", 4], ["emoji", 6]] },
     // Themed nights.
     { id: "christmas", theme: true, name: "Christmas special", note: "Carols, crackers and quizzes", slots: [["xmas-music", 8], ["xmas-truefalse", 8], ["mini", 2], ["xmas-emoji", 8], ["category", 4]] },

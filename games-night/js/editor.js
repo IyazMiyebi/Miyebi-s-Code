@@ -62,8 +62,14 @@
       case "quiz": {
         const noun = r.noun || "Question";
         const hasHint = r.items.some((x) => x && x.hint) || r.style === "emoji";
-        let html = (hasHint ? input(`${p}.hint`, "Hint shown with it (optional)", { placeholder: "Film, Song…" }) : "")
-          + input(`${p}.q`, r.style === "emoji" ? "Emojis" : noun, { area: r.style !== "emoji", wide: true });
+        let html = (hasHint ? input(`${p}.hint`, "Hint shown with it (optional)", { placeholder: "Film, Song…" }) : "");
+        if (r.style === "flag" && GN.flags) {
+          const id = idFor(`${p}.flag`), cur = String(it.flag || "").toLowerCase();
+          html += `<label class="ed-field" for="${id}"><span class="ed-label">Flag</span>
+            <select id="${id}" data-path="${p}.flag"><option value="">Choose a flag…</option>${GN.flags.list.map((f) =>
+              `<option value="${f.code}" ${f.code === cur ? "selected" : ""}>${esc(f.name)}</option>`).join("")}</select></label>`
+            + input(`${p}.q`, "Question (optional)", { placeholder: "Which country's flag is this?", wide: true });
+        } else html += input(`${p}.q`, r.style === "emoji" ? "Emojis" : noun, { area: r.style !== "emoji", wide: true });
         if (r.choices) {
           const fixed = !(it.options && it.options.length) && r.options;
           if (!fixed) html += input(`${p}.options`, "Choices, one per line", { lines: true, wide: true });
