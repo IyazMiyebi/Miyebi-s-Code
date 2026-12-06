@@ -159,6 +159,18 @@ During a challenge, number keys mark a team finished or out (Shift + number undo
   the final scores. *Play again with these teams* resets the scores. The host controls
   can replay the reveal any time, or show it early from the Rounds list.
 
+## Hall of Fame
+
+Every game's winners are saved when the winner is revealed, night after night, on this
+laptop. The **Hall of Fame** screen shows the teams with the most wins (a draw counts as a
+win for each) and the latest games with their scores. Teams count as the same champions
+when their names match (capitals and spaces don't matter), so keep your team names to
+build up a record. The finale says when a team has won before ("2nd win in the Hall of Fame").
+
+Open it from the title screen, the finale, the host controls (Rounds list) or **Settings**.
+In Settings, *Remove a game…* deletes a practice run or a mistake (tap twice). Replaying
+the reveal updates the same game, and a game where nobody scored isn't saved.
+
 ## Phone remote
 
 Run the show from your phone: answers, timer, scoring and every round.
@@ -225,6 +237,7 @@ Plain HTML, CSS and JavaScript. No build step, nothing to install.
   added to the same pack
 - `js/packs.js`, `js/editor.js`: checking, saving and switching packs, and the editor page
 - `js/share.js`: turning a pack into a link (after `#pack=`) and back
+- `js/fame.js`, `js/screens/fame.js`: the Hall of Fame, kept in the browser, and its screen
 - `js/store.js`: teams, scores and settings, saved in the browser and shared with the host window
 - `js/game.js`: the show's steps, the countdown and scoring
 - `js/host.js`: the host controls window

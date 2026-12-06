@@ -350,6 +350,10 @@
           <button type="button" class="hround${s.screen === "finale" ? " is-on" : ""}" data-act="finale">
             <span class="hround__no">★</span><span class="hround__name">Finale: reveal the winner</span>
             <span class="hround__tag">${s.screen === "finale" ? "Now" : "Show"}</span>
+          </button>
+          <button type="button" class="hround${s.screen === "fame" ? " is-on" : ""}" data-act="fame">
+            <span class="hround__no">🏆</span><span class="hround__name">Hall of Fame: every game's winners</span>
+            <span class="hround__tag">${s.screen === "fame" ? "Now" : "Show"}</span>
           </button>`;
       }
 
@@ -394,6 +398,7 @@
           if (a === "cat-back") GN.category.bringBack(act.dataset.team);
           if (a === "tb-win") GN.tiebreak.setWinner(act.dataset.team);
           if (a === "fin-replay" || a === "finale") g.finale();
+          if (a === "fame") { g.pause(); GN.store.set({ screen: "fame" }); }
           if (a === "fin-again") { GN.store.resetScores(); GN.store.set({ screen: "order" }); }
           if (a === "mini-clock") GN.mini.toggleClock();
           if (a === "mini-reset") GN.mini.resetClock();

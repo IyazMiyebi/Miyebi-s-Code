@@ -5,6 +5,7 @@
 (function () {
   GN.screens = GN.screens || {};
   const esc = GN.esc;
+  let revealed = 0; // the finale already shown in this window
 
   GN.screens.finale = {
     label: "Finale",
@@ -17,6 +18,7 @@
       const colours = draw ? top.map((t) => GN.colourHex(t.colour)) : [GN.colourHex(lead.colour), "#f3ebe1", "#ff3fd0"];
       const winnerName = draw ? top.map((t) => t.name).join(" & ") : lead.name;
       // The headline is sized so the longest word always fits on one line.
+      const wins = GN.fame ? GN.fame.wins(lead.name) : 0;
       const longest = Math.max(4, ...winnerName.split(/\s+/).map((w) => w.length));
 
       root.innerHTML = `
@@ -26,7 +28,7 @@
           <div class="fin__reveal" data-reveal hidden>
             <p class="eyebrow">${draw ? "It’s a draw" : "Champions of " + esc(s.pack.title)}</p>
             <h2 class="fin__name" data-name style="--len:${longest}">${esc(winnerName)}</h2>
-            <p class="fin__pts">${lead.score} points</p>
+            <p class="fin__pts">${lead.score} points${!draw && wins > 1 ? ` · <span class="fin__wins">${GN.ordinal(wins)} win in the Hall of Fame</span>` : ""}</p>
           </div>
           <div class="fin__cards" data-cards hidden>
             ${list.map((t) => `
@@ -44,6 +46,7 @@
             <button class="btn" type="button" data-again>Play again with these teams</button>
             <button class="btn btn--ghost" type="button" data-new>New teams</button>
             <button class="btn btn--ghost" type="button" data-replay>Replay the reveal</button>
+            <button class="btn btn--ghost" type="button" data-fame>Hall of Fame</button>
           </div>
         </div>`;
 
@@ -52,12 +55,18 @@
       let hangers = [];
       const later = (ms, fn) => timers.push(setTimeout(fn, GN.motionOK() ? ms : 0));
 
-      function reveal() {
+      function reveal(quick) {
         timers.forEach(clearTimeout);
         timers.length = 0;
         hangers.forEach((h) => h.destroy());
         hangers = [];
         const ask = root.querySelector("[data-ask]");
+        if (quick) {
+          ask.hidden = true;
+          ["[data-reveal]", "[data-cards]", "[data-actions]"].forEach((q) => (root.querySelector(q).hidden = false));
+          root.querySelectorAll("[data-hang]").forEach((el, i) => hangers.push(GN.fx.hang(el, { startAngle: 0, length: 1.3 + i * 0.12 })));
+          return;
+        }
         ["[data-reveal]", "[data-cards]", "[data-actions]"].forEach((q) => (root.querySelector(q).hidden = true));
         ask.hidden = false;
         ask.classList.remove("is-on"); void ask.offsetWidth; ask.classList.add("is-on");
@@ -82,11 +91,15 @@
       root.querySelector("[data-again]").addEventListener("click", () => { GN.store.resetScores(); GN.store.set({ screen: "order" }); });
       root.querySelector("[data-new]").addEventListener("click", () => { GN.store.resetScores(); GN.store.set({ screen: "teams" }); });
       root.querySelector("[data-replay]").addEventListener("click", () => GN.game.finale());
+      root.querySelector("[data-fame]").addEventListener("click", () => GN.store.set({ screen: "fame" }));
 
       // The host window can replay the reveal too.
       let seen = s.finaleAt;
-      const unsub = GN.store.subscribe((st) => { if (st.screen === "finale" && st.finaleAt !== seen) { seen = st.finaleAt; reveal(); } });
-      reveal();
+      const unsub = GN.store.subscribe((st) => { if (st.screen === "finale" && st.finaleAt !== seen) { seen = revealed = st.finaleAt; reveal(); } });
+      // Coming back to a reveal already seen (from the Hall of Fame, or after a reload
+      // a while later) shows the result straight away: no second drumroll.
+      reveal(revealed === s.finaleAt || Date.now() - (s.finaleAt || 0) > 30000);
+      revealed = s.finaleAt;
       return () => { unsub(); timers.forEach(clearTimeout); hangers.forEach((h) => h.destroy()); confetti.destroy(); };
     }
   };
