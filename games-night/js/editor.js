@@ -161,10 +161,12 @@
           <div class="ed-actions">
             <button type="button" class="btn" data-ed="use">Use this pack for the show</button>
             <button type="button" class="hbtn" data-ed="save">Save to this browser</button>
+            <button type="button" class="hbtn" data-ed="share">Share by link</button>
             <button type="button" class="hbtn" data-ed="download">Download file</button>
             <label class="hbtn ed-file">Open file…<input type="file" accept=".json,application/json" data-ed-file hidden></label>
           </div>
           <div class="ed-confirm" data-confirm hidden></div>
+          <div class="ed-confirm ed-share" data-share hidden></div>
         </header>
         <nav class="ed-nav" aria-label="Sections">
           <a href="#round-show">Show</a>${draft.rounds.map((r, i) => `<a href="#round-${i}">${esc(r.name || "Round")}</a>`).join("")}<a href="#round-rules">Points</a><a href="#round-packs">Packs</a>
@@ -186,7 +188,7 @@
             <button type="button" class="hbtn" data-ed="builtin">Load the original questions</button>
             <button type="button" class="hbtn" data-ed="discard">Discard my changes</button>
           </div>
-          <p class="host__muted">Packs saved here stay in this browser on this laptop. Download a file to keep a backup or use the pack on another computer.</p>
+          <p class="host__muted">Packs saved here stay in this browser on this laptop. To use a pack on another computer or give it to a friend, use “Share by link” or download a file.</p>
         </section>
       </div>`;
     window.scrollTo(0, y);
@@ -253,6 +255,55 @@
     setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
   }
 
+  /* Share by link: the whole pack goes inside the link, nothing is uploaded. */
+  async function share() {
+    validate(true);
+    if (errors.length) {
+      GN.ui.toast("Fix the things listed at the top first, so the link opens a pack that works.");
+      root.querySelector("[data-problems]").scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    const box = root.querySelector("[data-share]");
+    let link;
+    try { link = await GN.share.link(draft); } catch (e) { GN.ui.toast("Couldn't make a link in this browser. Download a file instead."); return; }
+    const long = link.length > 6000;
+    box.hidden = false;
+    box.innerHTML = `<p><strong>Link to “${esc(draft.title || "this pack")}”</strong>: send it to another host. Opening it shows this pack in their editor, ready to use. Their own packs aren't touched.</p>
+      <input type="text" readonly class="ed-share__link" value="${esc(link)}" aria-label="Link to this pack" data-share-link>
+      <div class="hclip__row">
+        <button type="button" class="btn btn--small" data-share-copy>Copy link</button>
+        ${navigator.share ? `<button type="button" class="hbtn" data-share-send>Send…</button>` : ""}
+        <button type="button" class="hbtn" data-share-close>Close</button>
+      </div>
+      <p class="host__muted">The link includes the answers, so send it to hosts, not players.${long ? ` It's a long link (${Math.round(link.length / 1000)}k letters) because a lot has changed: if it doesn't open, send a file with “Download file” instead.` : ""}</p>`;
+    const field = box.querySelector("[data-share-link]");
+    field.onfocus = () => field.select();
+    box.querySelector("[data-share-copy]").onclick = async () => {
+      let ok = false;
+      try { await navigator.clipboard.writeText(link); ok = true; } catch (e) {
+        field.focus(); field.select();
+        try { ok = document.execCommand("copy"); } catch (e2) { /* ignore */ }
+      }
+      GN.ui.toast(ok ? "Link copied. Paste it into a message or email." : "Press Ctrl+C (or ⌘C) to copy the selected link.");
+    };
+    const send = box.querySelector("[data-share-send]");
+    if (send) send.onclick = () => navigator.share({ title: draft.title || "Games Night pack", text: `Questions for “${draft.title}”, for the Games Night app:`, url: link }).catch(() => {});
+    box.querySelector("[data-share-close]").onclick = () => { box.hidden = true; };
+    box.querySelector("[data-share-copy]").focus();
+  }
+
+  /* Opened from a shared link: put that pack in the editor. */
+  async function openShared(hash) {
+    history.replaceState(null, "", location.pathname + location.search + "#edit");
+    try {
+      const pack = await GN.share.read(hash);
+      const open = () => { load(pack, null); GN.ui.toast(`Opened “${pack.title}” from the link. Check it, then press “Use this pack for the show”. Save it to keep it.`, 8000); };
+      if (!same(draft, S().pack)) confirmBox(`Open “${esc(pack.title)}” from the link? Changes you haven't used or saved will be lost.`, "Open it", open); else open();
+    } catch (err) {
+      GN.ui.toast(err.message, 10000);
+    }
+  }
+
   function onClick(e) {
     const go = e.target.closest("[data-goto]");
     if (go) { e.preventDefault(); const el = document.getElementById(go.dataset.goto); if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.focus({ preventScroll: true }); } return; }
@@ -303,6 +354,7 @@
       else GN.ui.toast("Couldn't save: this browser's storage is full or blocked. Download a file instead.");
     }
     if (a === "download") download();
+    if (a === "share") share();
     if (a === "open-lib") {
       const entry = P().get(b.dataset.lib);
       if (!entry) return;
@@ -377,6 +429,7 @@
         render();
         GN.ui.toast("Your unsaved edits from last time are back.");
       } else load(S().pack, saved && saved.libId);
+      if (location.hash.startsWith(GN.share.KEY)) openShared(location.hash);
       root.addEventListener("click", onClick);
       root.addEventListener("input", onInput);
       root.addEventListener("change", (e) => { if (e.target.matches("[data-ed-file]")) onFile(e); });

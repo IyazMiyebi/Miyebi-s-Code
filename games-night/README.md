@@ -193,6 +193,12 @@ The editor opens in its own tab; the address ends in `#edit`.
 - **Save to this browser** keeps named packs on this laptop (listed under *Game packs*).
   **Download file** saves a `.gamesnight.json` file to back up or share, and
   **Open file…** loads one. **Load the original questions** brings back the built-in game.
+- **Share by link** makes a link to the pack to send to another host by message or email.
+  Opening it shows the pack in their editor; they press *Use this pack for the show*.
+  The pack travels inside the link itself (only what differs from the built-in
+  questions, squeezed small), so nothing is uploaded and there's no account. The link
+  includes the answers, so send it to hosts, not players. If a lot has changed the link
+  gets long; if it won't open, send a file instead.
 - Unsaved edits are kept as you type, even if you close the tab.
 
 ## Decisions (from the deck)
@@ -218,6 +224,7 @@ Plain HTML, CSS and JavaScript. No build step, nothing to install.
 - `data/themes.js`: the themed games (Christmas, Afrobeats, 90s & 2000s, Football, Movies, Kids),
   added to the same pack
 - `js/packs.js`, `js/editor.js`: checking, saving and switching packs, and the editor page
+- `js/share.js`: turning a pack into a link (after `#pack=`) and back
 - `js/store.js`: teams, scores and settings, saved in the browser and shared with the host window
 - `js/game.js`: the show's steps, the countdown and scoring
 - `js/host.js`: the host controls window

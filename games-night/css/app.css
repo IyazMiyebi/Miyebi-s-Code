@@ -1502,6 +1502,8 @@ body.is-editor .steps, body.is-editor .bar, body.is-editor .sound-gate { display
 .ed-file { cursor: pointer; }
 .ed-confirm { flex-basis: 100%; padding: 12px 14px; border-radius: 12px; background: var(--coal); box-shadow: inset 0 0 0 1px var(--ember); display: grid; gap: 8px; }
 .ed-confirm p { margin: 0; }
+.ed-share { box-shadow: inset 0 0 0 1px var(--iris); }
+.ed-share__link { width: 100%; min-width: 0; font: 0.85rem/1.4 var(--f-mono); padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: rgba(0,0,0,.35); color: inherit; text-overflow: ellipsis; }
 .ed-nav { display: flex; flex-wrap: wrap; gap: 6px; }
 .ed-nav a { padding: 0.35em 0.8em; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line); color: var(--muted); font-size: 0.85rem; text-decoration: none; }
 .ed-nav a:hover { color: var(--paper); box-shadow: inset 0 0 0 1px var(--paper); }
