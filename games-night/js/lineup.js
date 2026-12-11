@@ -166,6 +166,7 @@
         lineup,
         played: [],
         log: [],
+        byRound: {},
         jokers: {},
         jokerAt: null,
         teams: s.teams.map((t) => ({ ...t, score: 0 })),
