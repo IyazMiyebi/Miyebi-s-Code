@@ -11,6 +11,15 @@
   // Rounds that run item by item (all of them, now).
   const PLAYABLE = ["quiz", "tiebreak", "music", "scramble", "mini", "category"];
 
+  /* Points per round, per team: { roundId: { teamId: points } }. Points scored outside a
+     round (a custom bonus on the running order) go under "_bonus". The score log only keeps
+     the last 200 changes, so the round-by-round table (js/breakdown.js) reads this instead. */
+  GN.tally = (byRound, roundId, teamId, points) => {
+    const key = roundId || "_bonus", all = { ...(byRound || {}) };
+    all[key] = { ...(all[key] || {}), [teamId]: ((all[key] || {})[teamId] || 0) + points };
+    return all;
+  };
+
   const G = (GN.game = {
     round() { const s = S(); return s.show.round == null ? null : GN.rounds()[s.show.round]; },
     item() { const r = G.round(); return r ? r.items[S().show.item] : null; },
@@ -224,8 +233,14 @@
       if (sh.phase === "reveal") return item.answer.toUpperCase().replace(/\s/g, "");
       return GN.scramble(item.answer, item.scrambled, sh.shuffle || 0);
     },
+    // The scoreboard overlay (G): off → the standings → round by round → off.
+    // board is false, true (the hanging cards) or "bd" (the round-by-round table).
     toggleBoard(force) {
-      set((s) => ({ show: { ...s.show, board: typeof force === "boolean" ? force : !s.show.board } }));
+      set((s) => {
+        const b = s.show.board;
+        const next = typeof force === "boolean" || force === "bd" ? force : !b ? true : b === true && GN.breakdown && GN.breakdown.any() ? "bd" : false;
+        return { show: { ...s.show, board: next } };
+      });
     },
     // The top two teams are on the same score.
     needsTiebreak() {
@@ -286,6 +301,7 @@
       if (joker) points *= 2;
       set((s) => ({
         teams: s.teams.map((t) => (t.id === teamId ? { ...t, score: t.score + points } : t)),
+        byRound: GN.tally(s.byRound, round ? round.id : null, teamId, points),
         log: [...s.log, { team: teamId, points, label: (label || (round ? round.name : "Bonus")) + (joker ? " · joker ×2" : ""),
           round: round ? round.id : null, joker, at: Date.now() }].slice(-200)
       }));
@@ -296,6 +312,7 @@
       set((s) => {
         const patch = {
           teams: s.teams.map((t) => (t.id === last.team ? { ...t, score: t.score - last.points } : t)),
+          byRound: GN.tally(s.byRound, last.round, last.team, -last.points),
           log: s.log.slice(0, -1)
         };
         // Undoing a joker's catch-up points takes the joker back too (or puts it back).

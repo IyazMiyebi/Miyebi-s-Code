@@ -39,6 +39,7 @@ const FILES = [
   "js/tiebreak.js",
   "js/jokers.js",
   "js/buzz.js",
+  "js/breakdown.js",
   "js/sound.js",
   "js/game.js",
   "js/fame.js",

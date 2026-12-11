@@ -49,7 +49,7 @@
     if (timed && round.kind !== "category") list.push(["restart", "Restart the timer"]);
     if (round && sh.phase === "question" && !["mini", "category"].includes(round.kind)) list.push(["reveal", "Reveal the answer now"]);
     if (round && round.kind === "mini" && G().item() && G().item().mode !== "memory" && sh.phase === "question") list.push(["clock", GN.mini.running() ? "Pause the clock" : "Start / resume the clock"]);
-    list.push(["board", sh.board ? "Hide the scoreboard" : "Show the scoreboard"]);
+    list.push(["board", !sh.board ? "Show the scoreboard" : sh.board === true && GN.breakdown.any() ? "Round by round" : "Hide the scoreboard"]);
     if (s.log.length) list.push(["undo", "Undo the last score"]);
     list.push(["sound", s.settings.sound ? "Turn sound off" : "Turn sound on"]);
     list.push(["exit", "Back to the running order"]);

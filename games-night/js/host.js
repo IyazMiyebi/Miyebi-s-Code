@@ -63,6 +63,7 @@
                 <button type="button" class="hbtn" data-act="reveal">Reveal now</button>
                 <button type="button" class="hbtn" data-act="shuffle" hidden>Shuffle letters</button>
                 <button type="button" class="hbtn" data-act="board" aria-pressed="false">Scoreboard on TV</button>
+                <button type="button" class="hbtn" data-act="board-bd" aria-pressed="false">Round by round on TV</button>
               </div>
               <div class="hclip" data-clip hidden></div>
               <div class="hmini" data-mini hidden></div>
@@ -79,6 +80,7 @@
               <div class="hteams" data-teams></div>
               <div class="host__undo" data-undo></div>
               <ol class="host__log" data-log></ol>
+              <details class="host__bd" data-bd-wrap><summary>Round by round</summary><div data-bd></div></details>
             </section>
             <section class="hcard" aria-label="Rounds">
               <h2 class="hcard__h">Rounds</h2>
@@ -277,7 +279,7 @@
           </li>`;
         }).join("");
       }
-      let teamsKey = "", raf = 0;
+      let teamsKey = "", raf = 0, bdKey = "";
 
       function render(s) {
         $("[data-tv-sound]").hidden = !(s.tvSound === false && s.settings.sound);
@@ -331,7 +333,9 @@
         }
         $("[data-nextup]").textContent = nextUp;
 
-        $("[data-act=board]").setAttribute("aria-pressed", String(!!sh.board));
+        $("[data-act=board]").setAttribute("aria-pressed", String(sh.board === true));
+        $("[data-act=board-bd]").setAttribute("aria-pressed", String(sh.board === "bd"));
+        $("[data-act=board-bd]").disabled = !round || !GN.breakdown.any();
         $("[data-act=reveal]").disabled = !(round && sh.phase === "question");
         $("[data-act=shuffle]").hidden = !(round && round.kind === "scramble");
         $("[data-act=shuffle]").disabled = !(round && round.kind === "scramble" && sh.phase === "question");
@@ -355,6 +359,12 @@
           : `<p class="host__muted">No points yet.</p>`;
         $("[data-log]").innerHTML = s.log.slice(-6).reverse().map((l) =>
           `<li><b>${l.points > 0 ? "+" : ""}${l.points}</b> ${esc(nameOf(l.team))} <span>${esc(l.label)}</span></li>`).join("");
+
+        // Round by round (only redrawn while it's open).
+        if ($("[data-bd-wrap]").open) {
+          const bk = JSON.stringify([s.byRound, s.teams, s.played, s.jokers, s.lineup]);
+          if (bk !== bdKey) { bdKey = bk; $("[data-bd]").innerHTML = GN.breakdown.html({ caption: "Points per round" }); }
+        } else bdKey = "";
 
         // Rounds.
         $("[data-rounds]").innerHTML = GN.rounds().map((r, i) => `
@@ -394,6 +404,7 @@
         raf = requestAnimationFrame(clock);
       }
 
+      const sh0 = () => GN.store.get().show;
       stage.addEventListener("click", (e) => {
         const g = G();
         const act = e.target.closest("[data-act]");
@@ -404,7 +415,8 @@
           if (a === "pause") g.togglePause();
           if (a === "restart") g.restartTimer();
           if (a === "reveal") g.reveal();
-          if (a === "board") g.toggleBoard();
+          if (a === "board") g.toggleBoard(sh0().board !== true);
+          if (a === "board-bd") g.toggleBoard(sh0().board === "bd" ? false : "bd");
           if (a === "shuffle") g.shuffle();
           if (a === "edit") GN.openEditor();
           if (a === "clip-play") g.playClip();
@@ -485,6 +497,7 @@
         if (GN.screens.play.onKey(e)) e.preventDefault();
       });
 
+      $("[data-bd-wrap]").addEventListener("toggle", () => render(GN.store.get()));
       GN.store.subscribe(render);
       render(GN.store.get());
       clock();

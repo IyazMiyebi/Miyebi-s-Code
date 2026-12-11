@@ -42,9 +42,11 @@
                 </div>
               </div>`).join("")}
           </div>
+          <div class="fin__bd" data-bd hidden>${GN.breakdown.html({ caption: "How it was won, round by round" })}</div>
           <div class="fin__actions" data-actions hidden>
             <button class="btn" type="button" data-again>Play again with these teams</button>
             <button class="btn btn--ghost" type="button" data-new>New teams</button>
+            ${GN.breakdown.any() ? `<button class="btn btn--ghost" type="button" data-bd-toggle aria-pressed="false">Round by round</button>` : ""}
             <button class="btn btn--ghost" type="button" data-replay>Replay the reveal</button>
             <button class="btn btn--ghost" type="button" data-fame>Hall of Fame</button>
           </div>
@@ -68,6 +70,10 @@
           return;
         }
         ["[data-reveal]", "[data-cards]", "[data-actions]"].forEach((q) => (root.querySelector(q).hidden = true));
+        root.querySelector("[data-bd]").hidden = true;
+        root.querySelector(".fin").classList.remove("is-bd");
+        const bb = root.querySelector("[data-bd-toggle]");
+        if (bb) { bb.setAttribute("aria-pressed", "false"); bb.textContent = "Round by round"; }
         ask.hidden = false;
         ask.classList.remove("is-on"); void ask.offsetWidth; ask.classList.add("is-on");
         GN.sound.play("drumroll");
@@ -91,6 +97,16 @@
       root.querySelector("[data-again]").addEventListener("click", () => { GN.store.resetScores(); GN.store.set({ screen: "order" }); });
       root.querySelector("[data-new]").addEventListener("click", () => { GN.store.resetScores(); GN.store.set({ screen: "teams" }); });
       root.querySelector("[data-replay]").addEventListener("click", () => GN.game.finale());
+      // Swap the hanging cards for the round-by-round table, and back.
+      const bdBtn = root.querySelector("[data-bd-toggle]");
+      if (bdBtn) bdBtn.addEventListener("click", () => {
+        const on = bdBtn.getAttribute("aria-pressed") !== "true";
+        bdBtn.setAttribute("aria-pressed", String(on));
+        bdBtn.textContent = on ? "Final scores" : "Round by round";
+        root.querySelector("[data-bd]").hidden = !on;
+        root.querySelector("[data-cards]").hidden = on;
+        root.querySelector(".fin").classList.toggle("is-bd", on);
+      });
       root.querySelector("[data-fame]").addEventListener("click", () => GN.store.set({ screen: "fame" }));
 
       // The host window can replay the reveal too.
