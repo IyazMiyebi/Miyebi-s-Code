@@ -38,6 +38,7 @@
           ${round.subtitle ? `<p class="intro__sub">${esc(round.subtitle)}</p>` : ""}
           <ul class="intro__how">${round.howTo.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
           <p class="intro__pts">${pointsLine(round)}</p>
+          ${GN.jokers.enabled() && round.number ? '<div class="jokers" data-jokers></div>' : ""}
           ${playable ? (NOTE[round.kind] ? `<p class="intro__note">${NOTE[round.kind]}</p>` : "") : `<p class="intro__note">This round’s screens arrive in Stage ${STAGE_FOR[round.kind]}. For now, play it off-screen, award points with the team buttons, then press Space for the standings.</p>`}
         </div>
       </div>`;
@@ -95,6 +96,20 @@
     });
   }
 
+  // The round intro: which teams are playing their joker here. Tap a team (or J, then its number).
+  function jokersHTML(round) {
+    const s = GN.store.get(), J = GN.jokers;
+    const on = J.teamsOn(round);
+    return `<p class="jokers__k">${J.icon()} ${on.length ? `Joker${on.length > 1 ? "s" : ""} played: <b>double points</b> for ${on.map((t) => esc(t.name)).join(" & ")}` : "Playing your joker? Every point counts <b>double</b> this round"}</p>
+      <div class="jokers__teams">${s.teams.map((t, i) => {
+        const here = J.on(t.id, round), used = J.roundOf(t.id), can = J.canChange(t.id);
+        const tag = here ? "×2 this round" : used ? (s.played.includes(used.id) ? `used in Round ${used.number}` : `on Round ${used.number}`) : "joker ready";
+        return `<button type="button" class="jchip${here ? " is-on" : ""}${!here && used ? " is-used" : ""}" data-joker="${t.id}" style="--team:${GN.colourHex(t.colour)}" ${can ? "" : "disabled"}
+          aria-pressed="${here}" title="${here ? "Take back" : "Play"} ${esc(t.name)}’s joker (J then ${i + 1})">
+          ${J.icon("jchip__ic")}<span class="jchip__name">${esc(t.name)}</span><span class="jchip__tag">${tag}</span></button>`;
+      }).join("")}</div>`;
+  }
+
   function questionHTML(round, i, item, reveal) {
     return `
       <div class="q${reveal ? " is-reveal" : ""}${round.kind === "music" ? " q--music" : ""}">
@@ -117,7 +132,7 @@
       </div>`;
   }
 
-  function standingsHTML(title) {
+  function standingsHTML(title, round) {
     const list = G().standings();
     const leaders = list.filter((t) => t.place === 1);
     const lead = list.length && list[0].score > 0
@@ -138,6 +153,7 @@
                 <span class="hang__place">${GN.ordinal(t.place)}</span>
                 <span class="hang__name">${esc(t.name)}</span>
                 <span class="hang__score" data-score-for="${t.id}">${t.score}</span>
+                ${round && GN.jokers.on(t.id, round) ? `<span class="hang__joker">${GN.jokers.icon()} Joker ×2</span>` : ""}
               </div>
             </div>`).join("")}
         </div>
@@ -171,6 +187,8 @@
           if (m.times[id] != null || m.out[id] != null) GN.mini.unmark(id); else GN.mini.mark(id);
           return;
         }
+        const jk = e.target.closest("[data-joker]");
+        if (jk) { GN.jokers.toggle(jk.dataset.joker); return; }
         const pick = e.target.closest("[data-pick]");
         if (pick && round && ph === "reveal") {
           if (round.kind === "mini") GN.mini.setWinner(pick.dataset.pick);
@@ -205,7 +223,7 @@
         const total = GN.rounds().filter((r) => r.number).length;
         let html = "";
         if (sh.phase === "intro") html = introHTML(round, sh.round, total);
-        else if (sh.phase === "standings") html = standingsHTML(round.number ? `After Round ${round.number}` : `After the ${round.name.toLowerCase()}`);
+        else if (sh.phase === "standings") html = standingsHTML(round.number ? `After Round ${round.number}` : `After the ${round.name.toLowerCase()}`, round);
         else if (round.kind === "mini") html = GN.miniView.html(round, sh.item, G().item(), sh.phase === "reveal");
         else if (round.kind === "category") html = GN.categoryView.html(round, sh.item, G().item(), sh.phase === "reveal");
         else html = questionHTML(round, sh.item, G().item(), sh.phase === "reveal");
@@ -334,7 +352,7 @@
           return;
         }
         boardEl.hidden = false;
-        boardEl.innerHTML = standingsHTML("Scoreboard");
+        boardEl.innerHTML = standingsHTML("Scoreboard", G().round());
         requestAnimationFrame(() => boardEl.classList.add("is-on"));
         boardEl.querySelectorAll("[data-hang]").forEach((el, i) => {
           const h = GN.fx.hang(el, { startAngle: i % 2 ? 0.25 : -0.22, length: 1.3 + i * 0.12 });
@@ -393,6 +411,21 @@
         if (GN.motionOK()) root.classList.add("is-shake");
       }
 
+      let jokersKey = "";
+      function renderJokers() {
+        const s = GN.store.get(), round = G().round();
+        strip.marks(round);
+        const box = root.querySelector(".view:last-child [data-jokers]");
+        if (!box || !round) return;
+        const k = JSON.stringify([s.jokers, s.played, s.teams.map((t) => [t.id, t.name, t.colour]), GN.jokers.armed, round.id]);
+        if (k === jokersKey && box.childElementCount) return;
+        jokersKey = k;
+        box.innerHTML = jokersHTML(round);
+        box.classList.toggle("is-armed", GN.jokers.armed);
+      }
+      const onArm = () => { renderJokers(); renderHint(); };
+      document.addEventListener("gn:joker-arm", onArm);
+
       function renderHint() {
         const r = G().round();
         const n = GN.store.get().teams.length, ph = GN.store.get().show.phase;
@@ -400,17 +433,25 @@
         const teamKeys = !mini || ph === "intro" || ph === "standings" ? "score"
           : ph === "reveal" ? "pick the winner" : mode === "stopwatch" ? "team finished" : mode === "last-standing" ? "team out" : "score";
         const catKeys = r && r.kind === "category" && ph === "question" ? "· <kbd>X</kbd> out (repeat or wrong) " : "";
-        hintEl.innerHTML = `<kbd>Space</kbd> ${esc(G().nextLabel())} <span class="play__keys">${catKeys}· <kbd>←</kbd> back ${r && r.kind === "scramble" ? "· <kbd>X</kbd> shuffle " : ""}${r && r.kind === "music" ? "· <kbd>A</kbd> play again " : ""}· <kbd>P</kbd> pause · <kbd>1</kbd>–<kbd>${n}</kbd> ${teamKeys} · <kbd>U</kbd> undo · <kbd>G</kbd> scoreboard · <kbd>Esc</kbd> rounds</span>`;
+        const jk = GN.jokers.enabled() && r && r.number && ph !== "standings";
+        if (GN.jokers.armed) { hintEl.innerHTML = `Joker: press <kbd>1</kbd>–<kbd>${n}</kbd> for the team playing it (again to take it back)`; return; }
+        hintEl.innerHTML = `<kbd>Space</kbd> ${esc(G().nextLabel())} <span class="play__keys">${catKeys}${jk ? `· <kbd>J</kbd>+<kbd>1</kbd>–<kbd>${n}</kbd> joker ` : ""}· <kbd>←</kbd> back ${r && r.kind === "scramble" ? "· <kbd>X</kbd> shuffle " : ""}${r && r.kind === "music" ? "· <kbd>A</kbd> play again " : ""}· <kbd>P</kbd> pause · <kbd>1</kbd>–<kbd>${n}</kbd> ${teamKeys} · <kbd>U</kbd> undo · <kbd>G</kbd> scoreboard · <kbd>Esc</kbd> rounds</span>`;
       }
 
       function onChange(s, prev) {
         if (s.screen !== "play" || s.show.round == null) return;
         renderView();
         renderBoard();
+        renderJokers();
         renderHint();
         clipStatus();
         if (prev) {
           if (prev.teams !== s.teams) scoresChanged(prev);
+          if (s.jokerAt && s.jokerAt !== prev.jokerAt) {
+            const t = s.teams.find((x) => x.id === s.jokerAt.team);
+            if (t && s.jokerAt.on) { GN.sound.play("reveal"); GN.ui.toast(`${t.name} plays their joker: double points this round!`, 4000); }
+            else if (t) GN.ui.toast(`${t.name}’s joker is taken back.`, 3000);
+          }
           const sh = s.show, ph = prev.show;
           if (G().round() && G().round().kind === "mini" && sh.phase === "question") GN.miniView.update(viewEl.querySelector(".view:last-child"), s, prev);
           if (G().round() && G().round().kind === "category" && sh.phase === "question") {
@@ -434,6 +475,8 @@
 
       return () => {
         unsub();
+        document.removeEventListener("gn:joker-arm", onArm);
+        GN.jokers.disarm();
         cancelAnimationFrame(raf);
         cancelAnimationFrame(eqRaf);
         clear(cleanups);
@@ -450,6 +493,15 @@
       // Mini games: number keys mark a team finished/out, or pick the winner.
       const round = g.round(), ph = GN.store.get().show.phase;
       const num = GN.digitKey(e);
+      // Jokers: J, then the team's number key.
+      if (GN.jokers.armed && num && !e.shiftKey) {
+        const team = GN.store.get().teams[num - 1];
+        GN.jokers.disarm();
+        if (team && !GN.jokers.toggle(team.id)) GN.ui.toast(`${team.name}’s joker is already used${GN.jokers.roundOf(team.id) ? " in Round " + GN.jokers.roundOf(team.id).number : ""}.`, 3000);
+        return true;
+      }
+      if (GN.jokers.armed && !num && k !== "Shift") GN.jokers.disarm();
+      if (k.toLowerCase() === "j") { if (!GN.jokers.arm()) GN.ui.toast(GN.jokers.enabled() ? "Jokers are played before or during a round." : "Jokers are off. Turn them on under Pick the games.", 3000); return true; }
       if (round && round.kind === "mini" && num && (ph === "question" || ph === "reveal")) {
         const team = GN.store.get().teams[num - 1];
         if (!team) return false;

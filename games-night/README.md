@@ -92,6 +92,7 @@ screen instead: it never shows an answer until you reveal it.
 | A | Music: play the clip again |
 | 1–8 | Give team 1–8 this round's points (Shift + number takes them away) |
 | U | Undo the last score change |
+| J, then 1–8 | Play (or take back) that team's joker on this round, when jokers are on |
 | G | Show / hide the scoreboard |
 | Esc | Leave the round, back to the running order |
 | F | Full screen |
@@ -158,6 +159,21 @@ During a challenge, number keys mark a team finished or out (Shift + number undo
 - **Finale:** "And the winner is…", a drumroll, the winner in their colour, confetti and
   the final scores. *Play again with these teams* resets the scores. The host controls
   can replay the reveal any time, or show it early from the Rounds list.
+
+## Jokers (optional)
+
+Turn on **Jokers** under *Pick the games* (they're off until you do; the switch doesn't
+reset the scores). Each team then has one joker for the night: played on a round, every
+point that team scores in it counts double. Points taken away count double too, so a
+mistake undoes cleanly.
+
+- **Playing one:** on the round intro, tap the team on the TV, press **J** then the team's
+  number, or press *Play joker this round* under the team in the host controls (and on the
+  phone remote). Press it again to take it back.
+- **Forgot to play it?** The host can still play it during the round: the points that team
+  has already scored in the round are doubled there and then. **U** straight after undoes it.
+- Once a round reaches its standings, its jokers are spent. The TV shows a ×2 card on the
+  team's score, on the standings and in the running order; the house rules explain it.
 
 ## Hall of Fame
 
@@ -237,6 +253,7 @@ Plain HTML, CSS and JavaScript. No build step, nothing to install.
   added to the same pack
 - `js/packs.js`, `js/editor.js`: checking, saving and switching packs, and the editor page
 - `js/share.js`: turning a pack into a link (after `#pack=`) and back
+- `js/jokers.js`: the optional jokers (one double-points round per team)
 - `js/fame.js`, `js/screens/fame.js`: the Hall of Fame, kept in the browser, and its screen
 - `js/store.js`: teams, scores and settings, saved in the browser and shared with the host window
 - `js/game.js`: the show's steps, the countdown and scoring

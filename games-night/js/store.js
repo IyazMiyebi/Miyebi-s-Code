@@ -60,6 +60,8 @@
       // Phone remote (js/remote.js): the TV window runs it while enabled.
       remote: { enabled: false, code: "", status: "off", phones: 0 },
       nightId: newNight(), // this game, for the Hall of Fame (js/fame.js)
+      jokers: {},   // team id → the round it played its joker on (js/jokers.js)
+      jokerAt: null, // the last joker played or taken back, so the TV can make a fuss
       log: [],      // every score change, newest last, so it can be undone
       played: []    // round ids that reached their standings
     };
@@ -133,7 +135,7 @@
     // A new game with the same teams: scores, log and progress back to zero.
     resetScores() {
       const base = fresh();
-      GN.store.set((s) => ({ teams: s.teams.map((t) => ({ ...t, score: 0 })), log: [], played: [], show: base.show, timer: base.timer, nightId: newNight() }));
+      GN.store.set((s) => ({ teams: s.teams.map((t) => ({ ...t, score: 0 })), log: [], played: [], jokers: {}, jokerAt: null, show: base.show, timer: base.timer, nightId: newNight() }));
     },
 
     setTeamCount(n) {

@@ -35,6 +35,12 @@
       const word = GN.numberWord(n);
       const first = GN.game.firstUnplayed();
       const esc = GN.esc;
+      // Teams that played their joker on a round: a small card in their colour.
+      const jokers = (round) => {
+        const on = GN.jokers.teamsOn(round);
+        return on.length ? `<span class="round__jk">${on.map((t) => `<span style="--team:${GN.colourHex(t.colour)}" title="${esc(t.name)}: joker ×2">${GN.jokers.icon()}</span>`).join("")}</span>` : "";
+      };
+      const jkLeft = GN.jokers.enabled() ? GN.store.get().teams.filter((t) => !GN.jokers.of(t.id)).length : -1;
       root.innerHTML = `
         <div class="order__grid" aria-hidden="true"></div>
         <div class="order">
@@ -50,6 +56,7 @@
                 ${round.subtitle ? `<span class="round__sub">${esc(round.subtitle)}</span>` : ""}
                 <span class="round__meta">${detail(round, r)}</span>
                 <span class="round__pts">${points(round, r)}</span>
+                ${jokers(round)}
               </button>`).join("")}
           </div>
           <div class="order__detail" data-detail aria-live="polite"></div>
@@ -58,6 +65,7 @@
             <button class="btn" type="button" data-play="${first}">Start ${rounds[first].number ? "Round " + rounds[first].number : esc(rounds[first].name)}
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
             ${played.length ? `<button class="btn btn--ghost" type="button" data-finale>Reveal the winner</button>` : ""}
+            ${jkLeft >= 0 ? `<p class="order__note order__jk">${GN.jokers.icon()} Jokers on: ${jkLeft ? `${jkLeft} ${jkLeft === 1 ? "team still has its" : "teams still have their"} joker. Play it on a round’s intro (tap the team, or <kbd>J</kbd> then its number).` : "every team has played its joker."}</p>` : ""}
             <p class="order__note"><kbd>H</kbd> opens the host controls in a second window, with the answers.</p>
           </div>
         </div>`;

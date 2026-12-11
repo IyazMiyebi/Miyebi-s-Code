@@ -166,6 +166,8 @@
         lineup,
         played: [],
         log: [],
+        jokers: {},
+        jokerAt: null,
         teams: s.teams.map((t) => ({ ...t, score: 0 })),
         show: { ...s.show, round: null, item: 0, phase: "intro", timesUp: false, board: false },
         timer: { ...base.timer, running: false, endsAt: null, left: 0, duration: 0 }

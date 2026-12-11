@@ -42,6 +42,10 @@
           <ol class="slots" data-slots></ol>
           ${hasTiebreak ? `<label class="set-row setup__tb"><span>Tie-breaker if the top teams finish level</span>
             <input type="checkbox" class="toggle" data-tb></label>` : ""}
+          <div class="set-row setup__jk">
+            <label for="jk"><span>Jokers: each team doubles one round</span><small class="setup__hint">Before a round starts, a team can play its one joker: every point it scores in that round counts twice.</small></label>
+            <span class="setup__mixbtns"><label class="setup__tgl"><span class="sr">Jokers</span><input id="jk" type="checkbox" class="toggle" data-jk></label></span>
+          </div>
           <div class="set-row setup__mix">
             <label for="mix"><span>Shuffle the questions</span><small class="setup__hint">Different questions in a different order each time you mix.</small></label>
             <span class="setup__mixbtns">
@@ -202,6 +206,8 @@
         $("[data-slots]").innerHTML = draft.rounds.map(slotHTML).join("");
         const tb = $("[data-tb]");
         if (tb) tb.checked = draft.tiebreak !== false;
+        $("[data-jk]").checked = draft.jokers === true;
+        $("[data-jk]").disabled = n < 2;
         $("[data-confirm]").hidden = !dirty;
         if (focusSel) { const f = root.querySelector(focusSel); if (f && !f.disabled) f.focus(); }
       }
@@ -248,6 +254,12 @@
           return changed(`[data-game="${i}"]`);
         }
         if (t.matches("[data-tb]")) { draft.tiebreak = t.checked; return changed("[data-tb]"); }
+        // Jokers switch on or off straight away, without starting the scores again.
+        if (t.matches("[data-jk]")) {
+          draft.jokers = t.checked;
+          GN.jokers.setEnabled(t.checked);
+          return GN.ui.toast(t.checked ? "Jokers on: each team can double one round." : "Jokers off: every round scores normally.");
+        }
         if (t.matches("[data-mix]")) { if (t.checked) draft.shuffle = newSeed(); else delete draft.shuffle; return changed("[data-mix]"); }
       });
 
