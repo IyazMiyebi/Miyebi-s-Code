@@ -92,6 +92,7 @@ screen instead: it never shows an answer until you reveal it.
 | A | Music: play the clip again |
 | 1–8 | Give team 1–8 this round's points (Shift + number takes them away) |
 | U | Undo the last score change |
+| C / W | Phone buzzers: the team that buzzed is right / wrong |
 | J, then 1–8 | Play (or take back) that team's joker on this round, when jokers are on |
 | G | Show / hide the scoreboard |
 | Esc | Leave the round, back to the running order |
@@ -204,6 +205,31 @@ Run the show from your phone: answers, timer, scoring and every round.
 - Anyone with the code can control the show and see the answers. **New code**
   disconnects every phone. The remote stays on (with the same code) until you turn it off.
 
+## Phone buzzers
+
+Each team buzzes in from a phone. One phone per team, so the team talks it over and agrees
+before anyone buzzes.
+
+1. In the host controls (or **Settings** on the TV), press **Turn on phone buzzers**.
+2. Before the show and between rounds, the TV shows a QR code in the corner. Each team scans
+   it with one phone and taps their team. The TV ticks off each team as its phone joins.
+3. On every question of the quiz, flag, word scramble and music rounds, the buzzers open by
+   themselves. The first buzz to reach the TV wins: the timer (or music clip) stops, the TV
+   shows that team, and the other phones say "Too late".
+4. Press **C** on the TV (or **Correct** in the host controls) to give the round's points
+   and reveal the answer. Press **W** (or **Wrong**) to lock that team out for this question;
+   the timer carries on and the other teams can buzz.
+
+- Turn-based rounds (Category Bank, mini games, tie-breaker, Name 5) don't use the buzzers.
+  Number keys still score in every round, buzzers or not.
+- If two buzzes are very close, the TV says by how much ("0.12s ahead of Team Iris").
+  The buzz that reaches the TV first wins.
+- Players never see the questions or answers on their phone, and their code is separate
+  from the phone remote's, so a player can't control the show. **New code** disconnects
+  every buzzer.
+- Like the phone remote, it needs the internet (PeerJS). Keep the TV window open: it's what
+  the phones talk to. Phones reconnect by themselves if it reloads.
+
 ## Changing the questions (content editor)
 
 Open **Settings → Edit questions and packs** (or *Edit questions* in the host controls).
@@ -253,6 +279,7 @@ Plain HTML, CSS and JavaScript. No build step, nothing to install.
   added to the same pack
 - `js/packs.js`, `js/editor.js`: checking, saving and switching packs, and the editor page
 - `js/share.js`: turning a pack into a link (after `#pack=`) and back
+- `js/buzz.js`: the phone buzzers (the TV's join code, the buzz rules and the team's phone page, `?play=CODE`)
 - `js/jokers.js`: the optional jokers (one double-points round per team)
 - `js/fame.js`, `js/screens/fame.js`: the Hall of Fame, kept in the browser, and its screen
 - `js/store.js`: teams, scores and settings, saved in the browser and shared with the host window

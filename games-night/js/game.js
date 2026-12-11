@@ -48,7 +48,7 @@
     },
     goQuestion(item, { timesUp = false } = {}) {
       set((s) => ({ show: { ...s.show, item, phase: "question", timesUp, shuffle: 0,
-        clip: { ...s.show.clip, item, playing: false, played: timesUp }, mini: GN.mini.fresh(), cat: GN.category.fresh(), tb: { guesses: {}, winner: null } } }));
+        clip: { ...s.show.clip, item, playing: false, played: timesUp }, mini: GN.mini.fresh(), cat: GN.category.fresh(), tb: { guesses: {}, winner: null }, buzz: null } }));
       G.resetTimer(timesUp);
     },
 
@@ -317,7 +317,7 @@
 
   // When the clock runs out, mark time's up. Both windows check; the change is the same.
   setInterval(() => {
-    if (GN.role === "remote") return; // the laptop keeps time; a phone only shows it
+    if (GN.role === "remote" || GN.role === "player") return; // the laptop keeps time; a phone only shows it
     const t = S().timer;
     if (!t.running || Date.now() < t.endsAt) return;
     // Category bank: running out of time puts the team out. Only the big screen does

@@ -93,6 +93,7 @@
               <button type="button" class="btn btn--ghost btn--small" data-reset>Start a new game…</button>
             </div>
             ${GN.role === "remote" ? "" : `<h3 class="settings__h">Phone remote</h3><div class="set-remote" data-remote-panel></div>`}
+            <h3 class="settings__h">Phone buzzers</h3><div class="set-remote bz-panel" data-buzz-panel></div>
           </section>
         </div>
       </form>`;
@@ -198,6 +199,8 @@
       famePanel();
       const rp = dlg.querySelector("[data-remote-panel]");
       if (rp) GN.remote.panel(rp);
+      const bp = dlg.querySelector("[data-buzz-panel]");
+      if (bp) GN.buzz.panel(bp);
       dlg.showModal();
     },
     isOpen: () => dlg.open
