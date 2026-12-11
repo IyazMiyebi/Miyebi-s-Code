@@ -281,18 +281,31 @@
       points = Math.round(Number(points));
       if (!points) return;
       const round = G.round();
+      // A team playing its joker on this round scores double (js/jokers.js).
+      const joker = !!(GN.jokers && GN.jokers.on(teamId, round));
+      if (joker) points *= 2;
       set((s) => ({
         teams: s.teams.map((t) => (t.id === teamId ? { ...t, score: t.score + points } : t)),
-        log: [...s.log, { team: teamId, points, label: label || (round ? round.name : "Bonus"), at: Date.now() }].slice(-200)
+        log: [...s.log, { team: teamId, points, label: (label || (round ? round.name : "Bonus")) + (joker ? " · joker ×2" : ""),
+          round: round ? round.id : null, joker, at: Date.now() }].slice(-200)
       }));
     },
     undo() {
       const last = S().log[S().log.length - 1];
       if (!last) return null;
-      set((s) => ({
-        teams: s.teams.map((t) => (t.id === last.team ? { ...t, score: t.score - last.points } : t)),
-        log: s.log.slice(0, -1)
-      }));
+      set((s) => {
+        const patch = {
+          teams: s.teams.map((t) => (t.id === last.team ? { ...t, score: t.score - last.points } : t)),
+          log: s.log.slice(0, -1)
+        };
+        // Undoing a joker's catch-up points takes the joker back too (or puts it back).
+        if (last.catchup) {
+          const jokers = { ...(s.jokers || {}) };
+          if (last.catchup === "on") delete jokers[last.team]; else jokers[last.team] = last.round;
+          patch.jokers = jokers;
+        }
+        return patch;
+      });
       return last;
     },
     standings() {

@@ -41,6 +41,7 @@
 
     function render() {
       const { teams } = GN.store.get();
+      requestAnimationFrame(() => marks(GN.game.round()));
       host.innerHTML = teams.map((t, i) => `
         <button type="button" class="strip__team" data-team="${t.id}" style="--team:${GN.colourHex(t.colour)}"
           title="Award points to ${esc(t.name)} (key ${i + 1})">
@@ -79,6 +80,7 @@
       pop.style.setProperty("--team", GN.colourHex(team.colour));
       pop.innerHTML = `
         <p class="pop__name">${esc(team.name)}</p>
+        ${GN.jokers.on(team.id, round) ? `<p class="pop__jk">${GN.jokers.icon()} Joker round: every point counts double</p>` : ""}
         <div class="pop__row">${amounts.map((a) => `<button type="button" class="pop__btn" data-add="${a}">+${a}</button>`).join("")}
           <button type="button" class="pop__btn pop__btn--minus" data-add="${-main}">−${main}</button></div>
         <form class="pop__custom"><input id="pop-custom" type="number" inputmode="numeric" step="1" placeholder="Custom" aria-label="Custom points">
@@ -115,9 +117,22 @@
     const outside = (e) => { if (pop && !pop.contains(e.target) && !host.contains(e.target)) closePop(); };
     document.addEventListener("pointerdown", outside);
 
+    // Teams playing their joker on this round wear a "×2" badge.
+    function marks(round) {
+      host.querySelectorAll("[data-team]").forEach((b) => {
+        const on = !!round && GN.jokers.on(b.dataset.team, round);
+        if (b.classList.contains("has-joker") === on) return;
+        b.classList.toggle("has-joker", on);
+        const old = b.querySelector(".strip__jk");
+        if (old) old.remove();
+        if (on) b.insertAdjacentHTML("beforeend", `<span class="strip__jk" title="Joker: double points this round">${GN.jokers.icon()}</span>`);
+      });
+    }
+
     render();
     return {
       update,
+      marks,
       isOpen: () => !!pop,
       close: closePop,
       destroy() { closePop(); document.removeEventListener("pointerdown", outside); }

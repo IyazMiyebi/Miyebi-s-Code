@@ -12,6 +12,14 @@
     const round = G().round();
     const main = G().points(round);
     const amounts = [...new Set([main, ...G().extraPoints(round), 10, 20])];
+    const J = GN.jokers, jkOn = J.enabled();
+    // The joker button: play it on this round, take it back, or where it was used.
+    const joker = (t) => {
+      if (!jkOn) return "";
+      const here = J.on(t.id, round), used = J.roundOf(t.id), can = J.canChange(t.id);
+      const note = here ? "Joker on: every point this round counts double" : used ? `Joker ${GN.store.get().played.includes(used.id) ? "used in" : "played on"} Round ${used.number}` : can ? "" : "Joker ready (play it on a round)";
+      return `<div class="hteam__jk${here ? " is-on" : ""}">${can ? `<button type="button" class="hbtn hbtn--jk${here ? " is-on" : ""}" data-act="joker" data-team="${t.id}" aria-pressed="${here}">${J.icon()} ${here ? "Take back joker" : "Play joker this round"}</button>` : ""}${note ? `<small>${note}</small>` : ""}</div>`;
+    };
     return teams.map((t, i) => `
       <div class="hteam" style="--team:${GN.colourHex(t.colour)}" data-team="${t.id}">
         <div class="hteam__id"><span class="hteam__key">${i + 1}</span><span class="hteam__name">${esc(t.name)}</span>
@@ -21,6 +29,7 @@
           <button type="button" class="hbtn" data-add="${-main}">−${main}</button>
           <form class="hteam__custom" data-custom><input id="custom-${t.id}" type="number" inputmode="numeric" step="1" placeholder="±" aria-label="Custom points for ${esc(t.name)}"><button class="hbtn" type="submit">Add</button></form>
         </div>
+        ${joker(t)}
       </div>`).join("");
   }
 
@@ -326,7 +335,7 @@
         $("[data-act=pause]").disabled = !timed || sh.timesUp || (!s.timer.running && s.timer.left >= s.timer.duration);
 
         // Scores: rebuild the rows only when the teams or round change, so typing isn't interrupted.
-        const tk = JSON.stringify([s.teams.map((t) => [t.id, t.name, t.colour]), round && round.id, s.rules]);
+        const tk = JSON.stringify([s.teams.map((t) => [t.id, t.name, t.colour]), round && round.id, s.rules, s.jokers, s.played, sh.phase, s.screen, s.lineup && s.lineup.jokers]);
         if (tk !== teamsKey) { teamsKey = tk; $("[data-teams]").innerHTML = teamRows(); }
         s.teams.forEach((t) => {
           const el = $(`[data-team="${t.id}"] [data-score]`);
@@ -415,6 +424,7 @@
             GN.music.prepare(true).finally(() => { act.disabled = false; act.textContent = "Get clips ready"; });
           }
           if (a === "undo") g.undo();
+          if (a === "joker") GN.jokers.toggle(act.dataset.team);
           if (a === "reset") {
             const wrap = $("[data-reset-wrap]");
             wrap.innerHTML = `<p>Set every team back to 0 and mark all rounds unplayed?</p>

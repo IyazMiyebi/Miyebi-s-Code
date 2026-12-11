@@ -38,6 +38,7 @@
             <dl class="rules__score">
               ${scoring.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}
             </dl>
+            ${GN.jokers.enabled() ? `<p class="rules__jk">${GN.jokers.icon()} <span><b>Jokers.</b> Every team has one joker. Play it before a round starts and every point you score in that round counts double. Choose wisely: once it's used, it's gone.</span></p>` : ""}
             <p class="rules__end">Most points after ${GN.numberWord(n)} ${n === 1 ? "round" : "rounds"} takes the crown.</p>
             <div class="teams__actions">
               <button class="btn btn--ghost" type="button" data-back>Back</button>
