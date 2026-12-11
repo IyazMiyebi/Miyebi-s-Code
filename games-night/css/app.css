@@ -681,6 +681,9 @@ a.btn, a.hbtn { text-decoration: none; display: inline-flex; align-items: center
 .set-reset { padding-top: 0.5rem; display: grid; gap: 0.6rem; }
 .set-reset__q { margin: 0; font-size: var(--t-s); }
 .set-reset__btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.set-fame { padding-top: 0.5rem; display: grid; gap: 0.6rem; justify-items: start; }
+.set-fame__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; width: 100%; max-height: 260px; overflow: auto; }
+.set-fame__list li { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: var(--t-s); padding: 4px 0; border-bottom: 1px solid var(--line); }
 
 /* ---------- Live show ---------- */
 .screen--play {
@@ -1108,6 +1111,47 @@ svg.flag { stroke: none; stroke-width: 0; stroke-linecap: butt; }
 .fin__pts { margin: 0; font-weight: 800; font-size: var(--t-l); }
 .fin__cards { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(14px, 3vw, 48px); }
 .fin__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; position: relative; z-index: 6; }
+.fin__wins { color: var(--team); }
+
+/* ---------- Hall of Fame ---------- */
+.screen--fame { overflow: hidden auto; background: radial-gradient(60% 50% at 50% -10%, rgba(255, 194, 61, 0.22), transparent 70%), radial-gradient(50% 50% at 100% 110%, rgba(139, 92, 255, 0.2), transparent 70%), var(--ink); }
+.fame {
+  min-height: 100%;
+  display: grid;
+  align-content: center;
+  gap: clamp(18px, 3.5vh, 40px);
+  padding-block: clamp(64px, 9vh, 110px);
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+  max-width: 1500px;
+  margin-inline: auto;
+}
+.fame__head { text-align: center; }
+.fame__head .display { margin: 0; }
+.fame__empty { margin: 0 auto; max-width: 34ch; text-align: center; font-size: var(--t-l); color: var(--muted); }
+.fame__cols { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(20px, 4vw, 64px); align-items: start; }
+.fame__h { margin: 0 0 0.6em; font-family: var(--f-mono); font-size: var(--t-s); font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+.fame__table ol, .fame__games ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.fame__row { display: grid; grid-template-columns: 2.2ch 1fr auto; align-items: center; gap: 0.8em; padding: 0.55em 0.9em; border-radius: 14px; background: rgba(23, 16, 18, 0.7); box-shadow: inset 4px 0 0 var(--team), inset 0 0 0 1px var(--line); font-size: var(--t-m); }
+.fame__row.is-top { font-size: var(--t-l); box-shadow: inset 6px 0 0 var(--team), inset 0 0 0 1px var(--team), 0 0 60px -20px var(--team); }
+.fame__rank { font-family: var(--f-mono); color: var(--muted); }
+.fame__name { font-weight: 800; min-width: 0; overflow-wrap: anywhere; }
+.fame__row.is-top .fame__name { color: var(--team); }
+.fame__wins { white-space: nowrap; color: var(--muted); }
+.fame__wins b { color: var(--paper); font-size: 1.15em; }
+.fame__cups { margin-right: 0.4em; letter-spacing: 0.05em; }
+.fame__game { display: grid; gap: 2px; padding: 0.55em 0.9em; border-radius: 14px; box-shadow: inset 4px 0 0 var(--team), inset 0 0 0 1px var(--line); }
+.fame__when { font-family: var(--f-mono); font-size: var(--t-s); color: var(--muted); }
+.fame__who { font-weight: 800; font-size: var(--t-m); overflow-wrap: anywhere; }
+.fame__who em { font-weight: 400; color: var(--muted); }
+.fame__score { font-size: var(--t-s); color: var(--muted); }
+.fame__crown { margin: 0; text-align: center; font-family: var(--f-display); font-style: italic; font-size: var(--t-l); }
+.fame__crown b { font-family: var(--f-grotesk); font-style: normal; }
+.fame .teams__actions { justify-content: center; }
+@media (max-width: 760px) {
+  .fame__cols { grid-template-columns: 1fr; }
+  .fame__cups { display: none; }
+}
 .calm .fin__ask.is-on, .calm .fin__name { animation: none; }
 
 /* Time's up slam */

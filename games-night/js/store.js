@@ -39,6 +39,8 @@
     };
   }
 
+  const newNight = () => "n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
   function fresh() {
     return {
       version: 1,
@@ -57,6 +59,7 @@
       finaleAt: 0,   // when the finale was last started (the host can replay it)
       // Phone remote (js/remote.js): the TV window runs it while enabled.
       remote: { enabled: false, code: "", status: "off", phones: 0 },
+      nightId: newNight(), // this game, for the Hall of Fame (js/fame.js)
       log: [],      // every score change, newest last, so it can be undone
       played: []    // round ids that reached their standings
     };
@@ -130,7 +133,7 @@
     // A new game with the same teams: scores, log and progress back to zero.
     resetScores() {
       const base = fresh();
-      GN.store.set((s) => ({ teams: s.teams.map((t) => ({ ...t, score: 0 })), log: [], played: [], show: base.show, timer: base.timer }));
+      GN.store.set((s) => ({ teams: s.teams.map((t) => ({ ...t, score: 0 })), log: [], played: [], show: base.show, timer: base.timer, nightId: newNight() }));
     },
 
     setTeamCount(n) {

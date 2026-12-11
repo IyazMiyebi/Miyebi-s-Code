@@ -235,6 +235,7 @@
     // "And the winner is…"
     finale() {
       G.pause();
+      if (GN.fame) GN.fame.record();
       GN.music && GN.music.stopHere();
       set((s) => ({ screen: "finale", finaleAt: Date.now(), show: { ...s.show, round: null, board: false } }));
     },

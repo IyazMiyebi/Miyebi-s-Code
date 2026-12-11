@@ -87,6 +87,7 @@
             <div class="set-reset"><button type="button" class="btn btn--ghost btn--small" data-edit-open>Edit questions and packs</button>
               <a class="btn btn--ghost btn--small" href="cheatsheet.html" target="_blank" rel="noopener">Host cheat sheet (printable)</a></div>
             <p class="settings__version">Ultimate Games Night · version ${GN.VERSION}</p>
+            ${GN.role === "remote" ? "" : `<h3 class="settings__h">Hall of Fame</h3><div class="set-fame" data-fame-panel></div>`}
             <h3 class="settings__h">Game</h3>
             <div class="set-reset" data-reset-wrap>
               <button type="button" class="btn btn--ghost btn--small" data-reset>Start a new game…</button>
@@ -151,6 +152,34 @@
   });
   document.addEventListener("gn:install-change", () => { if (dlg.open) appPanel(); });
 
+  /* Hall of Fame: show it, or remove a game (a practice run, a mistake). Two taps to remove. */
+  let fameOpen = false, fameArmed = null;
+  function famePanel() {
+    const el = dlg.querySelector("[data-fame-panel]");
+    if (!el || !GN.fame) return;
+    const list = GN.fame.list();
+    el.innerHTML = `<p class="set-reset__q">${list.length ? `${list.length} ${list.length === 1 ? "game" : "games"} saved on this laptop.` : "Winners are saved here when you reveal them at the end of a game."}</p>
+      <div class="set-reset__btns">
+        <button type="button" class="btn btn--ghost btn--small" data-fame-show>Show it on the TV</button>
+        ${list.length ? `<button type="button" class="btn btn--ghost btn--small" data-fame-manage aria-expanded="${fameOpen}">${fameOpen ? "Done" : "Remove a game…"}</button>` : ""}
+      </div>
+      ${fameOpen && list.length ? `<ul class="set-fame__list">${list.map((e) => `<li>
+          <span>${GN.fame.date(e.at)} · <b>${GN.esc(GN.fame.winners(e).map((t) => t.name).join(" & "))}</b> ${GN.fame.winners(e)[0].score} pts</span>
+          <button type="button" class="btn btn--ghost btn--small${fameArmed === e.id ? " btn--danger" : ""}" data-fame-del="${e.id}">${fameArmed === e.id ? "Sure? Tap again" : "Remove"}</button></li>`).join("")}</ul>
+        <button type="button" class="btn btn--ghost btn--small${fameArmed === "all" ? " btn--danger" : ""}" data-fame-del="all">${fameArmed === "all" ? "Sure? This clears every game" : "Clear the whole Hall of Fame"}</button>` : ""}`;
+  }
+  dlg.addEventListener("click", (e) => {
+    if (e.target.closest("[data-fame-show]")) { dlg.close(); GN.game.pause(); GN.store.set({ screen: "fame" }); return; }
+    if (e.target.closest("[data-fame-manage]")) { fameOpen = !fameOpen; fameArmed = null; famePanel(); return; }
+    const del = e.target.closest("[data-fame-del]");
+    if (!del) return;
+    const id = del.dataset.fameDel;
+    if (fameArmed !== id) { fameArmed = id; famePanel(); const b = dlg.querySelector(`[data-fame-del="${id}"]`); if (b) b.focus(); return; }
+    if (id === "all") GN.fame.clear(); else GN.fame.remove(id);
+    fameArmed = null;
+    famePanel();
+  });
+
   // The editor opens in its own tab, away from the TV.
   GN.openEditor = function () {
     let w = null;
@@ -165,6 +194,8 @@
     open() {
       render();
       appPanel();
+      fameOpen = false; fameArmed = null;
+      famePanel();
       const rp = dlg.querySelector("[data-remote-panel]");
       if (rp) GN.remote.panel(rp);
       dlg.showModal();

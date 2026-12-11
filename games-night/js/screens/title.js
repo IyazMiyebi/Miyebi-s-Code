@@ -120,10 +120,13 @@
           <button class="btn btn--big" type="button" data-autofocus data-start>Start the show
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
           <div class="title__nights" data-nights hidden></div>
+          ${GN.fame.list().length ? `<button type="button" class="chip chip--quiet" data-fame><span aria-hidden="true">🏆</span> Hall of Fame</button>` : ""}
           <button type="button" class="chip chip--quiet" data-install hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 11l4 4 4-4M5 20h14"/></svg> Add to home screen</button>
           <p class="title__hint"><kbd>Space</kbd> next · <kbd>F</kbd> full screen · <kbd>H</kbd> host controls · <kbd>S</kbd> settings</p>
         </div>`;
       root.querySelector("[data-start]").addEventListener("click", () => nav.go("teams"));
+      const fameBtn = root.querySelector("[data-fame]");
+      if (fameBtn) fameBtn.addEventListener("click", () => nav.go("fame"));
 
       // Saved game nights: one tap sets up the teams and games and goes to the house rules.
       const nightsEl = root.querySelector("[data-nights]");
