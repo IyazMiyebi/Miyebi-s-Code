@@ -60,6 +60,11 @@
       tone(116, t, 0.9, { type: "sawtooth", vol: 0.22 });
       tone(55, t, 0.9, { type: "square", vol: 0.12 });
     },
+    // A team buzzed in from a phone: a bright game-show "ding-ding".
+    buzzIn(t) {
+      tone(220, t, 0.18, { type: "square", vol: 0.12 });
+      [1175, 1568].forEach((f, i) => tone(f, t + 0.05 + i * 0.12, 0.5, { type: "triangle", vol: 0.24 }));
+    },
     reveal(t) {
       noise(t, 0.5, { vol: 0.15, filter: 3000, q: 0.5, type: "highpass" });
       [523, 659, 784, 1047].forEach((f, i) => tone(f, t + i * 0.07, 0.6, { type: "triangle", vol: 0.16 }));

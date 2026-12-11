@@ -70,6 +70,7 @@
               <div class="hmini" data-cat hidden></div>
               <div class="hmini" data-tb hidden></div>
               <div class="hmini" data-fin hidden></div>
+              <div class="hmini hbz" data-buzz hidden></div>
               <div class="host__q"><p class="host__k" data-q-k>On the TV</p><p class="host__qtext" data-q></p></div>
               <div class="host__a"><p class="host__k">Answer · only you can see this</p><p class="host__atext" data-a></p></div>
               <p class="host__nextup" data-nextup></p>
@@ -90,6 +91,10 @@
               <h2 class="hcard__h">Phone remote</h2>
               <div data-remote-panel></div>
             </section>
+            <section class="hcard" aria-label="Phone buzzers">
+              <h2 class="hcard__h">Phone buzzers</h2>
+              <div class="bz-panel" data-buzz-panel></div>
+            </section>
             <section class="hcard hcard--clips" aria-label="Music clips">
               <h2 class="hcard__h">Music clips</h2>
               <p class="host__muted" data-clips-sum></p>
@@ -106,6 +111,8 @@
         stage.querySelector(".host__tip").textContent = "This phone is the remote. Every button here runs on the TV straight away. (Edit questions on the laptop.)";
         $("[data-tv-sound]").textContent = "The TV window can’t make sound yet. Click it once on the laptop (it shows a “Click to turn on sound” button), or the music clips, ticks and buzzer stay silent.";
       } else GN.remote.panel($("[data-remote-panel]"));
+      GN.buzz.hostBox($("[data-buzz]"));
+      GN.buzz.panel($("[data-buzz-panel]"));
       let clipKey = "", clipsKey = "";
 
       // The current song: which version plays, where it starts, play / stop.

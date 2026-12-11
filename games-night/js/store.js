@@ -59,6 +59,8 @@
       finaleAt: 0,   // when the finale was last started (the host can replay it)
       // Phone remote (js/remote.js): the TV window runs it while enabled.
       remote: { enabled: false, code: "", status: "off", phones: 0 },
+      // Phone buzzers (js/buzz.js): one phone per team; the TV window runs it while enabled.
+      buzzers: { enabled: false, code: "", status: "off", teams: {} },
       nightId: newNight(), // this game, for the Hall of Fame (js/fame.js)
       jokers: {},   // team id → the round it played its joker on (js/jokers.js)
       jokerAt: null, // the last joker played or taken back, so the TV can make a fuss
@@ -83,7 +85,8 @@
           settings: { ...base.settings, ...saved.settings },
           show: { ...base.show, ...saved.show, clip: { ...base.show.clip, ...(saved.show && saved.show.clip), playing: false, pending: false } },
           timer: { ...base.timer, ...saved.timer },
-          remote: { ...base.remote, ...saved.remote, status: "off", phones: 0 }
+          remote: { ...base.remote, ...saved.remote, status: "off", phones: 0 },
+          buzzers: { ...base.buzzers, ...saved.buzzers, status: "off", teams: {} }
         };
       }
     } catch (e) { /* storage blocked or corrupt: start fresh */ }
@@ -91,11 +94,14 @@
   }
 
   /* Which window is this?  show = the big screen (TV) · host = #host on the laptop
-     · remote = ?remote=CODE on a phone (js/remote.js). */
+     · remote = ?remote=CODE on a phone (js/remote.js)
+     · player = ?play=CODE on a team's phone, the buzzer (js/buzz.js). */
   const params = new URLSearchParams(location.search);
   GN.remoteCode = params.get("remote") || "";
-  GN.role = GN.remoteCode ? "remote" : location.hash === "#host" ? "host" : location.hash === "#edit" || location.hash.startsWith("#pack=") ? "edit" : "show";
-  const isRemote = GN.role === "remote";
+  GN.playCode = (params.get("play") || "").toUpperCase();
+  GN.role = GN.remoteCode ? "remote" : GN.playCode ? "player" : location.hash === "#host" ? "host" : location.hash === "#edit" || location.hash.startsWith("#pack=") ? "edit" : "show";
+  // Phones keep no game of their own: they never save it or share it with other windows.
+  const isRemote = GN.role === "remote" || GN.role === "player";
 
   // The phone's clock can differ from the laptop's; timers read the time through this.
   GN.clockOffset = 0;

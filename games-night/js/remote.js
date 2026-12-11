@@ -21,7 +21,8 @@
     tiebreak: ["setGuess", "setWinner"],
     jokers: ["toggle", "setEnabled"],
     store: ["set", "reset", "resetScores", "setTeamCount", "updateTeam"],
-    music: ["prepare", "search", "choose", "setStart"]
+    music: ["prepare", "search", "choose", "setStart"],
+    buzz: ["correct", "wrong", "reset"]
   };
 
   // Load a library from vendor/ only when it's needed.
@@ -140,7 +141,7 @@
     if (msg.type === "hello") { sendState(); return; }
     if (msg.type !== "call") return;
     const ok = ALLOWED[msg.ns] && ALLOWED[msg.ns].includes(msg.fn);
-    const target = { game: GN.game, mini: GN.mini, category: GN.category, tiebreak: GN.tiebreak, jokers: GN.jokers, store: GN.store, music: GN.music }[msg.ns];
+    const target = { game: GN.game, mini: GN.mini, category: GN.category, tiebreak: GN.tiebreak, jokers: GN.jokers, store: GN.store, music: GN.music, buzz: GN.buzz }[msg.ns];
     let result;
     try {
       result = ok ? target[msg.fn](...(Array.isArray(msg.args) ? msg.args : [])) : undefined;
@@ -246,7 +247,7 @@
       if (navigator.vibrate) { try { navigator.vibrate(8); } catch (e) { /* ignore */ } }
     });
   }
-  const targets = { game: GN.game, mini: GN.mini, category: GN.category, tiebreak: GN.tiebreak, jokers: GN.jokers, store: GN.store, music: GN.music };
+  const targets = { game: GN.game, mini: GN.mini, category: GN.category, tiebreak: GN.tiebreak, jokers: GN.jokers, store: GN.store, music: GN.music, buzz: GN.buzz };
   Object.entries(ALLOWED).forEach(([ns, fns]) => {
     fns.forEach((fn) => {
       if (ns === "store" && fn === "set") return; // below
