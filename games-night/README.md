@@ -93,7 +93,7 @@ screen instead: it never shows an answer until you reveal it.
 | 1–8 | Give team 1–8 this round's points (Shift + number takes them away) |
 | U | Undo the last score change |
 | J, then 1–8 | Play (or take back) that team's joker on this round, when jokers are on |
-| G | Show / hide the scoreboard |
+| G | Show the scoreboard; press again for round by round, again to hide |
 | Esc | Leave the round, back to the running order |
 | F | Full screen |
 | M | Sound on/off |
@@ -175,6 +175,15 @@ mistake undoes cleanly.
 - Once a round reaches its standings, its jokers are spent. The TV shows a ×2 card on the
   team's score, on the standings and in the running order; the house rules explain it.
 
+## Round by round
+
+Every point is counted against the round it was scored in. Press **G** once for the
+scoreboard and again for **round by round**: a table of each team's points in every round,
+with the best score in each round lit up and joker rounds marked ×2 (**G** a third time hides
+it). It's also on the finale (*Round by round*, next to *Replay the reveal*), and under
+**Round by round** in the host controls' Scores card. Points given outside a round show as
+*Bonus points*.
+
 ## Hall of Fame
 
 Every game's winners are saved when the winner is revealed, night after night, on this
@@ -254,6 +263,7 @@ Plain HTML, CSS and JavaScript. No build step, nothing to install.
 - `js/packs.js`, `js/editor.js`: checking, saving and switching packs, and the editor page
 - `js/share.js`: turning a pack into a link (after `#pack=`) and back
 - `js/jokers.js`: the optional jokers (one double-points round per team)
+- `js/breakdown.js`: the round-by-round score table
 - `js/fame.js`, `js/screens/fame.js`: the Hall of Fame, kept in the browser, and its screen
 - `js/store.js`: teams, scores and settings, saved in the browser and shared with the host window
 - `js/game.js`: the show's steps, the countdown and scoring

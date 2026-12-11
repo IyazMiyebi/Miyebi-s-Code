@@ -342,7 +342,7 @@
 
       function renderBoard() {
         const s = GN.store.get();
-        const k = s.show.board ? "on" : "off";
+        const k = String(s.show.board || "off");
         if (k === boardKey) return;
         boardKey = k;
         clear(boardCleanups);
@@ -352,7 +352,12 @@
           return;
         }
         boardEl.hidden = false;
-        boardEl.innerHTML = standingsHTML("Scoreboard", G().round());
+        // G a second time swaps the cards for the round-by-round table.
+        const bd = s.show.board === "bd";
+        boardEl.classList.toggle("is-bd", bd);
+        boardEl.innerHTML = bd
+          ? `<div class="stand"><header class="stand__head"><p class="eyebrow">Scoreboard</p><h2 class="display">Round <em>by round</em></h2></header><div class="board__bd" data-board-bd>${GN.breakdown.html({ caption: "" })}</div></div>`
+          : standingsHTML("Scoreboard", G().round());
         requestAnimationFrame(() => boardEl.classList.add("is-on"));
         boardEl.querySelectorAll("[data-hang]").forEach((el, i) => {
           const h = GN.fx.hang(el, { startAngle: i % 2 ? 0.25 : -0.22, length: 1.3 + i * 0.12 });
@@ -373,6 +378,9 @@
           root.querySelectorAll(`[data-score-for="${t.id}"]`).forEach((el) => GN.ui.roll(el, before, t.score));
           [hangers[t.id], hangers["board-" + t.id]].forEach((h) => h && h.nudge(1.4));
         });
+        // The round-by-round table under the scoreboard keeps up too.
+        const bd = boardEl.querySelector("[data-board-bd]");
+        if (bd && !boardEl.hidden) bd.innerHTML = GN.breakdown.html();
         if (up) GN.sound.play("score");
         else if (down) GN.sound.play("minus");
       }

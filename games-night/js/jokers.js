@@ -60,6 +60,7 @@
         if (fix) {
           // Catch up the points scored before the joker went on (or came off).
           patch.teams = st.teams.map((t) => (t.id === teamId ? { ...t, score: t.score + fix } : t));
+          patch.byRound = GN.tally(st.byRound, round.id, teamId, fix);
           patch.log = [...st.log, { team: teamId, points: fix, round: round.id, joker: true, catchup: playing ? "on" : "off",
             label: playing ? `Joker: ${round.name} points so far doubled` : `Joker taken back: ${round.name}`, at: Date.now() }].slice(-200);
         }
