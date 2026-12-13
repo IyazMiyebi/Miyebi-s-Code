@@ -1,4 +1,4 @@
-# Ultimate Games Night
+# Huddl (games night)
 
 A game-show website for hosting games night on a TV. It runs in any modern browser,
 needs no sign-up, and works offline after the first visit.
@@ -333,3 +333,23 @@ Plain HTML, CSS and JavaScript. No build step, nothing to install.
 `.github/workflows/games-night-pages.yml` publishes this folder to GitHub Pages every time
 it changes on `main`. One-time setup: in the repository on GitHub, go to
 **Settings → Pages** and set **Source** to **GitHub Actions**.
+
+### Its own address
+
+The show's own address (https://playhuddl.com, on Cloudflare) is set in one place, `HOME` at the top of `js/site.js` (the
+"share a pack" links and the move banner use it; buzzer and remote QR codes always use
+whatever address the show is open on, so they follow it automatically).
+
+On the old GitHub Pages address the title screen shows a banner pointing to the new one,
+with **Move my saved nights there**: it carries saved nights, the Hall of Fame, question
+packs and an unsaved draft across inside the link (nothing is uploaded), and the new
+address adds them to what it already has. Player and remote phones on the old address
+see no banner, so a game already running there carries on.
+
+### Cloudflare (the main host)
+
+A Cloudflare Worker named `miyebi-s-code` serves this folder as static files, set up by
+`wrangler.jsonc` at the repository root (`.assetsignore` keeps README and tools out).
+In Cloudflare, under **Workers & Pages → miyebi-s-code → Settings → Builds**: build command
+empty, deploy command `npx wrangler deploy`, root directory `/`. Every merge to `main`
+republishes it; the domain is added under **Domains**. `_headers` keeps `sw.js` uncached.

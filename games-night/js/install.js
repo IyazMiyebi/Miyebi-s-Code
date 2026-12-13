@@ -20,7 +20,7 @@
   });
   window.addEventListener("appinstalled", () => {
     deferred = null;
-    GN.ui && GN.ui.toast("Installed. Games Night is on your home screen now.");
+    GN.ui && GN.ui.toast("Installed. Huddl is on your home screen now.");
     document.dispatchEvent(new CustomEvent("gn:install-change"));
   });
 
@@ -86,7 +86,7 @@
     showSteps() {
       open(`
         <header class="settings__head"><h2 id="guide-title" class="settings__title">Add to your <em>home screen</em></h2>${close}</header>
-        <p class="guide__lead">Games Night then opens full screen like an app, straight from your home screen, and works without the internet.</p>
+        <p class="guide__lead">Huddl then opens full screen like an app, straight from your home screen, and works without the internet.</p>
         ${stepsHTML()}
         <div class="set-reset__btns guide__btns"><button type="button" class="btn btn--small" data-guide-close data-autofocus>Got it</button></div>`);
     },
@@ -94,7 +94,7 @@
     welcome() {
       const canInstall = I.kind() !== "installed";
       open(`
-        <header class="settings__head"><h2 id="guide-title" class="settings__title">Welcome to <em>Games Night</em></h2>${close}</header>
+        <header class="settings__head"><h2 id="guide-title" class="settings__title">Welcome to <em>Huddl</em></h2>${close}</header>
         <p class="guide__lead">A game show for friends and family. One screen for everyone to watch, and you as the host.</p>
         <ol class="guide__how">
           <li><span class="guide__n">1</span><b>Teams</b><span>Pick 2 to 8 teams, give them names and colours.</span></li>

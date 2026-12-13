@@ -1,0 +1,10 @@
+// Cloudflare Worker that serves Huddl (the games-night folder) at playhuddl.com.
+// Cloudflare builds it from main with "npx wrangler deploy"; root directory "/".
+{
+  "name": "miyebi-s-code",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./games-night",
+    "not_found_handling": "none"
+  }
+}

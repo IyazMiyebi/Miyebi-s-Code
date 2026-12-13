@@ -86,7 +86,7 @@
             <h3 class="settings__h">Questions</h3>
             <div class="set-reset"><button type="button" class="btn btn--ghost btn--small" data-edit-open>Edit questions and packs</button>
               <a class="btn btn--ghost btn--small" href="cheatsheet.html" target="_blank" rel="noopener">Host cheat sheet (printable)</a></div>
-            <p class="settings__version">Ultimate Games Night · version ${GN.VERSION}</p>
+            <p class="settings__version">Huddl · version ${GN.VERSION} · <a href="mailto:info@playhuddl.com">info@playhuddl.com</a></p>
             ${GN.role === "remote" ? "" : `<h3 class="settings__h">Hall of Fame</h3><div class="set-fame" data-fame-panel></div>`}
             <h3 class="settings__h">Game</h3>
             <div class="set-reset" data-reset-wrap>
@@ -143,9 +143,9 @@
     if (!el || !GN.install) return;
     const k = GN.install.kind();
     el.innerHTML = (k === "installed"
-      ? `<p class="set-reset__q">✓ Installed: Games Night opens from your home screen.</p>`
+      ? `<p class="set-reset__q">✓ Installed: Huddl opens from your home screen.</p>`
       : `<button type="button" class="btn btn--ghost btn--small" data-install>${k === "button" ? "Install on this device" : "Add to home screen: how"}</button>`)
-      + `<button type="button" class="btn btn--ghost btn--small" data-welcome>How Games Night works</button>`;
+      + `<button type="button" class="btn btn--ghost btn--small" data-welcome>How Huddl works</button>`;
   }
   dlg.addEventListener("click", (e) => {
     if (e.target.closest("[data-install]")) { dlg.close(); GN.install.install(); }

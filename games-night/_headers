@@ -1,0 +1,4 @@
+# Cloudflare Pages headers (ignored by GitHub Pages).
+# Always check for a new sw.js, so updates reach browsers that saved the show offline.
+/sw.js
+  Cache-Control: no-cache

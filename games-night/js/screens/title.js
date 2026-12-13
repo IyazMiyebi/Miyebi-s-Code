@@ -54,7 +54,7 @@
 
       // GAMES NIGHT: heavy condensed grotesk, sized to fill the width.
       // On a tall screen (a phone) it breaks onto two lines.
-      const words = (pack.title || "Games Night").replace(/^ultimate\s+/i, "").toUpperCase();
+      const words = (pack.title || "Huddl").replace(/^ultimate\s+/i, "").toUpperCase();
       const lines = w / h < 1 && words.includes(" ") ? words.split(/\s+/) : [words];
       try { ctx.fontStretch = "condensed"; } catch (e) { /* older browsers */ }
       const setBig = (px) => { ctx.font = `900 ${px}px "Archivo", "Arial Narrow", sans-serif`; };
@@ -70,15 +70,17 @@
       try { ctx.fontStretch = "normal"; } catch (e) { /* ignore */ }
       const top = base - (lines.length - 1) * lead - size * 0.72; // cap height of the first line
 
-      // "Ultimate" in italic serif, tucked over the top-left of the caps.
+      // A word in italic serif, tucked over the top-left of the caps: "Ultimate" for an
+      // "Ultimate …" title, "Games night" over the built-in HUDDL.
+      const kicker = /^ultimate/i.test(pack.title) ? "Ultimate" : pack.title === GN.defaultPack.title ? "Games night" : "";
       let above = top;
-      if (/^ultimate/i.test(pack.title)) {
-        const s = size * (lines.length > 1 ? 0.75 : 0.62);
+      if (kicker) {
+        const s = size * (lines.length > 1 ? 0.75 : 0.62) * (kicker === "Ultimate" ? 1 : 0.6);
         const capLeft = w / 2 - ctx.measureText(lines[0]).width / 2; // still in the big font
         ctx.font = `italic 400 ${s}px "Instrument Serif", "Times New Roman", serif`;
         ctx.fillStyle = "#ff4a1c";
         ctx.textAlign = "left";
-        ctx.fillText("Ultimate", capLeft + size * 0.05, top + s * 0.18);
+        ctx.fillText(kicker, capLeft + size * 0.05, top + s * 0.18);
         ctx.fillStyle = "#f3ebe1";
         above = top - s * 0.62;
       }
