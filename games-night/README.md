@@ -29,14 +29,16 @@ night, Movie night, Kids' party, Church night and Bible quiz night. Their games 
 Higher or Lower, Name the Film, Movie Emoji, Kids' Film Songs, Cartoon Emoji) can also be picked
 one by one: they're grouped by theme in each round's list.
 
-**Church nights:** *Church night* (10 rounds, about an hour: the Refresh album, Bible Quiz,
+**Church nights:** *Church night* (10 rounds, about an hour: Apostle Iren's Songs, Bible Quiz,
 Bible Emoji, Gospel Hits, Church Mini Games and CCI Trivia, mixed with Brain Games, True or
 False, Guess the Emoji and Odd One Out) and *Bible quiz night* (Bible games only, no music
 needed). Their games, under **Church** in each round's list:
 
-- **Refresh: The Album**: the 10 songs from Apostle Emmanuel Iren's album *Refresh*
-  (December 2026). Teams name the song and the guest singer (or "solo").
-- **Gospel Hits**: 16 gospel and worship songs (Sinach, Nathaniel Bassey, Mercy Chinwo,
+- **Apostle Iren's Songs**: 36 songs by Apostle Emmanuel Iren, from *Refresh* (December 2026),
+  *Spirituals*, *Apostolos* and songs he sings on with others (Ty Bello, Steph Ade, EBEN…).
+  Teams name the song and who sings with him (or "solo"). A song whose title says "(Live)"
+  plays the live recording.
+- **Gospel Hits**: 15 gospel and worship songs (Sinach, Nathaniel Bassey, Mercy Chinwo,
   Moses Bliss, Hillsong, Kirk Franklin and more).
 - **CCI Trivia**: Celebration Church International, its story and Apostle Iren's music.
 - **Bible Quiz**, **Bible True or False**, **Who Said It? Bible Edition**, **Bible Emoji**,
@@ -49,7 +51,7 @@ The songs were checked against Apple Music, where every one has a preview, so pr
 (sources are listed at the top of `data/church.js`); the host can change any question in the
 editor.
 
-**Shuffle the questions** mixes up every game's questions. Most games have 20, more than one
+**Shuffle the questions** mixes up every game's questions. Brain Games has 111; most games have 20, more than one
 night uses, so **New mix** gives a fresh set each time. The classic night plays the original
 10 songs, 8 words, 10 brain teasers and 10 categories; with shuffle on, it picks from all of
 them.

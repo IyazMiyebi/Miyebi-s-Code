@@ -4,8 +4,10 @@
  * under "Church" on "Pick the games", with the "Church night" and "Bible quiz night" line-ups.
  *
  * Checked in December 2026:
- * - "Refresh" by Pastor Emmanuel Iren: 10 tracks, released 6 December 2026. The titles and
- *   guests are copied from Apple Music (album 6840052653), and every track has a preview.
+ * - Apostle Iren's songs: titles and singers copied from Apple Music: "Refresh" (10 tracks,
+ *   released 6 December 2026, album 6840052653), "Spirituals" (2024), "Apostolos" (2022) and
+ *   singles he sings on. Every song has a preview. The game's id is still "church-refresh"
+ *   (it began as the Refresh album round), so saved nights keep working.
  * - Every gospel song was found with a preview in Apple's iTunes search (country GB).
  * - CCI facts: Wikipedia ("Celebration Church International", "Emmanuel Iren") and news
  *   coverage of Reboot Camp 2026. Membership and campus counts differ between sources,
@@ -22,24 +24,50 @@
       kind: "music",
       number: null,
       theme: THEME,
-      name: "Refresh: The Album",
-      blurb: "Songs from Apostle Emmanuel Iren's new album, Refresh.",
+      name: "Apostle Iren's Songs",
+      blurb: "Songs by Apostle Emmanuel Iren, from Refresh, Spirituals, Apostolos and more.",
       tint: TINT,
       howTo: [
-        "The host plays a few seconds of a song from Refresh (December 2026).",
-        "Each team writes down the song title AND the guest singer (or “solo”)."
+        "The host plays a few seconds of a song by Apostle Emmanuel Iren.",
+        "Each team writes down the song title AND who sings with him (or “solo”)."
       ],
       points: "10 points for both · 5 for one",
       items: [
         { title: "Refresh", artist: "Pastor Emmanuel Iren ft. Moses Akoh" },
-        { title: "Everytime I Call", artist: "Pastor Emmanuel Iren ft. Chinedu Ndubueze" },
-        { title: "Anointed", artist: "Pastor Emmanuel Iren ft. Godswill Oyor" },
-        { title: "I'm Undone", artist: "Pastor Emmanuel Iren ft. Love Abolade" },
-        { title: "How Can I Fail", artist: "Pastor Emmanuel Iren (solo)" },
-        { title: "My Story", artist: "Pastor Emmanuel Iren ft. Greatman Takit" },
-        { title: "Pressing Into Jesus", artist: "Pastor Emmanuel Iren ft. EmmaOMG & Ebuka Songs" },
-        { title: "You Gave", artist: "Pastor Emmanuel Iren ft. Neon Adejo" },
+        { title: "Agalliao", artist: "Pastor Emmanuel Iren ft. Nathaniel Bassey" },
+        { title: "Grace Changes Everything (Live)", artist: "Pastor Emmanuel Iren ft. Sinach" },
+        { title: "Abba, Abba", artist: "Ty Bello ft. Apostle Emmanuel Iren" },
+        { title: "Walk on Water", artist: "Pastor Emmanuel Iren ft. Todd Dulaney" },
         { title: "Like The Sun", artist: "Pastor Emmanuel Iren (solo)" },
+        { title: "Fire on My Altar (Live)", artist: "Pastor Emmanuel Iren (solo)" },
+        { title: "Jesus", artist: "Pastor Emmanuel Iren ft. Steph Ade" },
+        { title: "Everytime I Call", artist: "Pastor Emmanuel Iren ft. Chinedu Ndubueze" },
+        { title: "In Your Name", artist: "Pastor Emmanuel Iren ft. Judikay" },
+        { title: "I Love the Lord", artist: "Steph Ade & Pastor Emmanuel Iren" },
+        { title: "Shekinah", artist: "Pastor Emmanuel Iren ft. Sunmisola Agbebi" },
+        { title: "Anointed", artist: "Pastor Emmanuel Iren ft. Godswill Oyor" },
+        { title: "Holy Ghost (Live)", artist: "Pastor Emmanuel Iren ft. Sinach" },
+        { title: "Agbara Olorun Po", artist: "Pastor Emmanuel Iren ft. Yetunde Are" },
+        { title: "I'm Undone", artist: "Pastor Emmanuel Iren ft. Love Abolade" },
+        { title: "A Joyful Noise", artist: "Ty Bello ft. Apostle Emmanuel Iren" },
+        { title: "Glory to the Lamb", artist: "Pastor Emmanuel Iren (solo)" },
+        { title: "How Can I Fail", artist: "Pastor Emmanuel Iren (solo)" },
+        { title: "The Glory (Live)", artist: "Pastor Emmanuel Iren ft. Outburst Music Group" },
+        { title: "Make a Name", artist: "EBEN ft. Pastor Emmanuel Iren" },
+        { title: "I Believe", artist: "Pastor Emmanuel Iren ft. Joy Bliss" },
+        { title: "My Story", artist: "Pastor Emmanuel Iren ft. Greatman Takit" },
+        { title: "Apostolos", artist: "Pastor Emmanuel Iren (solo)" },
+        { title: "Thank You", artist: "Pastor Emmanuel Iren ft. Mike Abdul" },
+        { title: "Joy Like a River", artist: "Ty Bello & Pastor Emmanuel Iren" },
+        { title: "Pressing Into Jesus", artist: "Pastor Emmanuel Iren ft. EmmaOMG & Ebuka Songs" },
+        { title: "Yes to Your Will", artist: "Pastor Emmanuel Iren (solo)" },
+        { title: "Sing over Me", artist: "Pastor Emmanuel Iren ft. 121 Selah" },
+        { title: "Overcome (Live)", artist: "Pastor Emmanuel Iren ft. E. Daniels" },
+        { title: "Devotion", artist: "World Famous Abraham, Pastor Emmanuel Iren & Danielle D" },
+        { title: "You Gave", artist: "Pastor Emmanuel Iren ft. Neon Adejo" },
+        { title: "Lead Me", artist: "Pastor Emmanuel Iren (solo)" },
+        { title: "Answer", artist: "Miracle Paul ft. Pastor Emmanuel Iren" },
+        { title: "Your Grace Is Enough", artist: "Pastor Emmanuel Iren (solo)" },
         { title: "Call to Prayer", artist: "Pastor Emmanuel Iren (solo)" }
       ]
     },
@@ -61,7 +89,6 @@
         { title: "Imela", artist: "Nathaniel Bassey ft. Enitan Adaba" },
         { title: "Excess Love", artist: "Mercy Chinwo" },
         { title: "Too Faithful", artist: "Moses Bliss" },
-        { title: "Agalliao", artist: "Pastor Emmanuel Iren ft. Nathaniel Bassey" },
         { title: "Fragrance to Fire", artist: "Dunsin Oyekan" },
         { title: "Nara", artist: "Tim Godfrey ft. Travis Greene" },
         { title: "The Final Say", artist: "Ada Ehi" },
@@ -97,7 +124,7 @@
         { q: "What was CCI called when it started?", options: ["Celebration Chapel", "Triumph Assembly", "Life Triumphal Church"], correct: 3, a: "It became Celebration Church International in 2014." },
         { q: "In which part of Lagos was the church's first branch?", options: ["Ikotun", "Lekki", "Yaba"], correct: 1 },
         { q: "What is the name of Apostle Emmanuel Iren's wife?", options: ["Pastor Funke Iren", "Pastor Laju Iren", "Pastor Tolu Iren"], correct: 2, a: "They married in 2014." },
-        { q: "What did Apostle Iren study at Covenant University?", options: ["Law", "Medicine", "Building Technology"], correct: 3, a: "He graduated in 2011." },
+        { q: "What did Apostle Iren study at Covenant University?", options: ["Civil Engineering", "Building Technology", "Architecture"], correct: 2, a: "He graduated in 2011." },
         { q: "What is CCI's camp meeting called?", options: ["Reboot Camp", "Fire Conference", "Revival Week"], correct: 1, a: "In 2026: Toronto in September, Lagos in December." },
         { q: "How many tracks are on Apostle Iren's new album, Refresh?", options: ["8", "10", "12"], correct: 2, a: "Released on 6 December 2026." },
         { q: "Who features on “Refresh”, the album's title track?", options: ["Moses Bliss", "Dunsin Oyekan", "Moses Akoh"], correct: 3 },

@@ -36,7 +36,8 @@
   // Best matches first: right title, right artist, not a remix or live version.
   function rank(item, results) {
     const title = norm(item.title), artist = norm(mainArtist(item.artist));
-    const wantsOdd = BAD.test(norm(item.title));
+    // "(Live)" in the title means the live recording is the one we want.
+    const wantsOdd = BAD.test(String(item.title).toLowerCase());
     return results
       .filter((r) => r.previewUrl)
       .map((r) => {
