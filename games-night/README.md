@@ -29,8 +29,10 @@ night, Movie night, Kids' party, Church night and Bible quiz night. Their games 
 Higher or Lower, Name the Film, Movie Emoji, Kids' Film Songs, Cartoon Emoji) can also be picked
 one by one: they're grouped by theme in each round's list.
 
-**Church nights:** *Church night* (Bible games, gospel songs and CCI trivia) and *Bible quiz
-night* (no music needed). Their games, under **Church** in each round's list:
+**Church nights:** *Church night* (10 rounds, about an hour: the Refresh album, Bible Quiz,
+Bible Emoji, Gospel Hits, Church Mini Games and CCI Trivia, mixed with Brain Games, True or
+False, Guess the Emoji and Odd One Out) and *Bible quiz night* (Bible games only, no music
+needed). Their games, under **Church** in each round's list:
 
 - **Refresh: The Album**: the 10 songs from Apostle Emmanuel Iren's album *Refresh*
   (December 2026). Teams name the song and the guest singer (or "solo").
