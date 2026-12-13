@@ -9,7 +9,7 @@ window.GN = window.GN || {};
 
 GN.defaultPack = {
   id: "ultimate-games-night",
-  title: "Ultimate Games Night",
+  title: "Huddl",
   tagline: "The Ultimate Showdown",
   strapline: "5 rounds • one winning team",
 

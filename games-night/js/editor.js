@@ -287,7 +287,7 @@
       GN.ui.toast(ok ? "Link copied. Paste it into a message or email." : "Press Ctrl+C (or ⌘C) to copy the selected link.");
     };
     const send = box.querySelector("[data-share-send]");
-    if (send) send.onclick = () => navigator.share({ title: draft.title || "Games Night pack", text: `Questions for “${draft.title}”, for the Games Night app:`, url: link }).catch(() => {});
+    if (send) send.onclick = () => navigator.share({ title: draft.title || "Huddl pack", text: `Questions for “${draft.title}”, for the Huddl games night app:`, url: link }).catch(() => {});
     box.querySelector("[data-share-close]").onclick = () => { box.hidden = true; };
     box.querySelector("[data-share-copy]").focus();
   }
@@ -419,7 +419,7 @@
   GN.editor = {
     start() {
       document.body.classList.add("is-host", "is-editor");
-      document.title = "Edit questions · Games Night";
+      document.title = "Edit questions · Huddl";
       root = document.getElementById("stage");
       let saved = null;
       try { saved = JSON.parse(localStorage.getItem(DRAFT)); } catch (e) { /* ignore */ }

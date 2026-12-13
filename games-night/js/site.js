@@ -9,7 +9,7 @@
  * uploaded anywhere.
  */
 (function () {
-  const HOME = "https://theultimategamesnight.com/";
+  const HOME = "https://playhuddl.com/";
   const OLD_HOSTS = ["iyazmiyebi.github.io"];
   const KEY = "#move=";
   // What moves: lists are merged item by item, the draft only fills an empty slot.
@@ -95,7 +95,7 @@
       bar.className = "moved";
       bar.setAttribute("role", "status");
       const name = HOME.replace(/^https:\/\//, "").replace(/\/$/, "");
-      bar.innerHTML = `<span>Games Night has its own address now: <b>${name}</b></span>` +
+      bar.innerHTML = `<span>Games Night is now <b>Huddl</b>, at its own address: <b>${name}</b></span>` +
         `<button class="btn" type="button" data-move>${Site.saved() ? "Move my saved nights there" : "Go there"}</button>` +
         `<button class="moved__x" type="button" aria-label="Hide" data-hide>×</button>`;
       bar.addEventListener("click", async (e) => {

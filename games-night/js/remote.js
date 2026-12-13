@@ -314,7 +314,7 @@
 
   GN.remote.startPhone = async function () {
     document.body.classList.add("is-host", "is-remote");
-    document.title = "Phone remote · Games Night";
+    document.title = "Phone remote · Huddl";
     screen(`<p class="eyebrow">Phone remote</p><h1 class="rm__title">Connecting to the show…</h1>
       <p class="rm__msg">Code <b>${GN.esc(GN.remoteCode)}</b>. Keep the TV window open on the laptop.</p>`);
     try { await load("vendor/peerjs.min.js"); } catch (e) {

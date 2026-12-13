@@ -548,7 +548,7 @@
 
   B.startPhone = async function () {
     document.body.classList.add("is-player");
-    document.title = "Buzzer · Games Night";
+    document.title = "Buzzer · Huddl";
     render();
     const el = stage();
     // pointerdown, not click: every millisecond counts.

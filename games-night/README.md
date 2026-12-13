@@ -1,4 +1,4 @@
-# Ultimate Games Night
+# Huddl (games night)
 
 A game-show website for hosting games night on a TV. It runs in any modern browser,
 needs no sign-up, and works offline after the first visit.
@@ -336,7 +336,7 @@ it changes on `main`. One-time setup: in the repository on GitHub, go to
 
 ### Its own address
 
-The show's own address is set in one place, `HOME` at the top of `js/site.js` (the
+The show's own address (https://playhuddl.com, on Cloudflare) is set in one place, `HOME` at the top of `js/site.js` (the
 "share a pack" links and the move banner use it; buzzer and remote QR codes always use
 whatever address the show is open on, so they follow it automatically).
 

@@ -33,7 +33,7 @@
       const id = s.nightId || "n" + Date.now().toString(36);
       const list = read();
       const old = list.find((e) => e.id === id);
-      const entry = { id, at: old ? old.at : Date.now(), title: s.pack.title || "Games Night", teams };
+      const entry = { id, at: old ? old.at : Date.now(), title: s.pack.title || "Huddl", teams };
       if (old) list[list.indexOf(old)] = entry; else list.push(entry);
       write(list);
       return entry;
