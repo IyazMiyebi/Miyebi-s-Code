@@ -346,9 +346,10 @@ packs and an unsaved draft across inside the link (nothing is uploaded), and the
 address adds them to what it already has. Player and remote phones on the old address
 see no banner, so a game already running there carries on.
 
-### Cloudflare Pages (the main host)
+### Cloudflare (the main host)
 
-In Cloudflare: **Workers & Pages → Create → Pages → Connect to Git**, pick this
-repository, branch `main`, framework **None**, build command empty, build output
-directory `games-night`. Then **Custom domains → Set up a domain** and add the address.
-Every merge to `main` republishes it. `_headers` tells Cloudflare not to cache `sw.js`.
+A Cloudflare Worker named `miyebi-s-code` serves this folder as static files, set up by
+`wrangler.jsonc` at the repository root (`.assetsignore` keeps README and tools out).
+In Cloudflare, under **Workers & Pages → miyebi-s-code → Settings → Builds**: build command
+empty, deploy command `npx wrangler deploy`, root directory `/`. Every merge to `main`
+republishes it; the domain is added under **Domains**. `_headers` keeps `sw.js` uncached.
