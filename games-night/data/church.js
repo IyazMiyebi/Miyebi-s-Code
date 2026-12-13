@@ -1,0 +1,386 @@
+/*
+ * Church night: Bible games, gospel songs, hymns and Celebration Church International (CCI)
+ * trivia. They join the game library like the other themed games (data/themes.js), grouped
+ * under "Church" on "Pick the games", with the "Church night" and "Bible quiz night" line-ups.
+ *
+ * Checked in December 2026:
+ * - "Refresh" by Pastor Emmanuel Iren: 10 tracks, released 6 December 2026. The titles and
+ *   guests are copied from Apple Music (album 6840052653), and every track has a preview.
+ * - Every gospel song was found with a preview in Apple's iTunes search (country GB).
+ * - CCI facts: Wikipedia ("Celebration Church International", "Emmanuel Iren") and news
+ *   coverage of Reboot Camp 2026. Membership and campus counts differ between sources,
+ *   so no question depends on them.
+ * Bible answers follow the KJV / NIV wording.
+ */
+(function () {
+  const TF = ["True", "False"];
+  const TINT = "#8fb8ff";
+  const THEME = "Church";
+  const church = [
+    {
+      id: "church-refresh",
+      kind: "music",
+      number: null,
+      theme: THEME,
+      name: "Refresh: The Album",
+      blurb: "Songs from Apostle Emmanuel Iren's new album, Refresh.",
+      tint: TINT,
+      howTo: [
+        "The host plays a few seconds of a song from Refresh (December 2026).",
+        "Each team writes down the song title AND the guest singer (or “solo”)."
+      ],
+      points: "10 points for both · 5 for one",
+      items: [
+        { title: "Refresh", artist: "Pastor Emmanuel Iren ft. Moses Akoh" },
+        { title: "Everytime I Call", artist: "Pastor Emmanuel Iren ft. Chinedu Ndubueze" },
+        { title: "Anointed", artist: "Pastor Emmanuel Iren ft. Godswill Oyor" },
+        { title: "I'm Undone", artist: "Pastor Emmanuel Iren ft. Love Abolade" },
+        { title: "How Can I Fail", artist: "Pastor Emmanuel Iren (solo)" },
+        { title: "My Story", artist: "Pastor Emmanuel Iren ft. Greatman Takit" },
+        { title: "Pressing Into Jesus", artist: "Pastor Emmanuel Iren ft. EmmaOMG & Ebuka Songs" },
+        { title: "You Gave", artist: "Pastor Emmanuel Iren ft. Neon Adejo" },
+        { title: "Like The Sun", artist: "Pastor Emmanuel Iren (solo)" },
+        { title: "Call to Prayer", artist: "Pastor Emmanuel Iren (solo)" }
+      ]
+    },
+    {
+      id: "church-gospel",
+      kind: "music",
+      number: null,
+      theme: THEME,
+      name: "Gospel Hits",
+      blurb: "Name the gospel and worship song.",
+      tint: TINT,
+      howTo: [
+        "The host plays a few seconds of a gospel song.",
+        "Each team writes down the title AND the artist."
+      ],
+      points: "10 points for both · 5 for one",
+      items: [
+        { title: "Way Maker", artist: "Sinach" },
+        { title: "Imela", artist: "Nathaniel Bassey ft. Enitan Adaba" },
+        { title: "Excess Love", artist: "Mercy Chinwo" },
+        { title: "Too Faithful", artist: "Moses Bliss" },
+        { title: "Agalliao", artist: "Pastor Emmanuel Iren ft. Nathaniel Bassey" },
+        { title: "Fragrance to Fire", artist: "Dunsin Oyekan" },
+        { title: "Nara", artist: "Tim Godfrey ft. Travis Greene" },
+        { title: "The Final Say", artist: "Ada Ehi" },
+        { title: "Ekwueme", artist: "Prospa Ochimana ft. Osinachi Nwachukwu" },
+        { title: "Obinasom", artist: "Mercy Chinwo" },
+        { title: "Jireh", artist: "Elevation Worship & Maverick City Music" },
+        { title: "What a Beautiful Name", artist: "Hillsong Worship" },
+        { title: "Made a Way", artist: "Travis Greene" },
+        { title: "I Smile", artist: "Kirk Franklin" },
+        { title: "Graves Into Gardens", artist: "Elevation Worship" },
+        { title: "How Great Is Our God", artist: "Chris Tomlin" }
+      ]
+    },
+    {
+      id: "church-cci",
+      kind: "quiz",
+      number: null,
+      theme: THEME,
+      name: "CCI Trivia",
+      blurb: "How well do you know Celebration Church International?",
+      rulesKey: "whoSaid",
+      noun: "Question",
+      choices: true,
+      tint: TINT,
+      howTo: [
+        "A question about CCI appears with three answers.",
+        "Teams write down the right one."
+      ],
+      points: "10 points per question",
+      items: [
+        { q: "CCI grew out of a student fellowship at which university?", options: ["University of Lagos", "Covenant University", "Obafemi Awolowo University"], correct: 2, a: "Triumphal Youth Fellowship, started in 2008." },
+        { q: "In which year did the church open in Lagos?", options: ["2010", "2012", "2014"], correct: 2, a: "On 11 November 2012." },
+        { q: "What was CCI called when it started?", options: ["Celebration Chapel", "Triumph Assembly", "Life Triumphal Church"], correct: 3, a: "It became Celebration Church International in 2014." },
+        { q: "In which part of Lagos was the church's first branch?", options: ["Ikotun", "Lekki", "Yaba"], correct: 1 },
+        { q: "What is the name of Apostle Emmanuel Iren's wife?", options: ["Pastor Funke Iren", "Pastor Laju Iren", "Pastor Tolu Iren"], correct: 2, a: "They married in 2014." },
+        { q: "What did Apostle Iren study at Covenant University?", options: ["Law", "Medicine", "Building Technology"], correct: 3, a: "He graduated in 2011." },
+        { q: "What is CCI's camp meeting called?", options: ["Reboot Camp", "Fire Conference", "Revival Week"], correct: 1, a: "In 2026: Toronto in September, Lagos in December." },
+        { q: "How many tracks are on Apostle Iren's new album, Refresh?", options: ["8", "10", "12"], correct: 2, a: "Released on 6 December 2026." },
+        { q: "Who features on “Refresh”, the album's title track?", options: ["Moses Bliss", "Dunsin Oyekan", "Moses Akoh"], correct: 3 },
+        { q: "Which song opens the Refresh album?", options: ["Call to Prayer", "Like The Sun", "My Story"], correct: 1 },
+        { q: "Which of these is an earlier album by Apostle Iren?", options: ["Apostolos", "Wonder", "Gratitude"], correct: 1, a: "2022. Spirituals followed in 2024." },
+        { q: "Who sings with Apostle Iren on “Agalliao”?", options: ["Sinach", "Nathaniel Bassey", "Mercy Chinwo"], correct: 2, a: "Released in 2024." },
+        { q: "In which month is CCI's anniversary?", options: ["January", "June", "November"], correct: 3, a: "The church opened on 11 November 2012." },
+        { q: "CCI has campuses in Toronto, Calgary and Ottawa. Which country are they in?", options: ["Canada", "USA", "UK"], correct: 1 },
+        { q: "Apostle Iren's online class is called “100 Days of…” what?", options: ["Prayer", "Discipleship", "Fire"], correct: 2, a: "Shown on weekdays on his YouTube channel." },
+        { q: "Which of these books did Apostle Iren write?", options: ["The Purpose Driven Life", "Am I Being Fooled?", "Battlefield of the Mind"], correct: 2, a: "Its full title: Am I Being Fooled? FAQs about God, the Bible and Jesus Christ." },
+        { q: "Which music group is Apostle Iren the president of?", options: ["Outburst Music Group", "Glory Voices", "Kingdom Sound"], correct: 1 },
+        { q: "In 2025, Apostle Iren became president of the youth wing of which body?", options: ["CAN", "PFN", "NIFES"], correct: 2, a: "The Pentecostal Fellowship of Nigeria, in June 2025." }
+      ]
+    },
+    {
+      id: "church-bible",
+      kind: "quiz",
+      number: null,
+      theme: THEME,
+      name: "Bible Quiz",
+      blurb: "Questions from Genesis to Revelation.",
+      rulesKey: "whoSaid",
+      noun: "Question",
+      choices: true,
+      tint: TINT,
+      howTo: [
+        "A Bible question appears with three answers.",
+        "Teams write down the right one."
+      ],
+      points: "10 points per question",
+      items: [
+        { q: "Who built the ark?", options: ["Noah", "Moses", "Abraham"], correct: 1, a: "Genesis 6." },
+        { q: "How many books are in the Bible?", options: ["39", "66", "72"], correct: 2, a: "39 in the Old Testament and 27 in the New." },
+        { q: "What is the first book of the Bible?", options: ["Exodus", "Psalms", "Genesis"], correct: 3 },
+        { q: "Who was swallowed by a great fish?", options: ["Jonah", "Jeremiah", "Elijah"], correct: 1, a: "Jonah 1:17." },
+        { q: "In which town was Jesus born?", options: ["Nazareth", "Bethlehem", "Jerusalem"], correct: 2 },
+        { q: "Who defeated Goliath?", options: ["Saul", "Samson", "David"], correct: 3, a: "With a sling and a stone (1 Samuel 17)." },
+        { q: "What was Jesus's first miracle?", options: ["Walking on water", "Turning water into wine", "Feeding the 5,000"], correct: 2, a: "At a wedding in Cana (John 2)." },
+        { q: "How many disciples did Jesus choose?", options: ["12", "7", "40"], correct: 1 },
+        { q: "Which disciple denied Jesus three times?", options: ["Judas", "Thomas", "Peter"], correct: 3 },
+        { q: "Who led the Israelites out of Egypt?", options: ["Moses", "Joshua", "Aaron"], correct: 1 },
+        { q: "Which is the shortest verse in the Bible?", options: ["“God is love.”", "“Jesus wept.”", "“Pray without ceasing.”"], correct: 2, a: "John 11:35." },
+        { q: "Who was thrown into the lions' den?", options: ["Joseph", "Elisha", "Daniel"], correct: 3, a: "Daniel 6." },
+        { q: "What did God create on the first day?", options: ["Light", "Animals", "Man"], correct: 1, a: "“Let there be light” (Genesis 1:3)." },
+        { q: "Which book comes straight after the four Gospels?", options: ["Romans", "Acts", "Revelation"], correct: 2 },
+        { q: "Who wrote most of the letters in the New Testament?", options: ["Peter", "John", "Paul"], correct: 3, a: "13 letters carry his name." },
+        { q: "Samson's strength was linked to his…", options: ["Hair", "Sword", "Shield"], correct: 1, a: "Judges 16." },
+        { q: "What is the last book of the Bible?", options: ["Jude", "Revelation", "Malachi"], correct: 2 },
+        { q: "Who was the mother of John the Baptist?", options: ["Mary", "Hannah", "Elizabeth"], correct: 3, a: "Luke 1." },
+        { q: "On which mountain did Moses receive the Ten Commandments?", options: ["Mount Sinai", "Mount Carmel", "Mount of Olives"], correct: 1 },
+        { q: "Which book has the most chapters?", options: ["Isaiah", "Psalms", "Genesis"], correct: 2, a: "150 psalms." }
+      ]
+    },
+    {
+      id: "church-truefalse",
+      kind: "quiz",
+      number: null,
+      theme: THEME,
+      name: "Bible True or False",
+      blurb: "In the Bible, or not quite?",
+      rulesKey: "trueFalse",
+      noun: "Statement",
+      choices: true,
+      options: TF,
+      tint: TINT,
+      howTo: [
+        "A Bible statement appears on screen.",
+        "Each team writes down True or False before time runs out."
+      ],
+      points: "5 points per statement",
+      items: [
+        { q: "Adam and Eve's first two sons were Cain and Abel.", correct: 1, a: "Genesis 4." },
+        { q: "Jonah was inside the great fish for seven days.", correct: 2, a: "Three days and three nights." },
+        { q: "The Bible says three wise men visited baby Jesus.", correct: 2, a: "It names three gifts, but never says how many wise men came." },
+        { q: "Zacchaeus climbed a sycamore tree to see Jesus.", correct: 1, a: "Luke 19." },
+        { q: "Paul was blinded on the road to Damascus.", correct: 1, a: "Acts 9." },
+        { q: "David was the first king of Israel.", correct: 2, a: "Saul was the first." },
+        { q: "Lazarus had been dead for four days when Jesus raised him.", correct: 1, a: "John 11." },
+        { q: "Jesus was baptised in the River Jordan.", correct: 1, a: "By John the Baptist." },
+        { q: "God is mentioned by name in the Book of Esther.", correct: 2, a: "Esther never names God." },
+        { q: "The Ten Commandments were written on tablets of stone.", correct: 1 },
+        { q: "Jesus fed the five thousand with five loaves and two fish.", correct: 1 },
+        { q: "Methuselah lived for 969 years.", correct: 1, a: "The longest life in the Bible (Genesis 5:27)." },
+        { q: "Peter was a tax collector before he followed Jesus.", correct: 2, a: "Peter was a fisherman. Matthew was the tax collector." },
+        { q: "Mary and Joseph found the boy Jesus in the temple after three days.", correct: 1, a: "Luke 2:46." },
+        { q: "The New Testament has 27 books.", correct: 1 },
+        { q: "Goliath was from the city of Jericho.", correct: 2, a: "He was from Gath, a Philistine city." }
+      ]
+    },
+    {
+      id: "church-whosaid",
+      kind: "quiz",
+      number: null,
+      theme: THEME,
+      name: "Who Said It? Bible Edition",
+      blurb: "Famous words from the Bible. Who said them?",
+      rulesKey: "whoSaid",
+      noun: "Quote",
+      choices: true,
+      tint: TINT,
+      howTo: [
+        "A line from the Bible appears with three names.",
+        "Teams write down who said it."
+      ],
+      points: "10 points per quote",
+      items: [
+        { q: "“Am I my brother's keeper?”", options: ["Esau", "Cain", "Abel"], correct: 2, a: "Genesis 4:9." },
+        { q: "“Here am I; send me.”", options: ["Isaiah", "Jonah", "Jeremiah"], correct: 1, a: "Isaiah 6:8." },
+        { q: "“As for me and my house, we will serve the Lord.”", options: ["Moses", "David", "Joshua"], correct: 3, a: "Joshua 24:15." },
+        { q: "“The Lord is my shepherd; I shall not want.”", options: ["David", "Solomon", "Abraham"], correct: 1, a: "Psalm 23, a psalm of David." },
+        { q: "“Whither thou goest, I will go… thy God my God.”", options: ["Naomi", "Ruth", "Esther"], correct: 2, a: "Ruth 1:16." },
+        { q: "“If I perish, I perish.”", options: ["Deborah", "Ruth", "Esther"], correct: 3, a: "Esther 4:16." },
+        { q: "“I am the way, the truth, and the life.”", options: ["Jesus", "Paul", "Peter"], correct: 1, a: "John 14:6." },
+        { q: "“Except I shall see in his hands the print of the nails… I will not believe.”", options: ["Peter", "Thomas", "Judas"], correct: 2, a: "John 20:25." },
+        { q: "“I can do all things through Christ which strengtheneth me.”", options: ["James", "Peter", "Paul"], correct: 3, a: "Philippians 4:13." },
+        { q: "“Speak; for thy servant heareth.”", options: ["Samuel", "Eli", "Elijah"], correct: 1, a: "1 Samuel 3:10." },
+        { q: "“Behold the Lamb of God, which taketh away the sin of the world.”", options: ["Andrew", "John the Baptist", "Peter"], correct: 2, a: "John 1:29." },
+        { q: "“Lord, remember me when thou comest into thy kingdom.”", options: ["Nicodemus", "Peter", "The thief on the cross"], correct: 3, a: "Luke 23:42." },
+        { q: "“What is truth?”", options: ["Pontius Pilate", "Herod", "Caiaphas"], correct: 1, a: "John 18:38." },
+        { q: "“I have fought a good fight, I have finished my course, I have kept the faith.”", options: ["Timothy", "Paul", "Stephen"], correct: 2, a: "2 Timothy 4:7." },
+        { q: "“Silver and gold have I none; but such as I have give I thee.”", options: ["Paul", "John", "Peter"], correct: 3, a: "Acts 3:6." },
+        { q: "“Let there be light.”", options: ["God", "Moses", "John"], correct: 1, a: "Genesis 1:3." }
+      ]
+    },
+    {
+      id: "church-emoji",
+      kind: "quiz",
+      number: null,
+      theme: THEME,
+      name: "Bible Emoji",
+      blurb: "Bible stories, told in emojis.",
+      rulesKey: "emoji",
+      noun: "Emoji",
+      style: "emoji",
+      tint: TINT,
+      howTo: [
+        "A Bible story is spelled out in emojis.",
+        "Teams write down which story it is."
+      ],
+      points: "10 points per emoji",
+      items: [
+        { hint: "Bible story", q: "🚢 🦒 🦒 🐘 🐘 🌧️", a: "Noah's Ark" },
+        { hint: "Bible story", q: "🐋 🧔 3️⃣ 🌙", a: "Jonah and the big fish" },
+        { hint: "Bible story", q: "👦 🪨 🆚 🧔‍♂️⬆️", a: "David and Goliath" },
+        { hint: "Bible story", q: "🦁 🦁 🙏 🧔", a: "Daniel in the lions' den" },
+        { hint: "Bible story", q: "🌊 ✋ 🌊 🚶 🚶", a: "Moses parts the Red Sea" },
+        { hint: "Bible story", q: "🌳 🐍 🍎 👫", a: "Adam and Eve in the Garden of Eden" },
+        { hint: "Miracle", q: "🍞 🍞 🍞 🍞 🍞 🐟 🐟", a: "Feeding the 5,000" },
+        { hint: "Miracle", q: "💧 ➡️ 🍷 💒", a: "Water into wine at Cana" },
+        { hint: "Bible story", q: "⭐ 🐫 🎁 👶", a: "The wise men visit Jesus" },
+        { hint: "Bible story", q: "🧥 🌈 👦 😠 👬", a: "Joseph's coat of many colours" },
+        { hint: "Bible story", q: "🧱 🗼 ☁️ 🗣️ ❓", a: "The Tower of Babel" },
+        { hint: "Bible story", q: "💪 💇‍♂️ ✂️", a: "Samson and Delilah" },
+        { hint: "Parable", q: "🐑 🔍 9️⃣9️⃣ ➕ 1️⃣", a: "The lost sheep" },
+        { hint: "Parable", q: "👦 💰 🐷 🏠 🤗", a: "The prodigal son" },
+        { hint: "Bible story", q: "🧍‍♂️ 🌳 👀 🏠", a: "Zacchaeus" },
+        { hint: "Miracle", q: "🚶‍♂️ 🌊 ⛵ 😮", a: "Jesus walks on water" },
+        { hint: "Bible story", q: "🧱 🧱 🎺 🎺 💥", a: "The walls of Jericho" },
+        { hint: "Bible story", q: "🔥 🌳 👞 🧔", a: "Moses and the burning bush" },
+        { hint: "Bible story", q: "🔥 🔥 👨 👨 👨 👼", a: "Shadrach, Meshach and Abednego" },
+        { hint: "Parable", q: "🚶 🤕 🛣️ 🫏 ❤️", a: "The good Samaritan" }
+      ]
+    },
+    {
+      id: "church-hymns",
+      kind: "quiz",
+      number: null,
+      theme: THEME,
+      name: "Finish the Hymn",
+      blurb: "Sing the hymn to the end of the line.",
+      rulesKey: "lyrics",
+      noun: "Hymn",
+      tint: TINT,
+      howTo: [
+        "The start of a well-known hymn appears on screen.",
+        "Teams write down (or sing!) how the line ends."
+      ],
+      points: "10 points per hymn",
+      items: [
+        { hint: "Amazing Grace · John Newton", q: "“Amazing grace! How sweet the sound, that saved a wretch like…”", a: "…me" },
+        { hint: "Blessed Assurance · Fanny Crosby", q: "“Blessed assurance, Jesus is mine! O what a foretaste of…”", a: "…glory divine" },
+        { hint: "What a Friend We Have in Jesus", q: "“What a friend we have in Jesus, all our sins and griefs to…”", a: "…bear" },
+        { hint: "It Is Well with My Soul", q: "“When peace like a river attendeth my way, when sorrows like sea billows…”", a: "…roll" },
+        { hint: "To God Be the Glory · Fanny Crosby", q: "“To God be the glory, great things He hath…”", a: "…done" },
+        { hint: "Holy, Holy, Holy", q: "“Holy, holy, holy! Lord God Almighty! Early in the morning our song shall…”", a: "…rise to Thee" },
+        { hint: "Count Your Blessings", q: "“Count your blessings, name them one by one, count your blessings, see what God hath…”", a: "…done" },
+        { hint: "Great Is Thy Faithfulness", q: "“Great is Thy faithfulness, O God my Father, there is no shadow of turning with…”", a: "…Thee" },
+        { hint: "Joy to the World", q: "“Joy to the world, the Lord is come! Let earth receive her…”", a: "…King" },
+        { hint: "Rock of Ages", q: "“Rock of Ages, cleft for me, let me hide myself in…”", a: "…Thee" },
+        { hint: "Onward, Christian Soldiers", q: "“Onward, Christian soldiers, marching as to war, with the cross of Jesus going on…”", a: "…before" },
+        { hint: "Jesus Loves Me", q: "“Jesus loves me, this I know, for the Bible tells me…”", a: "…so" },
+        { hint: "Pass Me Not · Fanny Crosby", q: "“Pass me not, O gentle Saviour, hear my humble…”", a: "…cry" },
+        { hint: "Standing on the Promises", q: "“Standing on the promises of Christ my…”", a: "…King" },
+        { hint: "I Surrender All", q: "“All to Jesus I surrender, all to Him I freely…”", a: "…give" },
+        { hint: "Nothing but the Blood", q: "“What can wash away my sin? Nothing but the blood of…”", a: "…Jesus" }
+      ]
+    },
+    {
+      id: "church-namefive",
+      kind: "quiz",
+      number: null,
+      theme: THEME,
+      name: "Name 5: Bible Edition",
+      subtitle: "in 30 seconds",
+      blurb: "Five Bible answers before the clock runs out.",
+      rulesKey: "nameFive",
+      noun: "Turn",
+      turns: true,
+      tint: TINT,
+      howTo: [
+        "Teams take turns. Each turn is a new topic.",
+        "Shout out five answers before time runs out to win the points."
+      ],
+      points: "20 points if the team names five",
+      items: [
+        { q: "Name 5 books of the Old Testament", a: "Genesis, Exodus, Leviticus, Numbers, Deuteronomy, Psalms, Isaiah…" },
+        { q: "Name 5 of Jesus's twelve disciples", a: "Peter, Andrew, James, John, Philip, Bartholomew, Thomas, Matthew, Simon, Thaddaeus, James son of Alphaeus, Judas" },
+        { q: "Name 5 animals in the Bible", a: "Lion, sheep, donkey, snake, fish, dove, camel, raven…" },
+        { q: "Name 5 women in the Bible", a: "Mary, Ruth, Esther, Sarah, Deborah, Hannah, Martha, Rahab…" },
+        { q: "Name 5 miracles of Jesus", a: "Water into wine, walking on water, feeding the 5,000, raising Lazarus, healing the blind…" },
+        { q: "Name 5 of the Ten Commandments", a: "No other gods, no idols, don't misuse God's name, keep the Sabbath, honour your parents, don't murder, steal, lie or covet…" },
+        { q: "Name 5 kings in the Bible", a: "Saul, David, Solomon, Hezekiah, Josiah, Ahab, Nebuchadnezzar, Herod…" },
+        { q: "Name 5 fruits of the Spirit", a: "Love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, self-control (Galatians 5:22–23)" },
+        { q: "Name 5 books of the New Testament", a: "Matthew, Mark, Luke, John, Acts, Romans, Galatians, Hebrews, Revelation…" },
+        { q: "Name 5 parables of Jesus", a: "The good Samaritan, the prodigal son, the lost sheep, the sower, the mustard seed…" },
+        { q: "Name 5 prophets in the Bible", a: "Isaiah, Jeremiah, Ezekiel, Daniel, Elijah, Elisha, Jonah, Samuel…" },
+        { q: "Name 5 gospel singers", a: "Sinach, Nathaniel Bassey, Mercy Chinwo, Moses Bliss, CeCe Winans, Kirk Franklin…" },
+        { q: "Name 5 places in the Bible", a: "Bethlehem, Jerusalem, Nazareth, Egypt, Jericho, Galilee, Babylon…" },
+        { q: "Name 5 Christmas carols", a: "Silent Night, Joy to the World, O Come All Ye Faithful, Hark! The Herald Angels Sing, Away in a Manger…" }
+      ]
+    },
+    {
+      id: "church-mini",
+      kind: "mini",
+      number: null,
+      theme: THEME,
+      name: "Church Mini Games",
+      blurb: "Bible challenges, team against team.",
+      tint: TINT,
+      howTo: [
+        "Bible challenges, team against team.",
+        "Have a Bible (or a Bible app) ready for each team."
+      ],
+      points: "20 points per win",
+      items: [
+        { name: "Bible Charades Relay", mode: "stopwatch", turns: true, text: "One teammate acts out 5 Bible stories without speaking. Fastest team to guess all five wins.", prompts: ["Noah building the ark", "David and Goliath", "Jonah and the big fish", "Jesus walking on water", "The walls of Jericho falling"] },
+        { name: "New Testament Sprint", mode: "stopwatch", turns: true, text: "Teams take turns. Say the 27 books of the New Testament in order, as a team, from Matthew to Revelation. Fastest team wins.", note: "One team at a time. A mistake means going back to the last book said correctly." },
+        { name: "Sword Drill", mode: "stopwatch", turns: true, text: "The host calls out a verse (for example John 3:16). One player finds it in the Bible and reads it out. Fastest team wins.", note: "Paper Bibles only, or everyone uses the same app. Give every team a different verse of the same kind." },
+        { name: "Church Memory Tray", mode: "memory", text: "12 church items are shown for 20 seconds, then covered (a Bible, a hymn book, an offering envelope…). Teams have 45 seconds to write down as many as they can. Most correct wins." }
+      ]
+    },
+    {
+      id: "church-category",
+      kind: "category",
+      number: null,
+      theme: THEME,
+      name: "Church Category Bank",
+      blurb: "Teams take turns naming Bible and church things.",
+      tint: TINT,
+      howTo: [
+        "Teams take turns naming an item in the category.",
+        "5 seconds per turn. No repeats. No phones."
+      ],
+      points: "10 per answer · 20 bonus to the last team standing",
+      items: [
+        "Books of the Bible",
+        "People in the Bible",
+        "Gospel singers",
+        "Worship songs",
+        "Places in the Bible",
+        "Things you find in church",
+        "Hymns",
+        "Animals in the Bible",
+        "Miracles of Jesus",
+        "Names and titles of Jesus",
+        "Food in the Bible",
+        "Christmas carols"
+      ]
+    }
+  ];
+
+  // Into the library, before the tie-breaker (which always stays last).
+  const rounds = GN.defaultPack.rounds;
+  const tb = rounds.findIndex((r) => r.kind === "tiebreak");
+  rounds.splice(tb < 0 ? rounds.length : tb, 0, ...church);
+})();
