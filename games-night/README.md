@@ -25,9 +25,29 @@ files and it works offline. It's in Quiz night, or pick it for any round; in the
 question has a list to choose its flag from.
 
 **Themed nights:** Christmas special, Afrobeats party, Throwback night (90s and 2000s), Football
-night, Movie night and Kids' party. Their games (for example Christmas Hits, Afro Quiz, Football
+night, Movie night, Kids' party, Church night and Bible quiz night. Their games (for example Christmas Hits, Afro Quiz, Football
 Higher or Lower, Name the Film, Movie Emoji, Kids' Film Songs, Cartoon Emoji) can also be picked
 one by one: they're grouped by theme in each round's list.
+
+**Church nights:** *Church night* (10 rounds, about an hour: the Refresh album, Bible Quiz,
+Bible Emoji, Gospel Hits, Church Mini Games and CCI Trivia, mixed with Brain Games, True or
+False, Guess the Emoji and Odd One Out) and *Bible quiz night* (Bible games only, no music
+needed). Their games, under **Church** in each round's list:
+
+- **Refresh: The Album**: the 10 songs from Apostle Emmanuel Iren's album *Refresh*
+  (December 2026). Teams name the song and the guest singer (or "solo").
+- **Gospel Hits**: 16 gospel and worship songs (Sinach, Nathaniel Bassey, Mercy Chinwo,
+  Moses Bliss, Hillsong, Kirk Franklin and more).
+- **CCI Trivia**: Celebration Church International, its story and Apostle Iren's music.
+- **Bible Quiz**, **Bible True or False**, **Who Said It? Bible Edition**, **Bible Emoji**,
+  **Finish the Hymn** and **Name 5: Bible Edition**.
+- **Church Mini Games** (Bible Charades Relay, New Testament Sprint, Sword Drill, Church
+  Memory Tray) and the **Church Category Bank**.
+
+The songs were checked against Apple Music, where every one has a preview, so press
+**Get clips ready** before the night as usual. The CCI facts were checked in December 2026
+(sources are listed at the top of `data/church.js`); the host can change any question in the
+editor.
 
 **Shuffle the questions** mixes up every game's questions. Most games have 20, more than one
 night uses, so **New mix** gives a fresh set each time. The classic night plays the original
@@ -286,6 +306,7 @@ Plain HTML, CSS and JavaScript. No build step, nothing to install.
 - `data/pictures.js`, `js/flags.js`: the Flags of the World round and its flag drawings
 - `data/themes.js`: the themed games (Christmas, Afrobeats, 90s & 2000s, Football, Movies, Kids),
   added to the same pack
+- `data/church.js`: the church games (Bible, gospel songs, hymns, CCI trivia), added the same way
 - `js/packs.js`, `js/editor.js`: checking, saving and switching packs, and the editor page
 - `js/share.js`: turning a pack into a link (after `#pack=`) and back
 - `js/buzz.js`: the phone buzzers (the TV's join code, the buzz rules and the team's phone page, `?play=CODE`)
