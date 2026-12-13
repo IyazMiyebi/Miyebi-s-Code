@@ -1465,7 +1465,7 @@ body.is-host.is-idle { cursor: auto; }
 .host__tip { margin: 0; max-width: 46ch; color: var(--muted); font-size: 0.85rem; }
 .host__warn { flex-basis: 100%; margin: 0; padding: 0.6em 0.9em; border-radius: 12px; background: rgba(255, 74, 28, 0.14); box-shadow: inset 0 0 0 1px var(--ember); font-size: 0.9rem; }
 .host__grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 0.8fr); gap: 14px; align-items: start; }
-.hcard { min-width: 0; padding: 18px; border-radius: 18px; background: var(--coal); box-shadow: inset 0 0 0 1px var(--line); display: grid; gap: 14px; }
+.hcard { min-width: 0; padding: 18px; border-radius: 18px; background: var(--coal); box-shadow: inset 0 0 0 1px var(--line); display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 .hcard__h { margin: 0; font-family: var(--f-mono); font-weight: 500; font-size: 0.75rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ember); }
 .host__clockrow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
 .host__clock { margin: 0; display: flex; align-items: baseline; gap: 10px; }
@@ -1519,14 +1519,14 @@ body.is-host.is-idle { cursor: auto; }
 .hround__tag { font-size: 0.75rem; opacity: 0.7; }
 .host__reset { display: grid; gap: 8px; font-size: 0.85rem; }
 .host__reset p { margin: 0; }
-.hclip { display: grid; gap: 10px; padding: 12px 14px; border-radius: 14px; background: var(--coal-2); box-shadow: inset 0 0 0 1px var(--line); }
+.hclip { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 12px 14px; border-radius: 14px; background: var(--coal-2); box-shadow: inset 0 0 0 1px var(--line); }
 .hclip__info { margin: 0; font-size: 0.9rem; }
 .hclip__info.is-warn { color: var(--ember); font-weight: 700; }
 .hclip__row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .hclip__field { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; color: var(--muted); min-width: 0; }
-.hclip__field select, .hclip__field input { max-width: 22em; min-width: 0; padding: 0.4em 0.5em; border: 0; border-radius: 10px; background: var(--ink); color: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
+.hclip__field select, .hclip__field input { max-width: 22em; min-width: 0; text-overflow: ellipsis; padding: 0.4em 0.5em; border: 0; border-radius: 10px; background: var(--ink); color: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
 .hclip__field input { width: 4em; }
-.hmini { display: grid; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--coal-2); box-shadow: inset 0 0 0 1px var(--line); }
+.hmini { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--coal-2); box-shadow: inset 0 0 0 1px var(--line); }
 .hmini__teams { display: grid; gap: 6px; }
 .hmini__team { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 10px; background: var(--ink); box-shadow: inset 4px 0 0 var(--team); }
 .hmini__name { flex: 1; min-width: 0; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1648,10 +1648,21 @@ body.is-remote .bar #btn-host, body.is-remote .bar #btn-full, body.is-remote .ba
 .hclips__row.is-missing .hclips__tag { color: var(--ember); }
 .hclips__search { display: flex; gap: 6px; width: 100%; }
 .hclips__search input { flex: 1; min-width: 0; padding: 0.35em 0.5em; border: 0; border-radius: 8px; background: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+/* Long song titles, answers and button rows must never push the host page wider than a phone. */
+.host__where, .host__qtext, .host__atext, .hclip__info, .host__nextup { overflow-wrap: anywhere; }
+.hclip__field:has(select) { flex: 1 1 14em; }
+.hclip__field select { flex: 1 1 auto; width: 0; max-width: none; }
 @media (max-width: 1100px) { .host__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .hcard--now { grid-column: 1 / -1; } }
 @media (max-width: 700px) {
   .host__grid { grid-template-columns: minmax(0, 1fr); }
   .host__top { padding-right: 0; padding-top: 50px; }
+  .hcard { padding: 14px; }
+  .host__clockrow { gap: 10px; }
+  .host__ctrl { flex: 1 1 100%; }
+  .host__ctrl .host__next { flex: 1 1 auto; justify-content: center; white-space: normal; }
+  .host__ctrl2 .hbtn { flex: 1 1 auto; }
+  .host__qtext { font-size: 1.4rem; }
+  .host__atext { font-size: 1.8rem; }
 }
 
 /* ---------- Phones and small laptops ---------- */
