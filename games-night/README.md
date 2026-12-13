@@ -333,3 +333,15 @@ Plain HTML, CSS and JavaScript. No build step, nothing to install.
 `.github/workflows/games-night-pages.yml` publishes this folder to GitHub Pages every time
 it changes on `main`. One-time setup: in the repository on GitHub, go to
 **Settings → Pages** and set **Source** to **GitHub Actions**.
+
+### Its own address
+
+The show's own address is set in one place, `HOME` at the top of `js/site.js` (the
+"share a pack" links and the move banner use it; buzzer and remote QR codes always use
+whatever address the show is open on, so they follow it automatically).
+
+On the old GitHub Pages address the title screen shows a banner pointing to the new one,
+with **Move my saved nights there**: it carries saved nights, the Hall of Fame, question
+packs and an unsaved draft across inside the link (nothing is uploaded), and the new
+address adds them to what it already has. Player and remote phones on the old address
+see no banner, so a game already running there carries on.

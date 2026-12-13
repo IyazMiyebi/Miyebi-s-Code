@@ -5,7 +5,6 @@
  * in the editor, ready to use. The part after # never leaves the browser.
  */
 (function () {
-  const HOME = "https://iyazmiyebi.github.io/Miyebi-s-Code/";
   const KEY = "#pack=";
   const J = JSON.stringify;
 
@@ -47,7 +46,7 @@
   const S = (GN.share = {
     KEY,
     // The address people open: this page, or the public site when running from a file.
-    home: () => (/^https?:$/.test(location.protocol) ? location.origin + location.pathname : HOME),
+    home: () => (/^https?:$/.test(location.protocol) ? location.origin + location.pathname : GN.site.HOME),
 
     async link(pack) {
       const bytes = new TextEncoder().encode(J({ v: 1, pack: difference(pack) }));
