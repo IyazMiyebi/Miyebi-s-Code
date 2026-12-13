@@ -655,6 +655,7 @@ body.is-idle { cursor: none; }
 .settings__h { margin: 0 0 0.4rem; font-family: var(--f-mono); font-weight: 500; font-size: 0.75rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ember); }
 .settings__h:not(:first-child) { margin-top: 1.4rem; }
 .settings__version { margin: 0.8rem 0 0; font-size: 0.75rem; color: var(--muted); }
+.settings__version a { color: inherit; }
 a.btn, a.hbtn { text-decoration: none; display: inline-flex; align-items: center; }
 .set-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 0.5rem 0; border: 0; border-top: 1px solid var(--line); margin: 0; font-size: var(--t-s); }
 .set-row--stack { display: grid; justify-content: stretch; padding-inline: 0; }

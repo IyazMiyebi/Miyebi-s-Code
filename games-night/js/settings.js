@@ -86,7 +86,7 @@
             <h3 class="settings__h">Questions</h3>
             <div class="set-reset"><button type="button" class="btn btn--ghost btn--small" data-edit-open>Edit questions and packs</button>
               <a class="btn btn--ghost btn--small" href="cheatsheet.html" target="_blank" rel="noopener">Host cheat sheet (printable)</a></div>
-            <p class="settings__version">Huddl · version ${GN.VERSION}</p>
+            <p class="settings__version">Huddl · version ${GN.VERSION} · <a href="mailto:info@playhuddl.com">info@playhuddl.com</a></p>
             ${GN.role === "remote" ? "" : `<h3 class="settings__h">Hall of Fame</h3><div class="set-fame" data-fame-panel></div>`}
             <h3 class="settings__h">Game</h3>
             <div class="set-reset" data-reset-wrap>
