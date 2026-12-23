@@ -317,6 +317,7 @@ GN.defaultPack = {
        (Any game can have `play`: how many questions the classic night uses.) */
     {
       id: "truefalse",
+      pick: true, // a fresh random set every game (js/lineup.js)
       kind: "quiz",
       number: null,
       name: "True or False",

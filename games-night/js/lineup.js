@@ -9,8 +9,8 @@
  *
  * `shuffle` (a number) mixes up each game's questions: the same number always gives the
  * same order, so the TV and the host's window agree. A new number is a new mix.
- * A game marked `pick: true` (Brain Games) is mixed even with shuffle off, using the
- * game's own number `pick` from the store, which is new each time a game starts.
+ * A game marked `pick: true` (Brain Games and the Church night games) is mixed even with
+ * shuffle off, using the number `pick` from the store, which is new each time a game starts.
  */
 (function () {
   const S = () => GN.store.get();
@@ -52,6 +52,16 @@
     return out;
   }
 
+  // A shuffle that keeps the game's mix: with `mixBy` (some words in the singer's name),
+  // the songs that match stay in the same places and only swap with each other, and so do
+  // the rest. Apostle Iren & Gospel Hits keeps about one gospel hit in three this way.
+  function shuffled(g, seed) {
+    if (!g.mixBy) return mixed(g.items, seed, g.id);
+    const mine = (it) => String(it.artist || "").includes(g.mixBy);
+    const a = mixed(g.items.filter(mine), seed, g.id), b = mixed(g.items.filter((it) => !mine(it)), seed, g.id + ":rest");
+    return g.items.map((it) => (mine(it) ? a : b).shift());
+  }
+
   // How many of a game's questions are still free for line-up slot `index`.
   function left(pack, rounds, index) {
     const id = rounds[index].game;
@@ -71,7 +81,7 @@
       if (!g) continue;
       const from = used[g.id] || 0;
       const seed = mix != null ? mix : g.pick === true && typeof pick === "number" ? pick : null;
-      const pool = seed == null ? g.items : mixed(g.items, seed, g.id);
+      const pool = seed == null ? g.items : shuffled(g, seed);
       const items = pool.slice(from, from + Math.max(1, Math.floor(entry.count) || 1));
       if (!items.length) continue;
       used[g.id] = from + items.length;

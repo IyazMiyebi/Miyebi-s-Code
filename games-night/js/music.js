@@ -21,12 +21,20 @@
   const S = () => GN.store.get();
   // Matches are stored per song, so a song is found once whichever round it lands in.
   const key = (round, i) => { const it = round.items[i] || {}; return `song:${norm(it.title)}|${norm(mainArtist(it.artist || ""))}`; };
-  // Every song in tonight's music rounds, as one list for "Get clips ready".
+  // Every song tonight's music rounds could play, as one list for "Get clips ready".
+  // A game that picks its songs at random when the game starts (`pick`) lists all of
+  // its songs, so whichever ones are picked are already saved for offline.
   function musicRound() {
     const rounds = (GN.rounds ? GN.rounds() : S().pack.rounds).filter((r) => r.kind === "music");
     if (!rounds.length) return null;
-    if (rounds.length === 1) return rounds[0];
-    return { ...rounds[0], id: "songs", items: rounds.flatMap((r) => r.items) };
+    const seen = new Set(), items = [];
+    for (const r of rounds) {
+      if (r.pick === true) { if (seen.has(r.game)) continue; seen.add(r.game); }
+      const all = r.pick === true && GN.lineup ? (GN.lineup.library().find((g) => g.id === r.game) || r) : r;
+      items.push(...all.items);
+    }
+    if (rounds.length === 1 && items.length === rounds[0].items.length) return rounds[0];
+    return { ...rounds[0], id: "songs", items };
   }
 
   function setEntry(k, patch) {

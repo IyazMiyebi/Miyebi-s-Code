@@ -61,6 +61,11 @@ Brain Games questions at random from the whole pool, with no switch to turn on, 
 start with the same ones. The TV and the host window always agree on the pick, and a game played
 twice in one night still never repeats a question.
 
+The **Church night games** and **True or False** pick at random the same way. In
+**Apostle Iren & Gospel Hits** his songs and the gospel hits are shuffled separately and keep
+their places, so a round of 8 still has 3 gospel hits. **Get clips ready** saves every song the
+round could pick (all 51), so whichever ones come up still play if the Wi-Fi drops.
+
 **Shuffle the questions** mixes up every other game's questions too. Most games have 20, more than one
 night uses, so **New mix** gives a fresh set each time. The classic night plays the original
 10 songs, 8 words and 10 categories; with shuffle on, it picks from all of
