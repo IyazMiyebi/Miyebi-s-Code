@@ -97,11 +97,27 @@
 
   // Host controls open in their own window, to keep on the laptop while the TV shows the game.
   function openHost() {
+    // Games picked on "Pick the games" but not saved yet: the host controls would still
+    // show the games being played now.
+    if (GN.setupUnsaved && GN.setupUnsaved()) {
+      GN.ui.toast("Those games aren't saved yet. Press “Use these games” (or “Keep the games we're playing”), then press H again.", 8000);
+      return;
+    }
     let w = null;
     try { w = window.open(location.pathname + location.search + "#host", "gn-host", "popup,width=1200,height=860"); } catch (e) { /* blocked */ }
     if (w) {
       try { w.focus(); } catch (e) { /* ignore */ }
-      GN.ui.toast("Host controls opened in a new window. If you can't see it, check behind this window or on the laptop screen.", 6000);
+      // A host window that's already open isn't reloaded by window.open (same address).
+      // If it was opened before this page was last loaded, it may run older files than
+      // the TV (older games, different questions): reload it, unless a song is playing there.
+      let stale = false;
+      try { const h = w.GN; stale = !!(h && h.role === "host" && h.loadedAt < GN.loadedAt); } catch (e) { /* ignore */ }
+      if (stale && GN.store.get().show.clip.playing) {
+        GN.ui.toast("The host window is older than this page. When the song ends, press H again to refresh it.", 8000);
+        return;
+      }
+      if (stale) { try { w.location.reload(); } catch (e) { /* ignore */ } }
+      GN.ui.toast(stale ? "Host controls refreshed with the latest games." : "Host controls opened in a new window. If you can't see it, check behind this window or on the laptop screen.", 6000);
     } else {
       GN.ui.toast("Your browser blocked the new window. Allow pop-ups for this site, or open this page in a new tab and add #host to the end of the address.", 9000);
     }

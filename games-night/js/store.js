@@ -6,6 +6,9 @@
   const KEY = "gn.state.v1";
 
   GN.VERSION = "1.0";
+  // When this window loaded its files. Pressing H uses it to spot a host window that was
+  // opened before the TV page was reloaded, so may still run older files (js/app.js).
+  GN.loadedAt = Date.now();
 
   GN.TEAM_COLOURS = [
     { id: "ember", name: "Ember Red", hex: "#ff4a1c" },

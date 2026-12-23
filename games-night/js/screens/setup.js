@@ -217,6 +217,11 @@
         if (focusSel) { const f = root.querySelector(focusSel); if (f && !f.disabled) f.focus(); }
       }
 
+      // Point at "Use these games" / "Keep the games we're playing".
+      function nudge() { const c = $("[data-confirm]"); c.classList.remove("is-nudge"); void c.offsetWidth; c.classList.add("is-nudge"); c.querySelector("[data-apply]").focus(); }
+      // Pressing H asks this first: games picked but not saved yet would not be in the host controls.
+      GN.setupUnsaved = () => { if (!dirty) return false; nudge(); return true; };
+
       // Save straight away, or hold the change until the host says yes.
       function changed(focusSel) {
         normalise();
@@ -247,7 +252,7 @@
         if ("discard" in d) { draft = JSON.parse(JSON.stringify(L().current())); dirty = false; return render("[data-next]"); }
         if ("back" in d) return nav.back();
         if ("next" in d) {
-          if (dirty) { const c = $("[data-confirm]"); c.classList.remove("is-nudge"); void c.offsetWidth; c.classList.add("is-nudge"); c.querySelector("[data-apply]").focus(); return; }
+          if (dirty) return nudge();
           return nav.next();
         }
       });
@@ -281,7 +286,7 @@
       normalise();
       render();
       renderNights();
-      return unsub;
+      return () => { unsub(); GN.setupUnsaved = null; };
     }
   };
 })();
