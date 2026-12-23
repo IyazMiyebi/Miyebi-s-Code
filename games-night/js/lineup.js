@@ -9,6 +9,8 @@
  *
  * `shuffle` (a number) mixes up each game's questions: the same number always gives the
  * same order, so the TV and the host's window agree. A new number is a new mix.
+ * A game marked `pick: true` (Brain Games) is mixed even with shuffle off, using the
+ * game's own number `pick` from the store, which is new each time a game starts.
  */
 (function () {
   const S = () => GN.store.get();
@@ -60,14 +62,15 @@
   }
 
   // Turn the line-up into the rounds the show plays (same shape as the pack's rounds).
-  function build(pack, lineup) {
+  function build(pack, lineup, pick) {
     if (!lineup || !Array.isArray(lineup.rounds)) lineup = fromPack(pack);
     const games = library(pack), used = {}, parts = {}, out = [];
-    const seed = typeof lineup.shuffle === "number" ? lineup.shuffle : null;
+    const mix = typeof lineup.shuffle === "number" ? lineup.shuffle : null;
     for (const entry of lineup.rounds) {
       const g = games.find((x) => x.id === entry.game);
       if (!g) continue;
       const from = used[g.id] || 0;
+      const seed = mix != null ? mix : g.pick === true && typeof pick === "number" ? pick : null;
       const pool = seed == null ? g.items : mixed(g.items, seed, g.id);
       const items = pool.slice(from, from + Math.max(1, Math.floor(entry.count) || 1));
       if (!items.length) continue;
@@ -91,10 +94,10 @@
   }
 
   // The rounds being played, rebuilt only when the pack or the line-up changes.
-  let memo = { pack: null, lineup: undefined, rounds: [] };
+  let memo = { pack: null, lineup: undefined, pick: undefined, rounds: [] };
   GN.rounds = () => {
     const s = S();
-    if (memo.pack !== s.pack || memo.lineup !== s.lineup) memo = { pack: s.pack, lineup: s.lineup, rounds: build(s.pack, s.lineup) };
+    if (memo.pack !== s.pack || memo.lineup !== s.lineup || memo.pick !== s.pick) memo = { pack: s.pack, lineup: s.lineup, pick: s.pick, rounds: build(s.pack, s.lineup, s.pick) };
     return memo.rounds;
   };
 

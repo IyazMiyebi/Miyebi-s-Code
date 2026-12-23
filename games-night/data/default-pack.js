@@ -126,6 +126,7 @@ GN.defaultPack = {
       id: "brain",
       kind: "quiz",
       play: 10, // how many the classic night plays; the rest are spares
+      pick: true, // a fresh random set from all 500 every game (js/lineup.js); more in data/brain.js
       number: 3,
       name: "Brain Games",
       blurb: "Logic, riddles and a little maths.",

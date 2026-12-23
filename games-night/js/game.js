@@ -51,6 +51,8 @@
 
     /* ---------- Moving through the show ---------- */
     startRound(index) {
+      // The first round of a new game: Brain Games picks a fresh set of questions.
+      if (!GN.lineup.inProgress()) set({ pick: GN.newPick() });
       set((s) => ({ screen: "play", show: { ...s.show, round: index, item: 0, phase: "intro", timesUp: false, board: false, shuffle: 0,
         clip: { ...s.show.clip, item: null, playing: false, played: false } } }));
       G.resetTimer();
