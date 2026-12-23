@@ -55,9 +55,15 @@ The songs were checked against Apple Music, where every one has a preview, so pr
 (sources are listed at the top of `data/church.js`); the host can change any question in the
 editor.
 
-**Shuffle the questions** mixes up every game's questions. Brain Games has 111; most games have 20, more than one
+**Brain Games** has a pool of 500 questions (sequences, mental maths, logic puzzles, riddles,
+word puzzles and some Bible maths; 389 of them are in `data/brain.js`). Every new game picks its
+Brain Games questions at random from the whole pool, with no switch to turn on, so no two nights
+start with the same ones. The TV and the host window always agree on the pick, and a game played
+twice in one night still never repeats a question.
+
+**Shuffle the questions** mixes up every other game's questions too. Most games have 20, more than one
 night uses, so **New mix** gives a fresh set each time. The classic night plays the original
-10 songs, 8 words, 10 brain teasers and 10 categories; with shuffle on, it picks from all of
+10 songs, 8 words and 10 categories; with shuffle on, it picks from all of
 them.
 
 The printable **host cheat sheet** (`cheatsheet.html`, also under Settings and in the host

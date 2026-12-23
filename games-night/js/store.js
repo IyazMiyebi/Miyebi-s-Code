@@ -40,6 +40,9 @@
   }
 
   const newNight = () => "n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  // A new random number for the games that pick fresh questions every game (js/lineup.js).
+  const newPick = () => 1 + Math.floor(Math.random() * 2147483646);
+  GN.newPick = newPick;
 
   function fresh() {
     return {
@@ -62,6 +65,7 @@
       // Phone buzzers (js/buzz.js): one phone per team; the TV window runs it while enabled.
       buzzers: { enabled: false, code: "", status: "off", teams: {} },
       nightId: newNight(), // this game, for the Hall of Fame (js/fame.js)
+      pick: newPick(), // which questions Brain Games picks this game; new when a game starts
       jokers: {},   // team id → the round it played its joker on (js/jokers.js)
       jokerAt: null, // the last joker played or taken back, so the TV can make a fuss
       byRound: {},  // points per round per team, for the round-by-round table (js/breakdown.js)
