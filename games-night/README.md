@@ -29,20 +29,24 @@ night, Movie night, Kids' party, Church night and Bible quiz night. Their games 
 Higher or Lower, Name the Film, Movie Emoji, Kids' Film Songs, Cartoon Emoji) can also be picked
 one by one: they're grouped by theme in each round's list.
 
-**Church nights:** *Church night* (10 rounds, about an hour: Apostle Iren's Songs, Bible Quiz,
-Bible Emoji, Gospel Hits, Church Mini Games and CCI Trivia, mixed with Brain Games, True or
-False, Guess the Emoji and Odd One Out) and *Bible quiz night* (Bible games only, no music
-needed). Their games, under **Church** in each round's list:
+**Church nights:** *Church night* (9 rounds of 8 questions, one per team when 8 teams play,
+about 65 minutes: Apostle Iren & Gospel Hits, Brain Games, Bible Quiz: Intermediate, True or
+False, Bible Emoji, Who Said It? Bible Edition, Odd One Out: Harder, Bible Quiz: Hard and CCI
+Trivia) and *Bible quiz night* (Bible games only, no music needed). Their games, under
+**Church** in each round's list:
 
-- **Apostle Iren's Songs**: 36 songs by Apostle Emmanuel Iren, from *Refresh* (December 2026),
-  *Spirituals*, *Apostolos* and songs he sings on with others (Ty Bello, Steph Ade, EBEN…).
-  Teams name the song and who sings with him (or "solo"). A song whose title says "(Live)"
-  plays the live recording.
+- **Apostle Iren & Gospel Hits**: 36 songs by Apostle Emmanuel Iren, from *Refresh* (December 2026),
+  *Spirituals*, *Apostolos* and songs he sings on with others (Ty Bello, Steph Ade, EBEN…),
+  mixed with the 15 Gospel Hits (about one song in three). Teams name the song and the singer;
+  for his songs, who sings with him (or "solo"). A song whose title says "(Live)" plays the
+  live recording.
 - **Gospel Hits**: 15 gospel and worship songs (Sinach, Nathaniel Bassey, Mercy Chinwo,
   Moses Bliss, Hillsong, Kirk Franklin and more).
 - **CCI Trivia**: Celebration Church International, its story and Apostle Iren's music.
-- **Bible Quiz**, **Bible True or False**, **Who Said It? Bible Edition**, **Bible Emoji**,
-  **Finish the Hymn** and **Name 5: Bible Edition**.
+- **Bible Quiz** in three levels (**Easy**, **Intermediate** and **Hard**, no question in two of
+  them), **Bible True or False**, **Who Said It? Bible Edition**, **Bible Emoji**,
+  **Finish the Hymn**, **Name 5: Bible Edition** and **Odd One Out: Harder** (Bible and general
+  knowledge).
 - **Church Mini Games** (Bible Charades Relay, New Testament Sprint, Sword Drill, Church
   Memory Tray) and the **Church Category Bank**.
 
@@ -182,6 +186,17 @@ During a challenge, number keys mark a team finished or out (Shift + number undo
 - **Finale:** "And the winner is…", a drumroll, the winner in their colour, confetti and
   the final scores. *Play again with these teams* resets the scores. The host controls
   can replay the reveal any time, or show it early from the Rounds list.
+
+## Take turns (optional)
+
+Normally every team answers every question (written down, or with phone buzzers). Turn on
+**Take turns** under *Pick the games* and each question goes to one team instead, in team
+order: question 1 to team 1, question 2 to team 2, and so on. The TV and the host controls
+show "Your turn" with the team's name, the phone buzzers rest, and the host scores with the
+number keys as usual. It covers question rounds, music and word scrambles; Category Bank and
+mini games already go team by team. Give each round as many questions as there are teams (or
+a multiple) so every team gets the same number of turns. The switch works straight away,
+even mid-game, and doesn't touch the scores.
 
 ## Jokers (optional)
 

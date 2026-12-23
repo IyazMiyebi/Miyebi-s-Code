@@ -146,10 +146,11 @@
       const list = G.options(round, item);
       return list[(Number(item && item.correct) || 0) - 1] || "";
     },
-    // Games played a team at a time (Name 5): whose turn this question is.
+    // Games played a team at a time (Name 5, or any round with "Take turns" on): whose turn
+    // this question is.
     turnTeam(round, i) {
       const teams = S().teams;
-      return round && round.turns && round.kind === "quiz" && teams.length ? teams[i % teams.length] : null;
+      return round && round.turns && ["quiz", "scramble", "music"].includes(round.kind) && teams.length ? teams[i % teams.length] : null;
     },
     firstUnplayed() {
       const s = S();

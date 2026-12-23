@@ -311,6 +311,7 @@
           else if (round.kind === "music") q = G().hasClip()
             ? `Music clip ${sh.item + 1}. Press “Play clip”: it plays on the TV, then the timer starts by itself.`
             : `Music clip ${sh.item + 1}. No clip found: play it from your phone, then start the timer.`;
+          if (round.kind === "scramble" || round.kind === "music") { const t = G().turnTeam(round, sh.item); if (t) q = `${t.name}'s turn. ` + q; }
           else if (round.kind === "mini") { q = `${item.name}: ${item.text}`; a = item.note || ""; }
           else if (round.kind === "category") { q = `Category: ${typeof item === "string" ? item : item.name}`; a = ""; }
           else {
