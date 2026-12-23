@@ -30,7 +30,7 @@ Higher or Lower, Name the Film, Movie Emoji, Kids' Film Songs, Cartoon Emoji) ca
 one by one: they're grouped by theme in each round's list.
 
 **Church nights:** *Church night* (10 rounds, about an hour: Apostle Iren's Songs, Bible
-Quiz: Intermediate, Bible Emoji, Gospel Hits, Church Mini Games, Bible Quiz: Hard and CCI
+Quiz: Intermediate, Bible Emoji, Gospel Hits, Odd One Out: Harder, Bible Quiz: Hard and CCI
 Trivia, mixed with Brain Games, True or False and Guess the Emoji) and *Bible quiz night* (Bible games only, no music
 needed). Their games, under **Church** in each round's list:
 
@@ -43,7 +43,8 @@ needed). Their games, under **Church** in each round's list:
 - **CCI Trivia**: Celebration Church International, its story and Apostle Iren's music.
 - **Bible Quiz** in three levels (**Easy**, **Intermediate** and **Hard**, no question in two of
   them), **Bible True or False**, **Who Said It? Bible Edition**, **Bible Emoji**,
-  **Finish the Hymn** and **Name 5: Bible Edition**.
+  **Finish the Hymn**, **Name 5: Bible Edition** and **Odd One Out: Harder** (Bible and general
+  knowledge).
 - **Church Mini Games** (Bible Charades Relay, New Testament Sprint, Sword Drill, Church
   Memory Tray) and the **Church Category Bank**.
 
