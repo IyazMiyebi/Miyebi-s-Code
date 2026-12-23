@@ -46,6 +46,16 @@
 
   // What the players see for each kind of question.
   function promptHTML(round, item, reveal) {
+    const turn = turnHTML(round);
+    if (turn && round.kind !== "quiz") return turn + kindHTML(round, item, reveal);
+    return kindHTML(round, item, reveal);
+  }
+  // "Your turn: Team X" when the round is played a team at a time.
+  function turnHTML(round) {
+    const team = G().turnTeam(round, GN.store.get().show.item);
+    return team ? `<p class="turn" style="--team:${GN.colourHex(team.colour)}"><span>Your turn</span> ${esc(team.name)}</p>` : "";
+  }
+  function kindHTML(round, item, reveal) {
     if (round.kind === "scramble") {
       const letters = [...G().letters(round, item)];
       return `<div class="tiles${reveal ? " is-solved" : ""}" aria-label="${reveal ? "Answer" : "Letters"}: ${esc(letters.join(" "))}">${letters.map((c, j) =>
@@ -61,9 +71,8 @@
     const q = item.q || (flag ? "Which country's flag is this?" : "");
     const emoji = round.style === "emoji";
     const words = q.split(/\s+/).map((w, i) => `<span class="w" style="--w:${i}">${esc(w)}</span>`).join(" ");
-    const team = G().turnTeam(round, GN.store.get().show.item);
     const opts = G().options(round, item), right = Number(item.correct) || 0;
-    return (team ? `<p class="turn" style="--team:${GN.colourHex(team.colour)}"><span>Your turn</span> ${esc(team.name)}</p>` : "")
+    return turnHTML(round)
       + (item.hint ? `<p class="q__hint">${esc(item.hint)}</p>` : "")
       + (flag && GN.flags ? `<div class="q__flag">${GN.flags.svg(item.flag)}</div>` : "")
       + `<p class="q__text${q.length > 90 ? " is-long" : ""}${emoji ? " is-emoji" : ""}${flag ? " is-flagq" : ""}${reveal ? "" : " is-arriving"}"${emoji ? ` aria-label="Emojis: ${esc(q)}"` : ""}>${words}</p>`

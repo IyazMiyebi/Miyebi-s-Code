@@ -13,6 +13,8 @@
 (function () {
   const S = () => GN.store.get();
   const MAX_ROUNDS = 10;
+  // The kinds of game that "Take turns" can hand out one question per team.
+  const TURN_KINDS = ["quiz", "scramble", "music"];
 
   // What one question is called in each kind of game.
   const NOUNS = {
@@ -73,6 +75,9 @@
       const part = (parts[g.id] = (parts[g.id] || 0) + 1);
       out.push({
         ...g,
+        // "Take turns" (lineup.turns): each question goes to one team, in order, instead of
+        // every team answering it. Turn-based games (Name 5) already work this way.
+        ...(lineup.turns === true && TURN_KINDS.includes(g.kind) ? { turns: true } : {}),
         id: part > 1 ? `${g.id}-${part}` : g.id,
         game: g.id,
         number: out.length + 1,
@@ -123,7 +128,7 @@
     { id: "football", theme: true, name: "Football night", note: "For the fans", slots: [["football-quiz", 8], ["football-truefalse", 8], ["mini", 2], ["football-higherlower", 8], ["category", 4]] },
     { id: "movies", theme: true, name: "Movie night", note: "Songs, quotes and emojis from the films", slots: [["movie-music", 8], ["movie-quotes", 8], ["movie-emoji", 8], ["movie-higherlower", 6]] },
     { id: "kids", theme: true, name: "Kids' party", note: "Easy and fun for younger players", slots: [["kids-music", 6], ["kids-truefalse", 8], ["kids-emoji", 8], ["mini", 2], ["kids-oddone", 6]] },
-    { id: "church", theme: true, name: "Church night", note: "Bible, gospel and CCI, mixed with brain games and quizzes", slots: [["church-refresh", 6], ["brain", 5], ["church-bible-medium", 6], ["truefalse", 6], ["church-emoji", 6], ["church-gospel", 6], ["emoji", 6], ["church-oddone", 5], ["church-bible-hard", 6], ["church-cci", 8]] },
+    { id: "church", theme: true, name: "Church night", note: "Bible, gospel and CCI, mixed with brain games and quizzes", slots: [["church-refresh", 8], ["brain", 8], ["church-bible-medium", 8], ["truefalse", 8], ["church-emoji", 8], ["church-gospel", 8], ["emoji", 8], ["church-oddone", 8], ["church-bible-hard", 8], ["church-cci", 8]] },
     { id: "bible", theme: true, name: "Bible quiz night", note: "No music needed", slots: [["church-bible", 8], ["church-truefalse", 8], ["church-whosaid", 6], ["church-emoji", 8], ["church-namefive", 4], ["church-cci", 8]] }
   ];
   function preset(id, pack = S().pack) {
@@ -162,6 +167,11 @@
     },
     // Is a game under way? Changing the games then starts the scores again.
     inProgress: () => { const s = S(); return s.played.length > 0 || s.show.round != null || s.teams.some((t) => t.score !== 0); },
+    // "Take turns" on or off. Like jokers, it doesn't start the scores again.
+    turnsOn: () => GN.lineup.current().turns === true,
+    setTurns(on) {
+      GN.store.set((s) => ({ lineup: { ...(s.lineup || GN.lineup.fromPack()), turns: !!on } }));
+    },
     set(lineup) {
       const base = GN.store.get();
       GN.store.set((s) => ({

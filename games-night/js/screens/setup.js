@@ -46,6 +46,10 @@
             <label for="jk"><span>Jokers: each team doubles one round</span><small class="setup__hint">Before a round starts, a team can play its one joker: every point it scores in that round counts twice.</small></label>
             <span class="setup__mixbtns"><label class="setup__tgl"><span class="sr">Jokers</span><input id="jk" type="checkbox" class="toggle" data-jk></label></span>
           </div>
+          <div class="set-row setup__jk">
+            <label for="tt"><span>Take turns: one question per team</span><small class="setup__hint">Each question goes to one team, in order, instead of every team answering it. Phone buzzers rest while it's on. With 8 teams, give each round 8 questions.</small></label>
+            <span class="setup__mixbtns"><label class="setup__tgl"><span class="sr">Take turns</span><input id="tt" type="checkbox" class="toggle" data-tt></label></span>
+          </div>
           <div class="set-row setup__mix">
             <label for="mix"><span>Shuffle the questions</span><small class="setup__hint">Different questions in a different order each time you mix.</small></label>
             <span class="setup__mixbtns">
@@ -208,6 +212,7 @@
         if (tb) tb.checked = draft.tiebreak !== false;
         $("[data-jk]").checked = draft.jokers === true;
         $("[data-jk]").disabled = n < 2;
+        $("[data-tt]").checked = draft.turns === true;
         $("[data-confirm]").hidden = !dirty;
         if (focusSel) { const f = root.querySelector(focusSel); if (f && !f.disabled) f.focus(); }
       }
@@ -224,7 +229,7 @@
         const b = e.target.closest("button");
         if (!b || b.disabled) return;
         const d = b.dataset;
-        if (d.preset) { const mix = draft.shuffle; draft = L().preset(d.preset, pack); if (mix != null) draft.shuffle = mix; return changed(`[data-preset="${d.preset}"]`); }
+        if (d.preset) { const mix = draft.shuffle, turns = draft.turns; draft = L().preset(d.preset, pack); if (mix != null) draft.shuffle = mix; if (turns) draft.turns = true; return changed(`[data-preset="${d.preset}"]`); }
         if ("remix" in d) { draft.shuffle = newSeed(draft.shuffle); changed("[data-remix]"); return GN.ui.toast("New mix: fresh questions in every round."); }
         if (d.rounds) {
           if (d.rounds === "1") { const s = newSlot(); if (s) draft.rounds.push(s); }
@@ -259,6 +264,12 @@
           draft.jokers = t.checked;
           GN.jokers.setEnabled(t.checked);
           return GN.ui.toast(t.checked ? "Jokers on: each team can double one round." : "Jokers off: every round scores normally.");
+        }
+        // Take turns switches on or off straight away too.
+        if (t.matches("[data-tt]")) {
+          draft.turns = t.checked;
+          L().setTurns(t.checked);
+          return GN.ui.toast(t.checked ? "Taking turns: each question goes to one team, in order." : "Every team answers every question.");
         }
         if (t.matches("[data-mix]")) { if (t.checked) draft.shuffle = newSeed(); else delete draft.shuffle; return changed("[data-mix]"); }
       });

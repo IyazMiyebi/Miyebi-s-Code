@@ -29,7 +29,8 @@ night, Movie night, Kids' party, Church night and Bible quiz night. Their games 
 Higher or Lower, Name the Film, Movie Emoji, Kids' Film Songs, Cartoon Emoji) can also be picked
 one by one: they're grouped by theme in each round's list.
 
-**Church nights:** *Church night* (10 rounds, about an hour: Apostle Iren's Songs, Bible
+**Church nights:** *Church night* (10 rounds of 8, one question per team when 8 teams play,
+about 75 minutes: Apostle Iren's Songs, Bible
 Quiz: Intermediate, Bible Emoji, Gospel Hits, Odd One Out: Harder, Bible Quiz: Hard and CCI
 Trivia, mixed with Brain Games, True or False and Guess the Emoji) and *Bible quiz night* (Bible games only, no music
 needed). Their games, under **Church** in each round's list:
@@ -184,6 +185,17 @@ During a challenge, number keys mark a team finished or out (Shift + number undo
 - **Finale:** "And the winner is…", a drumroll, the winner in their colour, confetti and
   the final scores. *Play again with these teams* resets the scores. The host controls
   can replay the reveal any time, or show it early from the Rounds list.
+
+## Take turns (optional)
+
+Normally every team answers every question (written down, or with phone buzzers). Turn on
+**Take turns** under *Pick the games* and each question goes to one team instead, in team
+order: question 1 to team 1, question 2 to team 2, and so on. The TV and the host controls
+show "Your turn" with the team's name, the phone buzzers rest, and the host scores with the
+number keys as usual. It covers question rounds, music and word scrambles; Category Bank and
+mini games already go team by team. Give each round as many questions as there are teams (or
+a multiple) so every team gets the same number of turns. The switch works straight away,
+even mid-game, and doesn't touch the scores.
 
 ## Jokers (optional)
 
