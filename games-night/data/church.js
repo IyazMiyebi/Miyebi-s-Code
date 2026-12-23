@@ -21,6 +21,8 @@
   const church = [
     {
       id: "church-refresh",
+      pick: true, // a fresh random set every game (js/lineup.js)
+      mixBy: "Emmanuel Iren", // shuffle his songs and the gospel hits separately, keeping about 1 in 3 hits
       kind: "music",
       number: null,
       theme: THEME,
@@ -119,6 +121,7 @@
     },
     {
       id: "church-cci",
+      pick: true, // a fresh random set every game (js/lineup.js)
       kind: "quiz",
       number: null,
       theme: THEME,
@@ -197,6 +200,7 @@
     },
     {
       id: "church-bible-medium",
+      pick: true, // a fresh random set every game (js/lineup.js)
       kind: "quiz",
       number: null,
       theme: THEME,
@@ -238,6 +242,7 @@
     },
     {
       id: "church-bible-hard",
+      pick: true, // a fresh random set every game (js/lineup.js)
       kind: "quiz",
       number: null,
       theme: THEME,
@@ -281,6 +286,7 @@
     },
     {
       id: "church-oddone",
+      pick: true, // a fresh random set every game (js/lineup.js)
       kind: "quiz",
       number: null,
       theme: THEME,
@@ -360,6 +366,7 @@
     },
     {
       id: "church-whosaid",
+      pick: true, // a fresh random set every game (js/lineup.js)
       kind: "quiz",
       number: null,
       theme: THEME,
@@ -395,6 +402,7 @@
     },
     {
       id: "church-emoji",
+      pick: true, // a fresh random set every game (js/lineup.js)
       kind: "quiz",
       number: null,
       theme: THEME,
