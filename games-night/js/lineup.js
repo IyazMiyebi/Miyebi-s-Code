@@ -128,7 +128,7 @@
     { id: "football", theme: true, name: "Football night", note: "For the fans", slots: [["football-quiz", 8], ["football-truefalse", 8], ["mini", 2], ["football-higherlower", 8], ["category", 4]] },
     { id: "movies", theme: true, name: "Movie night", note: "Songs, quotes and emojis from the films", slots: [["movie-music", 8], ["movie-quotes", 8], ["movie-emoji", 8], ["movie-higherlower", 6]] },
     { id: "kids", theme: true, name: "Kids' party", note: "Easy and fun for younger players", slots: [["kids-music", 6], ["kids-truefalse", 8], ["kids-emoji", 8], ["mini", 2], ["kids-oddone", 6]] },
-    { id: "church", theme: true, name: "Church night", note: "Bible, gospel and CCI, mixed with brain games and quizzes", slots: [["church-refresh", 8], ["brain", 8], ["church-bible-medium", 8], ["truefalse", 8], ["church-emoji", 8], ["church-gospel", 8], ["emoji", 8], ["church-oddone", 8], ["church-bible-hard", 8], ["church-cci", 8]] },
+    { id: "church", theme: true, name: "Church night", note: "Bible, gospel and CCI, mixed with brain games and quizzes", slots: [["church-refresh", 8], ["brain", 8], ["church-bible-medium", 8], ["truefalse", 8], ["church-emoji", 8], ["church-whosaid", 8], ["church-oddone", 8], ["church-bible-hard", 8], ["church-cci", 8]] },
     { id: "bible", theme: true, name: "Bible quiz night", note: "No music needed", slots: [["church-bible", 8], ["church-truefalse", 8], ["church-whosaid", 6], ["church-emoji", 8], ["church-namefive", 4], ["church-cci", 8]] }
   ];
   function preset(id, pack = S().pack) {

@@ -29,16 +29,17 @@ night, Movie night, Kids' party, Church night and Bible quiz night. Their games 
 Higher or Lower, Name the Film, Movie Emoji, Kids' Film Songs, Cartoon Emoji) can also be picked
 one by one: they're grouped by theme in each round's list.
 
-**Church nights:** *Church night* (10 rounds of 8, one question per team when 8 teams play,
-about 75 minutes: Apostle Iren's Songs, Bible
-Quiz: Intermediate, Bible Emoji, Gospel Hits, Odd One Out: Harder, Bible Quiz: Hard and CCI
-Trivia, mixed with Brain Games, True or False and Guess the Emoji) and *Bible quiz night* (Bible games only, no music
-needed). Their games, under **Church** in each round's list:
+**Church nights:** *Church night* (9 rounds of 8 questions, one per team when 8 teams play,
+about 65 minutes: Apostle Iren & Gospel Hits, Brain Games, Bible Quiz: Intermediate, True or
+False, Bible Emoji, Who Said It? Bible Edition, Odd One Out: Harder, Bible Quiz: Hard and CCI
+Trivia) and *Bible quiz night* (Bible games only, no music needed). Their games, under
+**Church** in each round's list:
 
-- **Apostle Iren's Songs**: 36 songs by Apostle Emmanuel Iren, from *Refresh* (December 2026),
-  *Spirituals*, *Apostolos* and songs he sings on with others (Ty Bello, Steph Ade, EBEN…).
-  Teams name the song and who sings with him (or "solo"). A song whose title says "(Live)"
-  plays the live recording.
+- **Apostle Iren & Gospel Hits**: 36 songs by Apostle Emmanuel Iren, from *Refresh* (December 2026),
+  *Spirituals*, *Apostolos* and songs he sings on with others (Ty Bello, Steph Ade, EBEN…),
+  mixed with the 15 Gospel Hits (about one song in three). Teams name the song and the singer;
+  for his songs, who sings with him (or "solo"). A song whose title says "(Live)" plays the
+  live recording.
 - **Gospel Hits**: 15 gospel and worship songs (Sinach, Nathaniel Bassey, Mercy Chinwo,
   Moses Bliss, Hillsong, Kirk Franklin and more).
 - **CCI Trivia**: Celebration Church International, its story and Apostle Iren's music.
