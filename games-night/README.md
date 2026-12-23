@@ -43,7 +43,7 @@ Trivia) and *Bible quiz night* (Bible games only, no music needed). Their games,
 - **Gospel Hits**: 15 gospel and worship songs (Sinach, Nathaniel Bassey, Mercy Chinwo,
   Moses Bliss, Hillsong, Kirk Franklin and more).
 - **CCI Trivia**: Celebration Church International, its story and Apostle Iren's music.
-- **Bible Quiz** in three levels (**Easy**, **Intermediate** and **Hard**, no question in two of
+- **Bible Quiz** in three levels (**Standard**, **Intermediate** and **Hard**, no question in two of
   them), **Bible True or False**, **Who Said It? Bible Edition**, **Bible Emoji**,
   **Finish the Hymn**, **Name 5: Bible Edition** and **Odd One Out: Harder** (Bible and general
   knowledge).

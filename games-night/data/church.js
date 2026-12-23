@@ -165,7 +165,7 @@
       kind: "quiz",
       number: null,
       theme: THEME,
-      name: "Bible Quiz: Easy",
+      name: "Bible Quiz: Standard",
       blurb: "A warm-up for teams who know the main Bible stories.",
       rulesKey: "whoSaid",
       noun: "Question",
