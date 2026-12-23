@@ -3,7 +3,7 @@
  * after that it opens with no internet at all. When online it always loads the
  * latest files. Bump VERSION when the file list changes.
  */
-const VERSION = "gn-app15-2";
+const VERSION = "gn-app15-3";
 const FILES = [
   "./",
   "index.html",
