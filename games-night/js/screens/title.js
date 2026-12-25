@@ -22,7 +22,8 @@
     }
   }
 
-  function paint(pack) {
+  // floor(): where the buttons under the title start, as a share of the height (0 to 1).
+  function paint(pack, floor) {
     return function (ctx, w, h) {
       const m = Math.min(w, h);
 
@@ -62,20 +63,33 @@
       setBig(size);
       const widest = Math.max(...lines.map((l) => ctx.measureText(l).width));
       if (widest > w * 0.9) size *= (w * 0.9) / widest;
+      const kicker = /^ultimate/i.test(pack.title) ? "Ultimate" : pack.title === GN.defaultPack.title ? "Games night" : "";
+      const kick = kicker ? (lines.length > 1 ? 0.75 : 0.62) * (kicker === "Ultimate" ? 1 : 0.6) : 0;
+
+      // Keep the whole stack (mono line, kicker, caps, mono line) clear of the buttons
+      // underneath ("Are you ready?", Start the show): lift it, and shrink it if it still won't fit.
+      const px0 = Math.max(11, m * 0.022);
+      const reach = (lines.length - 1) * 0.9 + 0.72 + kick * 0.62; // caps + kicker above the baseline, per px of size
+      const below = px0 * 3.1, over = px0 * 2.5;                   // mono lines under and over the stack
+      const ceil = h * 0.08, ground = Math.min(h, h * (floor ? floor() : 1) - m * 0.035);
+      let base = h * 0.56 + (lines.length - 1) * size * 0.9 * 0.5;
+      if (base + below > ground) {
+        const room = ground - ceil - below - over;
+        if (size * reach > room) size = Math.max(room / reach, h * 0.05);
+        base = ground - below;
+      }
       setBig(size);
       ctx.textAlign = "center";
       const lead = size * 0.9;
-      const base = h * 0.56 + (lines.length - 1) * lead * 0.5;
       lines.forEach((l, i) => ctx.fillText(l, w / 2, base - (lines.length - 1 - i) * lead));
       try { ctx.fontStretch = "normal"; } catch (e) { /* ignore */ }
       const top = base - (lines.length - 1) * lead - size * 0.72; // cap height of the first line
 
       // A word in italic serif, tucked over the top-left of the caps: "Ultimate" for an
       // "Ultimate …" title, "Games night" over the built-in HUDDL.
-      const kicker = /^ultimate/i.test(pack.title) ? "Ultimate" : pack.title === GN.defaultPack.title ? "Games night" : "";
       let above = top;
       if (kicker) {
-        const s = size * (lines.length > 1 ? 0.75 : 0.62) * (kicker === "Ultimate" ? 1 : 0.6);
+        const s = size * kick;
         const capLeft = w / 2 - ctx.measureText(lines[0]).width / 2; // still in the big font
         ctx.font = `italic 400 ${s}px "Instrument Serif", "Times New Roman", serif`;
         ctx.fillStyle = "#ff4a1c";
@@ -158,8 +172,17 @@
       syncInstall();
 
       const canvas = root.querySelector("canvas");
-      const fx = GN.fx.liquid(canvas, paint(pack));
       let alive = true;
+      const foot = root.querySelector(".title__foot");
+      const floor = () => {
+        const c = canvas.getBoundingClientRect(), f = foot.getBoundingClientRect();
+        return c.height && f.height ? (f.top - c.top) / c.height : 1;
+      };
+      const fx = GN.fx.liquid(canvas, paint(pack, floor));
+      // Redraw when the buttons grow or shrink (saved nights, Hall of Fame, install).
+      let footH = foot.offsetHeight;
+      const footRO = new ResizeObserver(() => { if (alive && foot.offsetHeight !== footH) { footH = foot.offsetHeight; fx.repaint(); } });
+      footRO.observe(foot);
       // Repaint once the fonts are ready, or the title would draw in a fallback face.
       if (document.fonts && document.fonts.load) {
         Promise.all(FONTS.map((f) => document.fonts.load(f))).then(() => alive && fx.repaint()).catch(() => {});
@@ -167,7 +190,7 @@
       const unsub = GN.store.subscribe(() => fx.play());
       // A welcome splash in the middle of the title.
       const hello = setTimeout(() => fx.drop(0.5, 0.48), 500);
-      return () => { alive = false; clearTimeout(hello); unsub(); fx.destroy(); document.removeEventListener("gn:install-change", syncInstall); };
+      return () => { alive = false; footRO.disconnect(); clearTimeout(hello); unsub(); fx.destroy(); document.removeEventListener("gn:install-change", syncInstall); };
     }
   };
 })();
