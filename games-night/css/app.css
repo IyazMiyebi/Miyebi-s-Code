@@ -1818,7 +1818,8 @@ body.is-host .bz-join, body.is-host .bz-banner, body.is-host .bz-pill { display:
 
 /* A team's phone: ?play=CODE */
 body.is-player .bar, body.is-player .steps { display: none; }
-body.is-player { overscroll-behavior: none; }
+body.is-player { overflow: auto; overscroll-behavior: none; }
+body.is-player #stage { position: static; }
 .bz-pick__list { display: grid; gap: 10px; }
 .bz-pick__team { min-height: 64px; border: 0; border-radius: 16px; background: var(--team); color: var(--ink); font: inherit; font-weight: 800; font-size: 1.25rem; cursor: pointer; }
 .bz-phone { min-height: 100dvh; display: grid; grid-template-rows: auto auto 1fr auto auto; gap: 14px; justify-items: center; align-items: center; text-align: center;
